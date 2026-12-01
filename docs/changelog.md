@@ -3,7 +3,7 @@
 Commands, configuration, and output schemas may evolve during 0.x development. Entries
 before 0.2.0 record development checkpoints.
 
-## 0.2.2 — Apache-2.0, maintained under PanStudio — unreleased
+## 0.2.2 — Apache-2.0, maintained under PanStudio — 2026-11-26
 
 - AutoTLDR is now licensed under the Apache License 2.0, copyright PanStudio. It was MIT
   through 0.2.1. The wheel and sdist carry `LICENSE` and `NOTICE`, the package metadata
