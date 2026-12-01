@@ -3,7 +3,7 @@
 Commands, configuration, and output schemas may evolve during 0.x development. Entries
 before 0.2.0 record development checkpoints.
 
-## Unreleased — AutoTLDR becomes PanTLDR
+## 0.3.0 — AutoTLDR becomes PanTLDR — unreleased
 
 - Breaking: the product is PanTLDR (D-058). Install `pantldr`; the commands are `pantldr`
   and `pantldr-mcp`, the import package `pantldr`, and `pantldr[...]` the extras. Releases

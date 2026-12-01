@@ -3,7 +3,7 @@
     "pantldr": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["--from", "pantldr==0.2.2", "pantldr-mcp", "--root", "~", "--refuse-hidden-sources"],
+      "args": ["--from", "pantldr==0.3.0", "pantldr-mcp", "--root", "~", "--refuse-hidden-sources"],
       "timeoutMs": 600000,
       "toolActionClasses": { "pantldr_summarize": "read" }
     }

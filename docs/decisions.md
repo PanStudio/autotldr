@@ -32,7 +32,7 @@ proves insufficient.
 **Consequences.** The invariants hold for the evidence, not for the host's prose; the Agent
 Skill instructs citation and gap reporting, but the host enforces neither.
 
-### D-058 · AutoTLDR becomes PanTLDR at its next release
+### D-058 · AutoTLDR becomes PanTLDR in 0.3.0
 
 **Decided.** The product is PanTLDR. The distribution and import package are `pantldr`, the
 commands `pantldr` and `pantldr-mcp`, the MCP tool `pantldr_summarize`, and the Agent
@@ -52,8 +52,8 @@ which would then have to be removed.
 
 **Consequences.** Nothing reads the old names. A watched folder's `.autotldr/` is not reused,
 an old configuration must be recreated, and a consumer matching `autotldr-*` schemas must
-match `pantldr-*`. The release that ships the rename bumps the version, which moves the
-Agent Plugin's pin with it, and PanCode's hub pack row must follow under the new name.
+match `pantldr-*`. The rename ships as 0.3.0, the Agent Plugin pins `pantldr==0.3.0`, and PanCode's hub
+pack row must follow under the new name.
 
 ## 2026-11-25 · Hidden sources at an MCP launch
 
