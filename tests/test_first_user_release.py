@@ -56,7 +56,7 @@ def test_release_bundle_is_versioned_checksummed_and_reproducible(tmp_path):
 
     first = outputs[0]
     manifest = json.loads((first / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["schema"] == "autotldr-release-bundle-v1"
+    assert manifest["schema"] == "pantldr-release-bundle-v1"
     assert manifest["version"] == "0.1.0"
     assert manifest["support"] == support
     guide = (first / "README.md").read_text(encoding="utf-8")

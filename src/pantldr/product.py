@@ -39,7 +39,7 @@ class DetailProfile:
 
     def as_manifest(self) -> dict[str, object]:
         return {
-            "schema": "autotldr-detail-profile-v2",
+            "schema": "pantldr-detail-profile-v2",
             "name": self.name,
             "evidence_budget_bytes": self.evidence_budget_bytes,
             "max_claims": self.max_claims,
@@ -58,7 +58,7 @@ DETAIL_PROFILES: Mapping[str, DetailProfile] = {
 
 @dataclass(frozen=True, slots=True)
 class ModelProfile:
-    """One OpenAI-compatible server and the exact model AutoTLDR asks it for.
+    """One OpenAI-compatible server and the exact model PanTLDR asks it for.
 
     The server may be local (LM Studio, llama.cpp) or anywhere reachable, such as a
     homelab gateway. Evidence packs are sent to ``base_url``; source acquisition and
@@ -153,7 +153,7 @@ class ProductConfig:
 
     def as_manifest(self) -> dict[str, object]:
         return {
-            "schema": "autotldr-resolved-product-config-v1",
+            "schema": "pantldr-resolved-product-config-v1",
             "detail": self.detail_profile.as_manifest(),
             "allow_evidence_fallback": self.allow_evidence_fallback,
             "model": None if self.model is None else self.model.as_manifest(),
@@ -165,12 +165,12 @@ class ProductConfig:
 def user_config_path() -> Path:
     """Return the one explicit user configuration path."""
 
-    override = os.environ.get("AUTOTLDR_CONFIG")
+    override = os.environ.get("PANTLDR_CONFIG")
     if override:
         return Path(override).expanduser()
     root = os.environ.get("XDG_CONFIG_HOME")
     base = Path(root).expanduser() if root else Path.home() / ".config"
-    return base / "autotldr" / "config.toml"
+    return base / "pantldr" / "config.toml"
 
 
 def project_config_path(directory: Path | None = None) -> Path:
@@ -180,7 +180,7 @@ def project_config_path(directory: Path | None = None) -> Path:
     visible in the working directory, and its exact path enters the resolved manifest.
     """
 
-    return (directory or Path.cwd()) / ".autotldr.toml"
+    return (directory or Path.cwd()) / ".pantldr.toml"
 
 
 def load_product_config(
@@ -209,7 +209,7 @@ def write_user_model_config(
     detail: str = "standard",
     force: bool = False,
 ) -> Path:
-    """Write the small user configuration produced by ``autotldr setup``."""
+    """Write the small user configuration produced by ``pantldr setup``."""
 
     if detail not in DETAIL_PROFILES:
         raise ProductConfigError(
@@ -329,7 +329,7 @@ def require_model_available(profile: ModelProfile) -> tuple[str, ...]:
 def require_configured_model(config: ProductConfig) -> ModelProfile:
     if config.model is None:
         raise ModelUnavailable(
-            "no model server is configured; run `autotldr setup` and then retry"
+            "no model server is configured; run `pantldr setup` and then retry"
         )
     return config.model
 
@@ -337,7 +337,7 @@ def require_configured_model(config: ProductConfig) -> ModelProfile:
 def probe_model_profile(profile: ModelProfile) -> dict[str, object]:
     """Run one bounded, source-free grounding probe against the configured model.
 
-    Catalog presence alone does not prove that a server accepts AutoTLDR's request or
+    Catalog presence alone does not prove that a server accepts PanTLDR's request or
     returns a usable response.  The probe sends synthetic public text only.
     """
 
@@ -347,10 +347,10 @@ def probe_model_profile(profile: ModelProfile) -> dict[str, object]:
     from .synthesis import SynthesisConfig, synthesize
 
     leaf = extract_stdin(
-        b"# AutoTLDR doctor\n\nThe diagnostic fixture states that the probe succeeded.\n",
+        b"# PanTLDR doctor\n\nThe diagnostic fixture states that the probe succeeded.\n",
         kind="markdown",
     )
-    collection = assemble_collection((leaf,), subject="<autotldr-doctor>")
+    collection = assemble_collection((leaf,), subject="<pantldr-doctor>")
     result = synthesize(
         collection,
         SynthesisConfig(
@@ -427,7 +427,7 @@ def _config_from_mapping(
         if "endpoint" in model_data or "runtime" in model_data:
             raise ProductConfigError(
                 "model.endpoint and model.runtime were replaced by model.base_url; "
-                "rerun `autotldr setup --force`"
+                "rerun `pantldr setup --force`"
             )
         if extras := sorted(
             set(model_data) - {"base_url", "name", "timeout_seconds", "api_key_env"}

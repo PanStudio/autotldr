@@ -59,7 +59,7 @@ def _selected_output(explicit: str | None, destination: Path | None) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="autotldr",
+        prog="pantldr",
         description="Point it at anything. Get back what it means.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""commands:
@@ -72,11 +72,11 @@ def build_parser() -> argparse.ArgumentParser:
   mcp            serve the root-scoped local MCP tool
 
 examples:
-  autotldr setup
-  autotldr doctor
-  autotldr report.xlsx --detail brief
-  autotldr ./handoff --detail deep --out html -o handoff.html
-  autotldr report.xlsx --model off --out json
+  pantldr setup
+  pantldr doctor
+  pantldr report.xlsx --detail brief
+  pantldr ./handoff --detail deep --out html -o handoff.html
+  pantldr report.xlsx --model off --out json
 """,
     )
     parser.add_argument(
@@ -180,7 +180,7 @@ def build_watch_parser() -> argparse.ArgumentParser:
     """Return the dependency-free Stage 6 watch command parser."""
 
     parser = argparse.ArgumentParser(
-        prog="autotldr watch",
+        prog="pantldr watch",
         description="Keep a folder's per-file TLDRs and fused roll-up current.",
     )
     parser.add_argument("source", type=Path, metavar="DIRECTORY")
@@ -296,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.model is not None and args.model != "off":
         # A model ID overrides only the name; the configured server stays in force.
         if product_config.model is None:
-            parser.error("--model ID needs a configured server; run `autotldr setup` first")
+            parser.error("--model ID needs a configured server; run `pantldr setup` first")
         from dataclasses import replace
 
         try:
@@ -308,7 +308,7 @@ def main(argv: list[str] | None = None) -> int:
     import os
 
     explicit_model_off = args.model == "off" or os.environ.get(
-        "AUTOTLDR_MODEL"
+        "PANTLDR_MODEL"
     ) == "off"
     configured_extensions = list(product_config.extensions)
     extension_references = [*configured_extensions, *args.extension]
@@ -333,7 +333,7 @@ def main(argv: list[str] | None = None) -> int:
             registry=registry,
             router=router,
         ):
-            print(f"autotldr: {decline}", file=sys.stderr)
+            print(f"pantldr: {decline}", file=sys.stderr)
             return EXIT_UNSUPPORTED
         if not explicit_model_off:
             from .product import require_configured_model, require_model_available
@@ -341,7 +341,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 require_model_available(require_configured_model(product_config))
             except ValueError as exc:
-                print(f"autotldr: {exc}", file=sys.stderr)
+                print(f"pantldr: {exc}", file=sys.stderr)
                 return EXIT_ERROR
         from .api import acquire
 
@@ -361,7 +361,7 @@ def main(argv: list[str] | None = None) -> int:
             "scanned" in gap.casefold() for gap in result.gaps
         ):
             print(
-                f"autotldr: {result.source}: scanned PDF needs OCR (tier 4), "
+                f"pantldr: {result.source}: scanned PDF needs OCR (tier 4), "
                 "which this text-only stage does not read",
                 file=sys.stderr,
             )
@@ -369,7 +369,7 @@ def main(argv: list[str] | None = None) -> int:
 
         if registry is not None:
             result.meta["extensions"] = {
-                "schema": "autotldr-explicit-extension-run-v1",
+                "schema": "pantldr-explicit-extension-run-v1",
                 "requested": list(extension_references),
                 "capabilities": registry.capability_manifest(),
             }
@@ -415,31 +415,31 @@ def main(argv: list[str] | None = None) -> int:
                     registry=registry,
                 )
         except BudgetTooSmall as exc:
-            print(f"autotldr: {exc}", file=sys.stderr)
+            print(f"pantldr: {exc}", file=sys.stderr)
             return EXIT_BUDGET
 
         _write(rendered, args.output)
         return EXIT_OK
 
     except router.UnsupportedFormat as exc:
-        print(f"autotldr: {exc}", file=sys.stderr)
+        print(f"pantldr: {exc}", file=sys.stderr)
         return EXIT_UNSUPPORTED
     except router.UnknownFormat as exc:
-        print(f"autotldr: {exc}", file=sys.stderr)
+        print(f"pantldr: {exc}", file=sys.stderr)
         return EXIT_UNSUPPORTED
     except FileNotFoundError as exc:
         missing = exc.filename or str(exc)
-        print(f"autotldr: {missing}: no such file", file=sys.stderr)
+        print(f"pantldr: {missing}: no such file", file=sys.stderr)
         return EXIT_NOT_FOUND
     except BrokenPipeError:
         # A downstream consumer such as ``head`` closing early is a successful
         # Unix pipeline, not a reason to print a traceback.
         return EXIT_OK
     except (ImportError, OSError, UnicodeError, ValueError) as exc:
-        print(f"autotldr: {exc}", file=sys.stderr)
+        print(f"pantldr: {exc}", file=sys.stderr)
         return EXIT_ERROR
     except Exception as exc:  # pragma: no cover - final CLI containment boundary
-        print(f"autotldr: {exc}", file=sys.stderr)
+        print(f"pantldr: {exc}", file=sys.stderr)
         return EXIT_ERROR
 
 
@@ -527,14 +527,14 @@ def _watch_main(argv: list[str]) -> int:
         )
         return EXIT_ERROR if result.failed else EXIT_OK
     except KeyboardInterrupt:
-        print("autotldr: watch stopped", file=sys.stderr)
+        print("pantldr: watch stopped", file=sys.stderr)
         return EXIT_OK
     except FileNotFoundError as exc:
         missing = exc.filename or str(exc)
-        print(f"autotldr: {missing}: no such directory", file=sys.stderr)
+        print(f"pantldr: {missing}: no such directory", file=sys.stderr)
         return EXIT_NOT_FOUND
     except (OSError, UnicodeError, ValueError) as exc:
-        print(f"autotldr: {exc}", file=sys.stderr)
+        print(f"pantldr: {exc}", file=sys.stderr)
         return EXIT_ERROR
 
 
@@ -542,7 +542,7 @@ def _formats_main(argv: list[str]) -> int:
     """Print the inventory the live installation can actually route."""
 
     parser = argparse.ArgumentParser(
-        prog="autotldr formats",
+        prog="pantldr formats",
         description=(
             "Show available leaf formats, collection inputs, dependencies, "
             "and scoped declines."
@@ -558,7 +558,7 @@ def _formats_main(argv: list[str]) -> int:
 
         print(json.dumps(inventory, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
         return EXIT_OK
-    print("AutoTLDR runtime formats")
+    print("PanTLDR runtime formats")
     print()
     for tier in range(4):
         rows = [item for item in inventory["inputs"] if item["tier"] == tier]
@@ -594,7 +594,7 @@ def _setup_main(argv: list[str]) -> int:
     from .product import DEFAULT_BASE_URL
 
     parser = argparse.ArgumentParser(
-        prog="autotldr setup",
+        prog="pantldr setup",
         description=(
             "Configure the OpenAI-compatible server that writes cited prose. "
             "Sources are read and rendered locally; only the bounded evidence pack "
@@ -653,10 +653,10 @@ def _setup_main(argv: list[str]) -> int:
         require_model_available(profile)
         path = write_user_model_config(profile, detail=args.detail, force=args.force)
     except (ProductConfigError, OSError) as exc:
-        print(f"autotldr setup: {exc}", file=sys.stderr)
+        print(f"pantldr setup: {exc}", file=sys.stderr)
         return EXIT_ERROR
     print(f"Configured {selected!r} at {profile.base_url} in {path}")
-    print("Run `autotldr doctor` to send one test request.")
+    print("Run `pantldr doctor` to send one test request.")
     return EXIT_OK
 
 
@@ -664,7 +664,7 @@ def _doctor_main(argv: list[str]) -> int:
     """Diagnose product readiness without acquiring user sources."""
 
     parser = argparse.ArgumentParser(
-        prog="autotldr doctor",
+        prog="pantldr doctor",
         description="Check configuration, the model server, and format dependencies.",
     )
     parser.add_argument("--json", action="store_true", help="emit canonical JSON")
@@ -696,14 +696,14 @@ def _doctor_main(argv: list[str]) -> int:
                 "detail": (
                     ", ".join(config.sources)
                     if config.sources
-                    else f"run `autotldr setup`; expected {user_config_path()}"
+                    else f"run `pantldr setup`; expected {user_config_path()}"
                 ),
             }
         )
         if config.model is None:
             ready = False
             checks.append(
-                {"name": "model-server", "status": "missing", "detail": "run `autotldr setup`"}
+                {"name": "model-server", "status": "missing", "detail": "run `pantldr setup`"}
             )
         else:
             try:
@@ -750,7 +750,7 @@ def _doctor_main(argv: list[str]) -> int:
         }
     )
     report = {
-        "schema": "autotldr-doctor-v1",
+        "schema": "pantldr-doctor-v1",
         "ready": ready,
         "checks": checks,
         "capabilities": inventory,
@@ -760,7 +760,7 @@ def _doctor_main(argv: list[str]) -> int:
 
         print(json.dumps(report, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
     else:
-        print("AutoTLDR doctor")
+        print("PanTLDR doctor")
         for check in checks:
             print(f"  {str(check['status']).upper():<7} {check['name']}: {check['detail']}")
         print()
@@ -787,8 +787,8 @@ def _config_main(argv: list[str]) -> int:
     """Make layered configuration visible without requiring TOML knowledge."""
 
     parser = argparse.ArgumentParser(
-        prog="autotldr config",
-        description="Inspect AutoTLDR configuration and precedence.",
+        prog="pantldr config",
+        description="Inspect PanTLDR configuration and precedence.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
     show = subparsers.add_parser("show", help="show the resolved configuration")
@@ -809,7 +809,7 @@ def _config_main(argv: list[str]) -> int:
     try:
         config = load_product_config()
     except ProductConfigError as exc:
-        print(f"autotldr config: {exc}", file=sys.stderr)
+        print(f"pantldr config: {exc}", file=sys.stderr)
         return EXIT_ERROR
     manifest = config.as_manifest()
     if args.json:
@@ -817,7 +817,7 @@ def _config_main(argv: list[str]) -> int:
 
         print(json.dumps(manifest, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
         return EXIT_OK
-    print("AutoTLDR resolved configuration")
+    print("PanTLDR resolved configuration")
     print(f"  detail: {config.detail}")
     print(f"  evidence fallback: {'on' if config.allow_evidence_fallback else 'off'}")
     print(
@@ -837,20 +837,20 @@ def _integrations_main(argv: list[str]) -> int:
     """Expose version-matched agent assets carried by the distribution."""
 
     parser = argparse.ArgumentParser(
-        prog="autotldr integrations",
-        description="Inspect or install AutoTLDR's version-matched agent integration.",
+        prog="pantldr integrations",
+        description="Inspect or install PanTLDR's version-matched agent integration.",
     )
     subparsers = parser.add_subparsers(dest="integration", required=True)
     skill = subparsers.add_parser(
         "skill",
-        help="show or install the bundled AutoTLDR Agent Skill",
+        help="show or install the bundled PanTLDR Agent Skill",
     )
     action = skill.add_mutually_exclusive_group()
     action.add_argument(
         "--install",
         type=Path,
         metavar="SKILLS_DIRECTORY",
-        help="copy the skill to SKILLS_DIRECTORY/autotldr",
+        help="copy the skill to SKILLS_DIRECTORY/pantldr",
     )
     action.add_argument(
         "--print",
@@ -866,21 +866,21 @@ def _integrations_main(argv: list[str]) -> int:
             import shutil
 
             parent = args.install.expanduser().resolve()
-            target = parent / "autotldr"
+            target = parent / "pantldr"
             if target.exists():
                 raise FileExistsError(
                     f"{target} already exists; remove or rename it before reinstalling"
                 )
             parent.mkdir(parents=True, exist_ok=True)
             shutil.copytree(source, target)
-            print(f"Installed AutoTLDR Agent Skill in {target}")
+            print(f"Installed PanTLDR Agent Skill in {target}")
         elif args.print_skill:
             sys.stdout.write((source / "SKILL.md").read_text(encoding="utf-8"))
         else:
             print(source)
         return EXIT_OK
     except (FileNotFoundError, OSError) as exc:
-        print(f"autotldr integrations: {exc}", file=sys.stderr)
+        print(f"pantldr integrations: {exc}", file=sys.stderr)
         return EXIT_ERROR
 
 
@@ -889,13 +889,13 @@ def _bundled_agent_skill() -> Path:
 
     from importlib.resources import files
 
-    packaged = files("pantldr").joinpath("integrations/skills/autotldr")
+    packaged = files("pantldr").joinpath("integrations/skills/pantldr")
     if packaged.is_dir():
         return Path(str(packaged))
-    checkout = Path(__file__).resolve().parents[2] / "integrations/skills/autotldr"
+    checkout = Path(__file__).resolve().parents[2] / "integrations/skills/pantldr"
     if checkout.is_dir():
         return checkout
-    raise FileNotFoundError("the installed distribution does not contain the AutoTLDR skill")
+    raise FileNotFoundError("the installed distribution does not contain the PanTLDR skill")
 
 
 def _validate_selected_output(

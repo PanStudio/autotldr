@@ -127,7 +127,7 @@ def test_json_is_a_complete_addressable_projection(tmp_path, capsys):
         }
     ]
     assert set(manifest["timings"]) == {"acquisition_ms", "extraction_ms"}
-    assert manifest["versions"]["autotldr"]
+    assert manifest["versions"]["pantldr"]
     assert manifest["models"] == []
     assert manifest["role_backend"] == "deterministic-rules-v1"
     for unit in payload["units"]:
@@ -430,7 +430,7 @@ def test_explicit_output_wins_over_filename_and_unknown_suffix_defaults_to_ansi(
     assert explicit.read_text(encoding="utf-8").startswith("# ")
     assert fallback_result == (EXIT_OK, "", "")
     fallback_text = fallback.read_text(encoding="utf-8")
-    assert fallback_text.startswith("AutoTLDR")
+    assert fallback_text.startswith("PanTLDR")
     assert not fallback_text.lstrip().startswith(("{", "[", "#"))
 
 
@@ -515,8 +515,8 @@ def test_unknown_output_is_usage_error_before_source_acquisition(
     tmp_path, capsys, monkeypatch
 ):
     missing = tmp_path / "not-acquired.md"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     def fail_acquire(*_args, **_kwargs):
         raise AssertionError("source acquisition must not run")
@@ -544,8 +544,8 @@ def test_invalid_explicit_type_is_named_exit_3_before_source_acquisition(
     tmp_path, capsys, monkeypatch, input_type, expected
 ):
     missing = tmp_path / "not-acquired.data"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     def fail_acquire(*_args, **_kwargs):
         raise AssertionError("source acquisition must not run")

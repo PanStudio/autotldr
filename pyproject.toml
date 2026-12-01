@@ -9,7 +9,7 @@ license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Anthony Kougkas" }]
 
 # The base install stays deliberately tiny. Anything a single format needs lives
-# in an extra, and is lazy-imported at the point of use. `autotldr notes.md` must
+# in an extra, and is lazy-imported at the point of use. `pantldr notes.md` must
 # never pay for a PDF parser it will not call. See tests/test_startup.py.
 dependencies = []
 
@@ -33,8 +33,8 @@ data = [
 all = ["pantldr[code,data,office,pdf,structured,web]"]
 
 [project.scripts]
-autotldr = "pantldr.cli:main"
-autotldr-mcp = "pantldr.mcp:main"
+pantldr = "pantldr.cli:main"
+pantldr-mcp = "pantldr.mcp:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]
@@ -51,10 +51,10 @@ packages = ["src/pantldr"]
 
 # Runtime code stays small, but the installed distribution must actually carry the
 # agent instructions it advertises.  They are copied under the package so a future
-# `autotldr integrations` command can install a version-matched skill without a source
+# `pantldr integrations` command can install a version-matched skill without a source
 # checkout.
 [tool.hatch.build.targets.wheel.force-include]
-"integrations/skills/autotldr" = "pantldr/integrations/skills/autotldr"
+"integrations/skills/pantldr" = "pantldr/integrations/skills/pantldr"
 
 # Source releases contain deliberate product and developer material only.  Frozen
 # research benchmarks remain repository evidence; the explicitly rejected, untracked
@@ -66,7 +66,7 @@ include = [
   "/README.md",
   "docs/*.md",
   "examples/*.py",
-  "integrations/skills/autotldr/**",
+  "integrations/skills/pantldr/**",
   "pyproject.toml",
   "src/pantldr/**",
 ]
@@ -75,7 +75,7 @@ exclude = ["benchmarks/**", "docs/census/**", "tests/**"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # Warnings are build failures. The one exception below is an upstream artifact
-# of a stable-ABI wheel, not an AutoTLDR defect, and is silenced by its exact
+# of a stable-ABI wheel, not an PanTLDR defect, and is silenced by its exact
 # message so any other warning still fails.
 #
 # netCDF4 1.7.4 ships `_netCDF4.abi3.so` (cp311-abi3). Under the limited API its

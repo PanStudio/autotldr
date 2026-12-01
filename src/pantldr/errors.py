@@ -1,4 +1,4 @@
-"""Typed error types for AutoTLDR."""
+"""Typed error types for PanTLDR."""
 
 from __future__ import annotations
 

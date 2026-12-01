@@ -14,7 +14,7 @@ emits coordinates that should be exactly zero as values around 1e-6, and that
 accumulated noise differs between two layouts inside one process. Snapping
 sub-micron magnitudes to an exact zero removes the whole class.
 
-The cross-process half of PDF reproducibility is out of AutoTLDR's hands and is
+The cross-process half of PDF reproducibility is out of PanTLDR's hands and is
 deliberately not asserted here: ``pymupdf.Story`` lays the same HTML out
 differently in different processes. See ``docs/decisions.md`` D-026.
 """

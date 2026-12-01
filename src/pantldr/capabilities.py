@@ -144,7 +144,7 @@ def runtime_capabilities() -> dict[str, Any]:
         },
     )
     return {
-        "schema": "autotldr-runtime-capabilities-v1",
+        "schema": "pantldr-runtime-capabilities-v1",
         "inputs": formats,
         # Keep the compact name list for v1 consumers; the structured rows are
         # authoritative for status, suffix, and scheme negotiation.

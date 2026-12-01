@@ -35,7 +35,7 @@ def _meta(*, tasks: bool = False, version: str = mcp.PROTOCOL_VERSION):
     return {
         "io.modelcontextprotocol/protocolVersion": version,
         "io.modelcontextprotocol/clientInfo": {
-            "name": "autotldr-tests",
+            "name": "pantldr-tests",
             "version": "1",
         },
         "io.modelcontextprotocol/clientCapabilities": capabilities,
@@ -232,7 +232,7 @@ def test_mcp_default_prose_fails_actionably_without_a_configured_model(
 ):
     source = tmp_path / "notes.md"
     source.write_text("# Notes\n\nGrounded source.\n")
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
 
     response = _request(
         mcp.MCPServer(roots=(tmp_path,)),
@@ -300,7 +300,7 @@ def test_mcp_fallback_override_preserves_shared_config_authority(
         f"allow_evidence_fallback = {str(configured).lower()}\n",
         encoding="utf-8",
     )
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config))
 
     result = _tool_call(
         mcp.MCPServer(roots=(tmp_path,)),
@@ -724,7 +724,7 @@ def test_detached_task_result_survives_stdio_reconnect(tmp_path):
     right.write_text('{"worker_limit": 8}\n')
     task_dir = tmp_path / "durable-tasks"
     environment = os.environ.copy()
-    environment["AUTOTLDR_MCP_TASK_DIR"] = str(task_dir)
+    environment["PANTLDR_MCP_TASK_DIR"] = str(task_dir)
 
     create = {
         "jsonrpc": "2.0",
@@ -823,7 +823,7 @@ def test_pancode_pack_pins_this_release_and_classes_the_served_tool_read():
 
 
 def test_skill_is_concise_instruction_only_and_has_required_ui_metadata():
-    root = ROOT / "integrations" / "skills" / "autotldr"
+    root = ROOT / "integrations" / "skills" / "pantldr"
     files = {
         path.relative_to(root).as_posix()
         for path in root.rglob("*")
@@ -832,12 +832,12 @@ def test_skill_is_concise_instruction_only_and_has_required_ui_metadata():
     assert files == {"SKILL.md", "agents/openai.yaml"}
     skill = (root / "SKILL.md").read_text()
     assert len(skill.splitlines()) < 150
-    assert "name: autotldr" in skill
+    assert "name: pantldr" in skill
     assert "TODO" not in skill
     metadata = (root / "agents" / "openai.yaml").read_text()
-    assert 'display_name: "AutoTLDR"' in metadata
+    assert 'display_name: "PanTLDR"' in metadata
     assert (
         'short_description: "Grounded local summaries for files and folders"'
         in metadata
     )
-    assert "$autotldr" in metadata
+    assert "$pantldr" in metadata

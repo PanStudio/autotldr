@@ -1,4 +1,4 @@
-"""Explicit, dependency-free extension metadata for AutoTLDR adapters.
+"""Explicit, dependency-free extension metadata for PanTLDR adapters.
 
 The extension layer is deliberately smaller than a plugin framework.  It
 records *what* an adapter can handle and *where* its callable lives, while
@@ -8,7 +8,7 @@ registered adapter or calls :func:`load_extension`.
 
 There is intentionally no entry-point scan, environment-variable scan, or
 directory discovery here.  Installing a package must never make untrusted code
-run during ``autotldr`` startup.  A community package is enabled by an explicit
+run during ``pantldr`` startup.  A community package is enabled by an explicit
 ``module[:factory]`` reference; its zero-argument factory returns immutable
 specifications, not a callback that mutates the registry.
 
@@ -28,11 +28,11 @@ from typing import Callable, Iterable, TypeAlias
 EXTENSION_API_VERSION = 1
 """Version of the specification/factory contract implemented by this module."""
 
-CAPABILITY_MANIFEST_SCHEMA = "autotldr-extension-capabilities-v1"
+CAPABILITY_MANIFEST_SCHEMA = "pantldr-extension-capabilities-v1"
 EXTRACTOR_CALL_CONTRACT = "source-to-extraction-v1"
 ACQUISITION_CALL_CONTRACT = "source-to-collection-acquisition-v1"
 RENDERER_BUILDER_CONTRACT = "bundle-options-to-text-v1"
-DEFAULT_EXTENSION_FACTORY = "autotldr_extension"
+DEFAULT_EXTENSION_FACTORY = "pantldr_extension"
 
 
 class ExtensionError(ValueError):

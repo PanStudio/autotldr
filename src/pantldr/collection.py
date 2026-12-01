@@ -32,7 +32,7 @@ from .unit import (
 MANIFEST_SCHEMA = 1
 
 # Child entries with a leading dot are not acquired.  This avoids silently
-# reading secrets and keeps implementation state such as .git and .autotldr out
+# reading secrets and keeps implementation state such as .git and .pantldr out
 # of the semantic corpus.  An explicitly named hidden root remains valid.
 HIDDEN_ENTRY_POLICY = "skip-child-name-leading-dot"
 INTERNAL_DIRECTORY_NAMES = frozenset(

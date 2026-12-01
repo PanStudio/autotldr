@@ -21,13 +21,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 DEMO_PATH = ROOT / "examples" / "mvp_demo.py"
 
-_SPEC = importlib.util.spec_from_file_location("autotldr_mvp_demo", DEMO_PATH)
+_SPEC = importlib.util.spec_from_file_location("pantldr_mvp_demo", DEMO_PATH)
 assert _SPEC is not None and _SPEC.loader is not None
 mvp_demo = importlib.util.module_from_spec(_SPEC)
 sys.modules[_SPEC.name] = mvp_demo
 _SPEC.loader.exec_module(mvp_demo)
 
-MODEL = "autotldr-test-instance"
+MODEL = "pantldr-test-instance"
 SHAPES = ("ansi", "md", "html", "json", "jsonl", "pdf")
 
 
@@ -169,10 +169,10 @@ def test_all_six_shapes_project_one_accepted_extraction(
     manifest = _run(collection, tmp_path, client)
     artifacts = tmp_path / "artifacts"
 
-    document = json.loads((artifacts / "autotldr-mvp.json").read_text("utf-8"))
+    document = json.loads((artifacts / "pantldr-mvp.json").read_text("utf-8"))
     records = [
         json.loads(line)
-        for line in (artifacts / "autotldr-mvp.jsonl").read_text("utf-8").splitlines()
+        for line in (artifacts / "pantldr-mvp.jsonl").read_text("utf-8").splitlines()
         if line.strip()
     ]
     header = records[0]
@@ -187,10 +187,10 @@ def test_all_six_shapes_project_one_accepted_extraction(
     assert claim_texts, "the accepted synthesis must carry at least one claim"
     assert [claim["content"] for claim in document["summary_claims"]] == claim_texts
 
-    ansi = (artifacts / "autotldr-mvp.ansi").read_text("utf-8")
-    markdown = (artifacts / "autotldr-mvp.md").read_text("utf-8")
-    html = (artifacts / "autotldr-mvp.html").read_text("utf-8")
-    with pymupdf.open(artifacts / "autotldr-mvp.pdf") as pdf:
+    ansi = (artifacts / "pantldr-mvp.ansi").read_text("utf-8")
+    markdown = (artifacts / "pantldr-mvp.md").read_text("utf-8")
+    html = (artifacts / "pantldr-mvp.html").read_text("utf-8")
+    with pymupdf.open(artifacts / "pantldr-mvp.pdf") as pdf:
         pdf_text = "\n".join(page.get_text() for page in pdf)
     # A claim can straddle a page break, so the page footers have to come out
     # before the flowed text is compared. Extraction also returns the font's

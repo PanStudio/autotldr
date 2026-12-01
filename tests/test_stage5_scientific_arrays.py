@@ -293,7 +293,7 @@ def test_npy_reject_non_bool_fortran_order(tmp_path):
 
 
 def test_dtype_reject_duplicate_field_names(tmp_path):
-    """NumPy rejects duplicate field names; AutoTLDR must not rewrite evidence and must decline stably."""
+    """NumPy rejects duplicate field names; PanTLDR must not rewrite evidence and must decline stably."""
     data = _make_npy_bytes((10,), [("x", "<i4"), ("x", "<f8")], payload=b"\x00" * (10 * 12))
     p = tmp_path / "dup_fields.npy"
     p.write_bytes(data)

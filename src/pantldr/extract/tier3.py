@@ -1982,7 +1982,7 @@ def _duckdb_sample_size(connection, schema: str, table: str) -> tuple[int, bool]
     count = int(
         connection.execute(
             f"SELECT count(*) FROM (SELECT 1 FROM {qualified} "
-            f"LIMIT {_MAX_SAMPLE_ROWS + 1}) AS autotldr_sample"
+            f"LIMIT {_MAX_SAMPLE_ROWS + 1}) AS pantldr_sample"
         ).fetchone()[0]
     )
     return min(count, _MAX_SAMPLE_ROWS), count > _MAX_SAMPLE_ROWS
@@ -2002,7 +2002,7 @@ def _duckdb_column_stats(
     quoted = _quote_identifier(column)
     sample = (
         f"(SELECT {quoted} AS value FROM {qualified} "
-        f"LIMIT {_MAX_SAMPLE_ROWS}) AS autotldr_sample"
+        f"LIMIT {_MAX_SAMPLE_ROWS}) AS pantldr_sample"
     )
     upper_type = data_type.upper()
     if _duckdb_numeric_type(upper_type) or _duckdb_temporal_type(upper_type):

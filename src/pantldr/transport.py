@@ -1,6 +1,6 @@
 """Minimal HTTP client for OpenAI-compatible inference servers.
 
-AutoTLDR runs locally but may borrow inference from any OpenAI-compatible server:
+PanTLDR runs locally but may borrow inference from any OpenAI-compatible server:
 LM Studio on this machine, a llama.cpp router on another node, or an authenticated
 gateway such as LiteLLM. This module is stdlib-only. It sends one request per
 connection, never follows redirects, and never reads proxy environment variables,
@@ -19,7 +19,7 @@ from typing import Any
 
 
 DEFAULT_BASE_URL = "http://127.0.0.1:1234/v1"
-USER_AGENT = "AutoTLDR"
+USER_AGENT = "PanTLDR"
 _ENV_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _READ_CHUNK = 64 * 1024
 _ERROR_DETAIL_BYTES = 300

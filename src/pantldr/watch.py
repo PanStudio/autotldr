@@ -22,8 +22,8 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable
 
 
-STORE_SCHEMA = "autotldr-watch-store-v1"
-ARTIFACT_DIRECTORY = ".autotldr"
+STORE_SCHEMA = "pantldr-watch-store-v1"
+ARTIFACT_DIRECTORY = ".pantldr"
 STORE_NAME = "store.db"
 ROLLUP_NAME = "FOLDER.tldr.md"
 FILES_DIRECTORY = "files"
@@ -126,7 +126,7 @@ class _FileRecord:
 def artifact_path(source: str | Path, relative_path: str | Path) -> Path:
     """Return the stable per-file artifact path for a root-relative source.
 
-    The source hierarchy is mirrored below ``.autotldr/files`` and the source
+    The source hierarchy is mirrored below ``.pantldr/files`` and the source
     filename is retained before the ``.tldr.md`` suffix.  This avoids basename
     collisions and keeps paths stable when an entire watched root is moved.
     """
@@ -178,7 +178,7 @@ def run_once(
     if settle_timeout <= 0:
         raise ValueError("settle_timeout must be positive")
     if mode is None:
-        mode = "evidence" if os.environ.get("AUTOTLDR_MODEL") == "off" else "prose"
+        mode = "evidence" if os.environ.get("PANTLDR_MODEL") == "off" else "prose"
     if mode not in {"prose", "evidence"}:
         raise ValueError("mode must be prose or evidence")
     if product_config is None:
@@ -602,7 +602,7 @@ def watch(
 def status(source: str | Path, *, error_limit: int = 50) -> WatchStatus:
     """Return a read-only durable watch status snapshot.
 
-    Querying an unwatched directory does not create ``.autotldr`` or a store.
+    Querying an unwatched directory does not create ``.pantldr`` or a store.
     Paths in file/error records are root-relative, so the status database moves
     cleanly with its watched folder.
     """

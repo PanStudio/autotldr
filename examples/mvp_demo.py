@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the complete AutoTLDR MVP demonstration artifact set.
+"""Generate the complete PanTLDR MVP demonstration artifact set.
 
 This script deliberately owns no model lifecycle. It performs one bounded
 evidence call against an OpenAI-compatible server, then renders that single
@@ -18,8 +18,8 @@ import time
 from pathlib import Path
 from typing import Any
 
-ARTIFACT_STEM = "autotldr-mvp"
-MANIFEST_SCHEMA = "autotldr-mvp-demo-v2"
+ARTIFACT_STEM = "pantldr-mvp"
+MANIFEST_SCHEMA = "pantldr-mvp-demo-v2"
 
 # Every shape the product supports. All six are rendered from one accepted
 # Extraction; the model is never consulted a second time.
@@ -238,12 +238,12 @@ def main(argv: list[str] | None = None) -> int:
         code = validation.get("error_code") if isinstance(validation, dict) else None
         detail = f" ({code})" if isinstance(code, str) and code else ""
         print(
-            f"autotldr demo: grounded synthesis failed: {outcome}{detail}",
+            f"pantldr demo: grounded synthesis failed: {outcome}{detail}",
             file=sys.stderr,
         )
         return 1
     except ValueError as exc:
-        print(f"autotldr demo: {exc}", file=sys.stderr)
+        print(f"pantldr demo: {exc}", file=sys.stderr)
         return 1
 
     print(

@@ -41,14 +41,14 @@ def test_detail_profiles_expand_one_simple_user_choice():
 
 def test_user_then_project_config_is_strict_and_project_wins(tmp_path, monkeypatch):
     user = tmp_path / "user" / "config.toml"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(user))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(user))
     write_user_model_config(
         ModelProfile("http://127.0.0.1:1234", "served-local"),
         detail="brief",
     )
     project = tmp_path / "project"
     project.mkdir()
-    (project / ".autotldr.toml").write_text(
+    (project / ".pantldr.toml").write_text(
         'version = 1\n[defaults]\ndetail = "deep"\n', encoding="utf-8"
     )
 
@@ -56,14 +56,14 @@ def test_user_then_project_config_is_strict_and_project_wins(tmp_path, monkeypat
 
     assert config.detail == "deep"
     assert config.model == ModelProfile("http://127.0.0.1:1234", "served-local")
-    assert config.sources == (str(user.resolve()), str((project / ".autotldr.toml").resolve()))
+    assert config.sources == (str(user.resolve()), str((project / ".pantldr.toml").resolve()))
     assert user.stat().st_mode & 0o777 == 0o600
 
 
 def test_unknown_config_key_fails_closed(tmp_path, monkeypatch):
     config = tmp_path / "config.toml"
     config.write_text("version = 1\ninvented = true\n", encoding="utf-8")
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config))
     with pytest.raises(ProductConfigError, match="unknown configuration key"):
         load_product_config(directory=tmp_path)
 
@@ -101,7 +101,7 @@ def test_model_profile_rejects_unusable_or_secret_bearing_urls(base_url, error):
 def test_api_key_is_resolved_from_the_environment_and_never_persisted(
     tmp_path, monkeypatch
 ):
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "config.toml"))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "config.toml"))
     profile = ModelProfile("http://gateway:4000", "mini/model", api_key_env="HLAB_KEY")
     monkeypatch.delenv("HLAB_KEY", raising=False)
     with pytest.raises(ModelUnavailable, match="HLAB_KEY is not set"):
@@ -123,7 +123,7 @@ def test_old_runtime_config_gets_an_actionable_error(tmp_path, monkeypatch):
         'name = "m"\nruntime = "lm-studio"\n',
         encoding="utf-8",
     )
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config))
     with pytest.raises(ProductConfigError, match="setup --force"):
         load_product_config(directory=tmp_path)
 
@@ -176,7 +176,7 @@ def test_grounded_probe_uses_configured_server_and_a_real_brief_completion_budge
 def test_formats_json_is_derived_from_live_router(capsys):
     assert main(["formats", "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
-    assert payload["schema"] == "autotldr-runtime-capabilities-v1"
+    assert payload["schema"] == "pantldr-runtime-capabilities-v1"
     assert payload["detail_levels"] == ["brief", "standard", "deep"]
     assert any(item["kind"] == "xlsx" and item["tier"] == 3 for item in payload["inputs"])
     assert any(item["suffix"] == ".pptx" and item["tier"] == 4 for item in payload["declined"])
@@ -224,8 +224,8 @@ def test_default_cli_uses_configured_server_prose_and_detail(
     source = tmp_path / "notes.md"
     source.write_text("# Cooling policy\n\nKeep pressure below 240 kPa.\n", encoding="utf-8")
     config_path = tmp_path / "config.toml"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config_path))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
     write_user_model_config(
         ModelProfile("http://127.0.0.1:1234", "served-local"),
         force=True,
@@ -288,8 +288,8 @@ def test_cli_fallback_is_opt_in_and_labelled_in_the_result(
     source = tmp_path / "notes.md"
     source.write_text("# Notes\n\nGrounded evidence.\n", encoding="utf-8")
     config_path = tmp_path / "config.toml"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config_path))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
     profile = ModelProfile("http://127.0.0.1:1234", "served-local")
     write_user_model_config(profile, force=True)
     observed = {}
@@ -332,8 +332,8 @@ def test_cli_fallback_is_opt_in_and_labelled_in_the_result(
 def test_explicit_model_off_is_labelled_evidence_mode(tmp_path, monkeypatch, capsys):
     source = tmp_path / "notes.md"
     source.write_text("# Notes\n\nEvidence only.\n", encoding="utf-8")
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     assert main([str(source), "--model", "off", "--out", "json"]) == 0
     payload = json.loads(capsys.readouterr().out)
@@ -347,8 +347,8 @@ def test_environment_model_off_is_labelled_evidence_mode(
 ):
     source = tmp_path / "notes.md"
     source.write_text("# Notes\n\nEvidence only.\n", encoding="utf-8")
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
-    monkeypatch.setenv("AUTOTLDR_MODEL", "off")
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.setenv("PANTLDR_MODEL", "off")
 
     def unexpected_model_check(*args, **kwargs):
         raise AssertionError("model-off must not contact the model server")
@@ -366,8 +366,8 @@ def test_environment_model_off_is_labelled_evidence_mode(
 
 def test_missing_model_fails_before_source_acquisition(tmp_path, monkeypatch, capsys):
     missing_source = tmp_path / "does-not-exist.md"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     assert main([str(missing_source)]) == 1
 
@@ -382,7 +382,7 @@ def test_source_named_version_is_not_stolen_after_option_separator(
     source = tmp_path / "--version"
     source.write_text("Meaning.\n", encoding="utf-8")
     monkeypatch.chdir(tmp_path)
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     assert main(["--out", "json", "--model", "off", "--", "--version"]) == 0
     payload = json.loads(capsys.readouterr().out)
@@ -405,8 +405,8 @@ def test_human_detail_reports_presentation_without_hiding_machine_evidence(
         "\n\n".join(f"## Topic {index}\n\nEvidence {index}." for index in range(12)),
         encoding="utf-8",
     )
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     assert main([str(source), "--model", "off", "--detail", "brief", "--out", "md"]) == 0
     brief = capsys.readouterr().out
@@ -428,8 +428,8 @@ def test_human_sources_name_extracted_and_declined_collection_members(
     root.mkdir()
     (root / "notes.md").write_text("# Notes\n\nSupported.\n", encoding="utf-8")
     (root / "unknown.zzz").write_bytes(b"\x00\x01")
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     assert main([str(root), "--model", "off", "--out", "md"]) == 0
     rendered = capsys.readouterr().out
@@ -447,10 +447,10 @@ def test_bundled_agent_skill_can_be_installed_without_a_source_checkout(
 
     assert main(["integrations", "skill", "--install", str(destination)]) == 0
 
-    installed = destination / "autotldr"
+    installed = destination / "pantldr"
     assert (installed / "SKILL.md").is_file()
     assert (installed / "agents" / "openai.yaml").is_file()
-    assert "Installed AutoTLDR Agent Skill" in capsys.readouterr().out
+    assert "Installed PanTLDR Agent Skill" in capsys.readouterr().out
     assert main(["integrations", "skill", "--install", str(destination)]) == 1
     assert "already exists" in capsys.readouterr().err
 
@@ -478,8 +478,8 @@ def test_watch_uses_configured_prose_for_files_and_rollup(
     source = root / "notes.md"
     source.write_text("# Policy\n\nKeep pressure below 240 kPa.\n", encoding="utf-8")
     config_path = tmp_path / "config.toml"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config_path))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
     write_user_model_config(
         ModelProfile("http://127.0.0.1:1234", "served-local"),
         force=True,
@@ -521,14 +521,14 @@ def test_watch_uses_configured_prose_for_files_and_rollup(
     assert result.succeeded == 1
     assert observed == [("collection", 2), ("collection", 2)]
     assert "Cited model prose" in artifact_path(root, "notes.md").read_text()
-    assert "Cited model prose" in (root / ".autotldr" / ROLLUP_NAME).read_text()
+    assert "Cited model prose" in (root / ".pantldr" / ROLLUP_NAME).read_text()
 
 
 def test_doctor_requires_catalog_identity_and_grounded_completion_probe(
     tmp_path, monkeypatch, capsys
 ):
     config_path = tmp_path / "config.toml"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config_path))
     profile = ModelProfile("http://127.0.0.1:1234", "served-local")
     write_user_model_config(profile, force=True)
     import pantldr.product
@@ -575,7 +575,7 @@ def test_doctor_requires_catalog_identity_and_grounded_completion_probe(
 def test_root_help_and_config_introspection_are_discoverable(
     tmp_path, monkeypatch, capsys
 ):
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
 
     with pytest.raises(SystemExit) as help_exit:
         main(["--help"])
@@ -592,7 +592,7 @@ def test_root_help_and_config_introspection_are_discoverable(
     assert main(["config", "paths"]) == 0
     paths = capsys.readouterr().out
     assert str(tmp_path / "missing.toml") in paths
-    assert ".autotldr.toml" in paths
+    assert ".pantldr.toml" in paths
 
 
 def test_setup_checks_the_catalog_and_persists_server_and_key_name(
@@ -601,7 +601,7 @@ def test_setup_checks_the_catalog_and_persists_server_and_key_name(
     import pantldr.product
 
     config_path = tmp_path / "config.toml"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config_path))
     monkeypatch.setenv("HLAB_KEY", "sk-test")
     observed = []
 
@@ -639,7 +639,7 @@ def test_setup_checks_the_catalog_and_persists_server_and_key_name(
         "http://gateway:4000/v1", "mini/qwen", api_key_env="HLAB_KEY"
     )
     assert "sk-test" not in config_path.read_text()
-    assert "Run `autotldr doctor`" in capsys.readouterr().out
+    assert "Run `pantldr doctor`" in capsys.readouterr().out
 
 
 def test_setup_selects_the_only_listed_model_on_a_local_server(
@@ -648,7 +648,7 @@ def test_setup_selects_the_only_listed_model_on_a_local_server(
     import pantldr.product
 
     config_path = tmp_path / "config.toml"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config_path))
     monkeypatch.setattr(
         pantldr.product, "list_served_models", lambda *_a, **_k: ("only-model",)
     )
@@ -664,8 +664,8 @@ def test_cli_model_id_overrides_only_the_configured_model_name(
 ):
     source = tmp_path / "notes.md"
     source.write_text("# Notes\n\nEvidence.\n", encoding="utf-8")
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "config.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "config.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
     write_user_model_config(ModelProfile("http://gateway:4000", "mini/qwen"))
     observed = {}
 
@@ -686,14 +686,14 @@ def test_cli_model_id_overrides_only_the_configured_model_name(
     assert observed["config"].model == "dynamo/gemma"
     assert observed["config"].endpoint == "http://gateway:4000/v1"
 
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
     with pytest.raises(SystemExit) as unconfigured:
         main([str(source), "--model", "dynamo/gemma"])
     assert unconfigured.value.code == 2
 
 
 class _OpenAIServer:
-    """A real loopback HTTP server that speaks the OpenAI subset AutoTLDR uses."""
+    """A real loopback HTTP server that speaks the OpenAI subset PanTLDR uses."""
 
     def __init__(self, *, models=("served",), key=None, redirect=False, reply=None):
         import threading
@@ -779,9 +779,9 @@ def test_prose_round_trips_through_a_real_openai_compatible_server(
 
     source = tmp_path / "notes.md"
     source.write_text("# Cooling\n\nKeep pressure below 240 kPa.\n", encoding="utf-8")
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "config.toml"))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "config.toml"))
     monkeypatch.setenv("LAB_KEY", "sk-lab")
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     def reply(request):
         pack = json.loads(request["messages"][1]["content"].split("\n", 1)[1])
@@ -817,7 +817,7 @@ def test_prose_round_trips_through_a_real_openai_compatible_server(
     assert posts[0][1:3] == ("/v1/chat/completions", "Bearer sk-lab")
     assert json.loads(posts[0][3])["reasoning_effort"] == "none"
     run = payload["manifest"]["models"][-1]
-    assert run["schema"] == "autotldr-model-run-v3"
+    assert run["schema"] == "pantldr-model-run-v3"
     assert run["endpoint"] == f"{server.base_url}/chat/completions"
     assert run["transport"] == {"implementation": "http-client-v1", "authorization": "bearer"}
     assert run["response_facts"]["reasoning"]["bytes"] == len("PRIVATE THOUGHTS")

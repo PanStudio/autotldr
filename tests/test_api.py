@@ -11,7 +11,7 @@ import typing
 import pytest
 
 import pantldr
-from pantldr.api import AutoTLDRResult, acquire, summarize
+from pantldr.api import PanTLDRResult, acquire, summarize
 from pantldr.router import extract
 from pantldr.synthesis import SynthesisConfig, SynthesisTimeoutError
 
@@ -175,7 +175,7 @@ def test_summarize_composes_grounded_synthesis_and_exact_render(tmp_path):
         budget=12_000,
     )
 
-    assert isinstance(result, AutoTLDRResult)
+    assert isinstance(result, PanTLDRResult)
     assert result.synthesis is not None
     assert result.synthesis.used_fallback is False
     assert len(result.rendered.encode()) <= 12_000

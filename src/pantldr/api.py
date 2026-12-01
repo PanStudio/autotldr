@@ -1,4 +1,4 @@
-"""Composable public pipeline for people embedding AutoTLDR.
+"""Composable public pipeline for people embedding PanTLDR.
 
 The CLI, watch mode, and agent surfaces all reduce to the same three operations:
 acquire/fuse, optionally synthesize, then render.  This module keeps that path
@@ -13,7 +13,7 @@ from typing import Any, Sequence
 
 
 @dataclass(frozen=True, slots=True)
-class AutoTLDRResult:
+class PanTLDRResult:
     """One completed pipeline run and its renderer-independent result."""
 
     extraction: Any
@@ -78,7 +78,7 @@ def acquire(
             acquisitions=(acquisition,),
         )
         result.meta["extensions"] = {
-            "schema": "autotldr-explicit-extension-run-v1",
+            "schema": "pantldr-explicit-extension-run-v1",
             "capabilities": registry.capability_manifest(),
         }
         result.meta["extension_acquisition"] = spec.as_manifest()
@@ -221,7 +221,7 @@ def summarize(
     color: bool = False,
     registry: Any | None = None,
     acquirer: str | None = None,
-) -> AutoTLDRResult:
+) -> PanTLDRResult:
     """Run the complete composable pipeline and return text plus typed state.
 
     Supplying ``synthesis_config`` enables the existing grounded model seam;
@@ -277,7 +277,7 @@ def summarize(
             color=color,
             registry=registry,
         )
-    return AutoTLDRResult(extraction, rendered, synthesis_result)
+    return PanTLDRResult(extraction, rendered, synthesis_result)
 
 
 def apply_product_synthesis(
@@ -321,7 +321,7 @@ def apply_product_synthesis(
 
     if mode == "evidence":
         extraction.meta["product"] = {
-            "schema": "autotldr-product-run-v1",
+            "schema": "pantldr-product-run-v1",
             "mode": "evidence",
             "detail": detail_profile.as_manifest(),
             "resolved_config": resolved,
@@ -382,7 +382,7 @@ def apply_product_synthesis(
             except (AttributeError, TypeError):
                 pass
     completed.meta["product"] = {
-        "schema": "autotldr-product-run-v1",
+        "schema": "pantldr-product-run-v1",
         "mode": "evidence-fallback" if synthesis_result.used_fallback else "prose",
         "detail": detail_profile.as_manifest(),
         "resolved_config": resolved,
@@ -408,7 +408,7 @@ def summarize_product(
     registry: Any | None = None,
     acquirer: str | None = None,
     client: Any | None = None,
-) -> AutoTLDRResult:
+) -> PanTLDRResult:
     """Run acquisition, the product synthesis policy, and one output projection."""
 
     from .product import load_product_config
@@ -460,7 +460,7 @@ def summarize_product(
             color=color,
             registry=registry,
         )
-    return AutoTLDRResult(extraction, rendered, synthesis_result)
+    return PanTLDRResult(extraction, rendered, synthesis_result)
 
 
 def _load_product_extensions(references: Sequence[str]) -> Any:
@@ -615,7 +615,7 @@ def _collection_subject(sources: Sequence[str]) -> str:
 
 
 __all__ = [
-    "AutoTLDRResult",
+    "PanTLDRResult",
     "acquire",
     "apply_product_synthesis",
     "assemble_collection",

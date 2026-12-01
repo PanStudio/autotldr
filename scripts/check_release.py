@@ -29,8 +29,8 @@ def main(argv: list[str]) -> int:
     with zipfile.ZipFile(wheels[0]) as archive:
         wheel_names = archive.namelist()
     required = (
-        "pantldr/integrations/skills/autotldr/SKILL.md",
-        "pantldr/integrations/skills/autotldr/agents/openai.yaml",
+        "pantldr/integrations/skills/pantldr/SKILL.md",
+        "pantldr/integrations/skills/pantldr/agents/openai.yaml",
     )
     for suffix in required:
         if not any(name.endswith(suffix) for name in wheel_names):

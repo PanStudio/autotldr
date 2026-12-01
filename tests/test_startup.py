@@ -1,6 +1,6 @@
 """The cold-start contract.
 
-Python's import cost is the one thing that can make AutoTLDR feel unlike a Unix
+Python's import cost is the one thing that can make PanTLDR feel unlike a Unix
 tool, and it degrades silently: someone adds a convenient top-level import, every
 invocation gets 200ms slower, and nobody notices for a month.
 

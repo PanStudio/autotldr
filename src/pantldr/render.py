@@ -24,7 +24,7 @@ from .unit import Extraction, GapKind, GroundedStatement, Origin, Relation, Unit
 SCHEMA_VERSION = 2
 COUNTER_NAME = "utf8-byte-v1"
 COUNTER_SCOPE = "complete-output"
-EXTENSION_RENDER_ENVELOPE_SCHEMA = "autotldr-extension-render-envelope-v1"
+EXTENSION_RENDER_ENVELOPE_SCHEMA = "pantldr-extension-render-envelope-v1"
 HUMAN_DROP_RECORD_WIRE = "drop-v1"
 
 _Rendered = str | bytes
@@ -699,7 +699,7 @@ def _settle_used(
         bundle.manifest.setdefault(
             "extensions",
             {
-                "schema": "autotldr-explicit-extension-run-v1",
+                "schema": "pantldr-explicit-extension-run-v1",
                 "requested": None,
                 "capabilities": options.extension_capabilities,
             },
@@ -1345,8 +1345,8 @@ def _build_html(bundle: Bundle, options: _RenderOptions) -> str:
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        f"<title>AutoTLDR — {_html_safe(bundle.subject)}</title>",
-        '<meta name="generator" content="AutoTLDR">',
+        f"<title>PanTLDR — {_html_safe(bundle.subject)}</title>",
+        '<meta name="generator" content="PanTLDR">',
         "<style>",
         _HTML_CSS.rstrip(),
         "</style>",
@@ -1354,7 +1354,7 @@ def _build_html(bundle: Bundle, options: _RenderOptions) -> str:
         "<body>",
         '<a class="skip-link" href="#main">Skip to semantic brief</a>',
         '<header class="masthead">',
-        f'<div class="kicker">AutoTLDR · {_html_safe(bundle.kind)}</div>',
+        f'<div class="kicker">PanTLDR · {_html_safe(bundle.kind)}</div>',
         f"<h1>{_html_safe(bundle.subject)}</h1>",
         '<p class="dek">A bounded semantic brief with addressable evidence and an explicit omission audit.</p>',
         '<div class="status-rail" aria-label="Artifact status">',
@@ -1658,7 +1658,7 @@ def _build_html(bundle: Bundle, options: _RenderOptions) -> str:
         [
             "</section>",
             "</main>",
-            '<footer class="document-footer">Self-contained AutoTLDR artifact · no scripts · no network assets</footer>',
+            '<footer class="document-footer">Self-contained PanTLDR artifact · no scripts · no network assets</footer>',
             "</body>",
             "</html>",
         ]
@@ -1672,7 +1672,7 @@ def _build_markdown(bundle: Bundle, options: _RenderOptions) -> str:
     presented_relations = _presented_relations(bundle, presented_units)
     productized = product_mode is not None
     presented_sources, source_count = _presented_sources(bundle)
-    title = "AutoTLDR evidence map" if product_mode == "evidence" else "AutoTLDR"
+    title = "PanTLDR evidence map" if product_mode == "evidence" else "PanTLDR"
     lines = [
         f"# {title}: {_markdown_code_span(bundle.subject)}",
         "",
@@ -1852,7 +1852,7 @@ def _build_ansi(bundle: Bundle, options: _RenderOptions) -> str:
     presented_units = _presented_units(bundle)
     presented_relations = _presented_relations(bundle, presented_units)
     presented_sources, source_count = _presented_sources(bundle)
-    title = "AutoTLDR evidence map" if product_mode == "evidence" else "AutoTLDR"
+    title = "PanTLDR evidence map" if product_mode == "evidence" else "PanTLDR"
     lines = [paint("1;36", title) + f"  {_ansi_safe(bundle.subject)}"]
     if product_mode is not None:
         status = (

@@ -32,7 +32,7 @@ LEGACY_PROTOCOL_VERSION = "2025-11-25"
 TASKS_EXTENSION = "io.modelcontextprotocol/tasks"
 TOOL_NAME = "autotldr_summarize"
 
-_SERVER_INFO = {"name": "autotldr", "version": __version__}
+_SERVER_INFO = {"name": "pantldr", "version": __version__}
 _SERVER_META = {"io.modelcontextprotocol/serverInfo": _SERVER_INFO}
 _TASK_TTL_MS = 86_400_000
 _TASK_POLL_MS = 250
@@ -72,7 +72,7 @@ _TOOL_INPUT_SCHEMA: dict[str, Any] = {
             "minimum": 1,
             "maximum": _MAX_BUDGET,
             "default": _DEFAULT_BUDGET,
-            "description": "Hard utf8-byte-v1 ceiling for rendered AutoTLDR output.",
+            "description": "Hard utf8-byte-v1 ceiling for rendered PanTLDR output.",
         },
         "detail": {
             "type": "string",
@@ -89,7 +89,7 @@ _TOOL_INPUT_SCHEMA: dict[str, Any] = {
             "type": "boolean",
             "description": (
                 "Override configured fallback policy. Omit this field to use the "
-                "shared AutoTLDR configuration; true or false is authoritative."
+                "shared PanTLDR configuration; true or false is authoritative."
             ),
         },
     },
@@ -99,7 +99,7 @@ _TOOL_INPUT_SCHEMA: dict[str, Any] = {
 
 _TOOL = {
     "name": TOOL_NAME,
-    "title": "Summarize local sources with AutoTLDR",
+    "title": "Summarize local sources with PanTLDR",
     "description": (
         "Extract, fuse, and summarize root-scoped local files or collections with "
         "exact origins, configured model prose, and a hard output budget."
@@ -606,7 +606,7 @@ def _validate_roots(values: tuple[Path, ...]) -> tuple[Path, ...]:
 
 
 def _configured_roots() -> tuple[Path, ...]:
-    encoded = os.environ.get("AUTOTLDR_MCP_ROOTS")
+    encoded = os.environ.get("PANTLDR_MCP_ROOTS")
     if not encoded:
         return ()
     return _validate_roots(tuple(Path(item) for item in encoded.split(os.pathsep) if item))
@@ -765,7 +765,7 @@ def _named_tool_error(exc: Exception) -> tuple[str, str]:
     if name == "ModelUnavailable":
         return (
             "MODEL_UNAVAILABLE",
-            "The configured model server is not ready; run autotldr setup and doctor.",
+            "The configured model server is not ready; run pantldr setup and doctor.",
         )
     if name in {
         "SynthesisError",
@@ -778,7 +778,7 @@ def _named_tool_error(exc: Exception) -> tuple[str, str]:
         )
     return (
         "PROCESSING_FAILED",
-        "AutoTLDR could not process the local source safely.",
+        "PanTLDR could not process the local source safely.",
     )
 
 
@@ -840,7 +840,7 @@ def _start_task_worker(task_id: str) -> int:
     import subprocess
 
     environment = os.environ.copy()
-    environment["AUTOTLDR_MCP_TASK_DIR"] = str(_task_store().root)
+    environment["PANTLDR_MCP_TASK_DIR"] = str(_task_store().root)
     process = subprocess.Popen(
         [sys.executable, "-m", "pantldr.mcp", "--run-task", task_id],
         stdin=subprocess.DEVNULL,
@@ -880,7 +880,7 @@ def _run_task(task_id: str) -> None:
             _task_store().update(
                 task_id,
                 status="completed",
-                statusMessage="Local AutoTLDR processing completed.",
+                statusMessage="Local PanTLDR processing completed.",
                 result=result,
             )
     except Exception:
@@ -900,14 +900,14 @@ def _task_store() -> _TaskStore:
     if _STORE is None:
         with _STORE_LOCK:
             if _STORE is None:
-                configured = os.environ.get("AUTOTLDR_MCP_TASK_DIR")
+                configured = os.environ.get("PANTLDR_MCP_TASK_DIR")
                 if configured:
                     root = Path(configured)
                 else:
                     state = os.environ.get("XDG_STATE_HOME")
                     root = (
                         Path(state) if state else Path.home() / ".local" / "state"
-                    ) / "autotldr" / "mcp-tasks"
+                    ) / "pantldr" / "mcp-tasks"
                 _STORE = _TaskStore(root)
     return _STORE
 
@@ -1105,8 +1105,8 @@ def _parser():
     import argparse
 
     parser = argparse.ArgumentParser(
-        prog="autotldr mcp",
-        description="Serve root-scoped AutoTLDR tools over local stdio MCP.",
+        prog="pantldr mcp",
+        description="Serve root-scoped PanTLDR tools over local stdio MCP.",
     )
     parser.add_argument(
         "--root",

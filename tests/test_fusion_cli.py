@@ -248,7 +248,7 @@ def test_multi_source_usage_errors_are_exit_2_and_emit_no_stdout(tmp_path):
         stdout, stderr = _decode(completed)
         assert completed.returncode == 2
         assert stdout == ""
-        assert "usage: autotldr" in stderr
+        assert "usage: pantldr" in stderr
         assert expected in stderr
 
 

@@ -55,7 +55,7 @@ def sample_tables(tmp_path: Path):
             pa.field("score", pa.float64(), nullable=True),
             pa.field("active", pa.bool_(), nullable=False),
         ],
-        metadata={"app": "autotldr-test", "version": "1.0"},
+        metadata={"app": "pantldr-test", "version": "1.0"},
     )
 
     data = [
@@ -135,7 +135,7 @@ def test_extract_arrow_file(sample_tables):
     assert "4 fields" in t_unit.content
     assert t_unit.meta["field_count"] == 4
     assert t_unit.meta["batch_count"] == 1
-    assert t_unit.meta["metadata"]["app"] == "autotldr-test"
+    assert t_unit.meta["metadata"]["app"] == "pantldr-test"
 
     # Field units
     field_units = [u for u in extraction.units if u.origin.ref.startswith("field:")]

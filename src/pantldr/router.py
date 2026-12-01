@@ -8,7 +8,7 @@ Two rules this module exists to enforce:
    extractor that understands it natively.
 
 2. **Nothing is imported until it is needed.** The extractor module is resolved
-   by name and imported at call time, so ``autotldr notes.md`` never pays for
+   by name and imported at call time, so ``pantldr notes.md`` never pays for
    pymupdf or openpyxl. This is what keeps the cold-start contract honest.
 """
 
@@ -46,7 +46,7 @@ class HttpRequestLimitExceeded(RuntimeError):
 
 @dataclass(frozen=True, slots=True)
 class Handler:
-    """A format AutoTLDR knows how to read."""
+    """A format PanTLDR knows how to read."""
 
     kind: str
     module: str
@@ -102,7 +102,7 @@ class _LocalSnapshotContext:
         import tempfile
 
         path = self.logical_path
-        temporary = tempfile.TemporaryDirectory(prefix="autotldr-snapshot-")
+        temporary = tempfile.TemporaryDirectory(prefix="pantldr-snapshot-")
         self._temporary = temporary
         directory = Path(temporary.name)
         source_fd: int | None = None
@@ -123,7 +123,7 @@ class _LocalSnapshotContext:
             identity = _stat_identity(before)
             if _stat_identity(path_before) != identity:
                 raise ValueError(
-                    f"{path.name}: source changed while AutoTLDR was opening it; retry"
+                    f"{path.name}: source changed while PanTLDR was opening it; retry"
                 )
 
             # Record both database families before the first source byte is
@@ -155,7 +155,7 @@ class _LocalSnapshotContext:
                 path_after = path.stat()
             except OSError as exc:
                 raise ValueError(
-                    f"{path.name}: source changed while AutoTLDR was reading it; retry"
+                    f"{path.name}: source changed while PanTLDR was reading it; retry"
                 ) from exc
             if (
                 _stat_identity(after) != identity
@@ -163,7 +163,7 @@ class _LocalSnapshotContext:
                 or byte_count != before.st_size
             ):
                 raise ValueError(
-                    f"{path.name}: source changed while AutoTLDR was reading it; retry"
+                    f"{path.name}: source changed while PanTLDR was reading it; retry"
                 )
 
             # The writer descriptor has finished. Seal the shared inode before
@@ -346,7 +346,7 @@ _BY_SUFFIX: dict[str, Handler] = {
 }
 
 # Formats named in MATRIX.md that v1 deliberately does not handle. Meeting one
-# is not a failure: AutoTLDR says which format it was and which tier owns it,
+# is not a failure: PanTLDR says which format it was and which tier owns it,
 # then moves on. In a folder run, one unsupported file never stalls the fusion.
 _DEFERRED: dict[str, tuple[str, int]] = {
     ".zip": ("archive", 2),
@@ -2610,7 +2610,7 @@ def _attach_extension_capabilities(
     if registry is None or not len(registry):  # type: ignore[arg-type]
         return
     result.meta["extensions"] = {
-        "schema": "autotldr-explicit-extension-run-v1",
+        "schema": "pantldr-explicit-extension-run-v1",
         "requested": None,
         "capabilities": registry.capability_manifest(),  # type: ignore[attr-defined]
     }
@@ -2784,7 +2784,7 @@ def _fetch_http(
     request = Request(
         url,
         headers={
-            "User-Agent": "AutoTLDR/0.1 (+https://github.com/autotldr)",
+            "User-Agent": "PanTLDR/0.1 (+https://github.com/PanStudio/autotldr)",
             "Accept-Encoding": "identity",
             "Connection": "close",
         },

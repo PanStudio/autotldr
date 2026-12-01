@@ -1,7 +1,7 @@
-"""AutoTLDR: point it at anything, get back what it means.
+"""PanTLDR: point it at anything, get back what it means.
 
 Nothing heavy is imported here. The package root is on the cold-start path of
-every invocation, including ``autotldr --help``, and the startup contract in
+every invocation, including ``pantldr --help``, and the startup contract in
 tests/test_startup.py enforces that.
 """
 
@@ -13,12 +13,12 @@ from typing import TYPE_CHECKING, Any, Sequence
 from ._version import __version__
 
 if TYPE_CHECKING:
-    from .api import AutoTLDRResult
+    from .api import PanTLDRResult
 else:
     # Keep runtime introspection safe without importing the public pipeline on
     # every CLI start. The concrete result type remains available from
     # ``pantldr.api`` once a pipeline function is actually called.
-    AutoTLDRResult = Any
+    PanTLDRResult = Any
 
 
 def acquire(
@@ -58,8 +58,8 @@ def summarize(
     color: bool = False,
     registry: Any | None = None,
     acquirer: str | None = None,
-) -> AutoTLDRResult:
-    """Lazily run AutoTLDR's composable public pipeline."""
+) -> PanTLDRResult:
+    """Lazily run PanTLDR's composable public pipeline."""
 
     from .api import summarize as _summarize
 
@@ -97,7 +97,7 @@ def summarize_product(
     registry: Any | None = None,
     acquirer: str | None = None,
     client: Any | None = None,
-) -> AutoTLDRResult:
+) -> PanTLDRResult:
     """Lazily run the configured first-user product pipeline."""
 
     from .api import summarize_product as _summarize_product

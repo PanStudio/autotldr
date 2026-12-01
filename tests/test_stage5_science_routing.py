@@ -64,7 +64,7 @@ CANARY_ORC = "RAW_CANARY_ORC_TABLE_ROW_3377"
 def _assert_canary_not_present(
     obj: object, canary: str, _visited: set[int] | None = None
 ) -> None:
-    """Traverse only exact known AutoTLDR IR concrete types and exact built-in primitives."""
+    """Traverse only exact known PanTLDR IR concrete types and exact built-in primitives."""
     if _visited is None:
         _visited = set()
     obj_id = id(obj)
@@ -108,7 +108,7 @@ def _assert_canary_not_present(
             _assert_canary_not_present(item, canary, _visited)
         return
 
-    # 4. Exact AutoTLDR IR dataclasses
+    # 4. Exact PanTLDR IR dataclasses
     if obj_type is Extraction:
         ext: Extraction = obj  # type: ignore[assignment]
         _assert_canary_not_present(ext.source, canary, _visited)
@@ -721,13 +721,13 @@ def test_local_file_extraction_invariants(science_fixtures: dict[str, Path]):
             assert u.origin.source == str(p)
             assert str(p) in u.origin.source
             # Ensure private snapshot path does not leak
-            assert "autotldr-snapshot" not in u.origin.source
-            assert "autotldr-snapshot" not in u.origin.ref
-            assert "autotldr-snapshot" not in u.content
+            assert "pantldr-snapshot" not in u.origin.source
+            assert "pantldr-snapshot" not in u.origin.ref
+            assert "pantldr-snapshot" not in u.content
 
         for gap in res1.gaps:
             assert gap.origin.source == str(p)
-            assert "autotldr-snapshot" not in gap.origin.source
+            assert "pantldr-snapshot" not in gap.origin.source
 
         # Invariant 2: Exact byte count and sha256 manifest
         manifest = res1.meta["inputs"][0]
@@ -1031,19 +1031,19 @@ def test_public_extract_url_all_science_routes(
         for u in res.units:
             assert u.role is Role.UNKNOWN
             assert u.origin.source == url
-            assert "autotldr-snapshot" not in u.origin.source
-            assert "autotldr-snapshot" not in u.origin.ref
+            assert "pantldr-snapshot" not in u.origin.source
+            assert "pantldr-snapshot" not in u.origin.ref
 
         # Exact origins on gaps
         for gap in res.gaps:
             assert gap.origin.source == url
-            assert "autotldr-snapshot" not in gap.origin.source
+            assert "pantldr-snapshot" not in gap.origin.source
 
         # Exact origins on summary claims
         for claim in res.summary_claims:
             for origin in claim.origins:
                 assert origin.source == url
-                assert "autotldr-snapshot" not in origin.source
+                assert "pantldr-snapshot" not in origin.source
 
         # Relation closure over emitted units
         for rel in res.relations:
@@ -1121,16 +1121,16 @@ def test_collection_directory_leaves(tmp_path: Path, science_fixtures: dict[str,
         for u in ext.units:
             assert u.role is Role.UNKNOWN
             assert u.origin.source == expected_logical_source
-            assert "autotldr-snapshot" not in u.origin.source
+            assert "pantldr-snapshot" not in u.origin.source
 
         for gap in ext.gaps:
             assert gap.origin.source == expected_logical_source
-            assert "autotldr-snapshot" not in gap.origin.source
+            assert "pantldr-snapshot" not in gap.origin.source
 
         for claim in ext.summary_claims:
             for origin in claim.origins:
                 assert origin.source == expected_logical_source
-                assert "autotldr-snapshot" not in origin.source
+                assert "pantldr-snapshot" not in origin.source
             for ev_id in claim.evidence_unit_ids:
                 assert ev_id in unit_ids
 
@@ -1183,16 +1183,16 @@ def test_collection_archive_leaves(tmp_path: Path, science_fixtures: dict[str, P
         for u in ext.units:
             assert u.role is Role.UNKNOWN
             assert u.origin.source == expected_logical_source
-            assert "autotldr-snapshot" not in u.origin.source
+            assert "pantldr-snapshot" not in u.origin.source
 
         for gap in ext.gaps:
             assert gap.origin.source == expected_logical_source
-            assert "autotldr-snapshot" not in gap.origin.source
+            assert "pantldr-snapshot" not in gap.origin.source
 
         for claim in ext.summary_claims:
             for origin in claim.origins:
                 assert origin.source == expected_logical_source
-                assert "autotldr-snapshot" not in origin.source
+                assert "pantldr-snapshot" not in origin.source
             for ev_id in claim.evidence_unit_ids:
                 assert ev_id in unit_ids
 
@@ -1478,7 +1478,7 @@ def test_missing_numpy_dependency_isolated(
     assert "pantldr[data]" in msg_local
     assert "numpy" in msg_local.lower() or "scientific array" in msg_local.lower()
     assert str(p_npy) in msg_local
-    assert "autotldr-snapshot" not in msg_local
+    assert "pantldr-snapshot" not in msg_local
     assert "pyarrow" not in msg_local
     assert raw_canary not in msg_local
     assert raw_repr not in msg_local
@@ -1491,7 +1491,7 @@ def test_missing_numpy_dependency_isolated(
     assert "pantldr[data]" in msg_stdin
     assert "numpy" in msg_stdin.lower() or "scientific array" in msg_stdin.lower()
     assert "<stdin>" in msg_stdin
-    assert "autotldr-snapshot" not in msg_stdin
+    assert "pantldr-snapshot" not in msg_stdin
     assert "/tmp/" not in msg_stdin
     assert "pyarrow" not in msg_stdin
     assert raw_canary not in msg_stdin
@@ -1505,7 +1505,7 @@ def test_missing_numpy_dependency_isolated(
     assert "pantldr[data]" in msg_url
     assert "numpy" in msg_url.lower() or "scientific array" in msg_url.lower()
     assert url_npy in msg_url
-    assert "autotldr-snapshot" not in msg_url
+    assert "pantldr-snapshot" not in msg_url
     assert "/tmp/" not in msg_url
     assert "pyarrow" not in msg_url
     assert raw_canary not in msg_url
@@ -1538,7 +1538,7 @@ def test_missing_pyarrow_dependency_isolated(
     assert "pantldr[data]" in msg_local
     assert "pyarrow" in msg_local.lower() or "arrow" in msg_local.lower()
     assert str(p_arrow) in msg_local
-    assert "autotldr-snapshot" not in msg_local
+    assert "pantldr-snapshot" not in msg_local
     assert "numpy" not in msg_local
     assert raw_canary not in msg_local
     assert raw_repr not in msg_local
@@ -1551,7 +1551,7 @@ def test_missing_pyarrow_dependency_isolated(
     assert "pantldr[data]" in msg_stdin
     assert "pyarrow" in msg_stdin.lower() or "arrow" in msg_stdin.lower()
     assert "<stdin>" in msg_stdin
-    assert "autotldr-snapshot" not in msg_stdin
+    assert "pantldr-snapshot" not in msg_stdin
     assert "/tmp/" not in msg_stdin
     assert "numpy" not in msg_stdin
     assert raw_canary not in msg_stdin
@@ -1565,7 +1565,7 @@ def test_missing_pyarrow_dependency_isolated(
     assert "pantldr[data]" in msg_url
     assert "pyarrow" in msg_url.lower() or "arrow" in msg_url.lower()
     assert url_arrow in msg_url
-    assert "autotldr-snapshot" not in msg_url
+    assert "pantldr-snapshot" not in msg_url
     assert "/tmp/" not in msg_url
     assert "numpy" not in msg_url
     assert raw_canary not in msg_url

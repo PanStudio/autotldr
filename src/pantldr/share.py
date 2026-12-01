@@ -291,7 +291,7 @@ def _stabilize_pdf_size(payload: bytes, *, minimum_size: int = 0) -> bytes:
     eof = payload.rfind(b"%%EOF")
     if startxref < 0 or eof < startxref or payload[eof:].rstrip() != b"%%EOF":
         raise ValueError("generated PDF lacks one terminal startxref/%%EOF trailer")
-    marker = b"% AutoTLDR deterministic byte padding "
+    marker = b"% PanTLDR deterministic byte padding "
     missing = target - len(payload)
     if missing < len(marker) + 1:  # pragma: no cover - headroom exceeds marker
         target += _PDF_SIZE_QUANTUM

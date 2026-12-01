@@ -55,7 +55,7 @@ def test_identical_resave_is_a_content_hash_noop(tmp_path: Path) -> None:
 
     first = run_once(source, budget=_GENEROUS_BUDGET)
     per_file = artifact_path(source, "notes.md")
-    rollup = source / ".autotldr" / ROLLUP_NAME
+    rollup = source / ".pantldr" / ROLLUP_NAME
     first_file_stat = per_file.stat()
     first_rollup_stat = rollup.stat()
 
@@ -81,7 +81,7 @@ def test_changed_file_updates_its_artifact_and_rollup(tmp_path: Path) -> None:
     result = run_once(source, budget=_GENEROUS_BUDGET)
 
     per_file = artifact_path(source, "plan.md")
-    rollup = source / ".autotldr" / ROLLUP_NAME
+    rollup = source / ".pantldr" / ROLLUP_NAME
     assert result.changed == result.succeeded == 1
     assert result.rollup_written
     assert "Second version with a new decision." in per_file.read_text("utf-8")
@@ -104,14 +104,14 @@ def test_one_bad_file_does_not_stall_a_good_sibling(tmp_path: Path) -> None:
     assert result.failed == 1
     assert artifact_path(source, "good.md").is_file()
     assert not artifact_path(source, "bad.png").exists()
-    assert (source / ".autotldr" / ROLLUP_NAME).is_file()
+    assert (source / ".pantldr" / ROLLUP_NAME).is_file()
     by_path = {item.path: item for item in snapshot.files}
     assert by_path["good.md"].status == "ok"
     assert by_path["bad.png"].status == "error"
     assert "UnsupportedFormat" in (by_path["bad.png"].error or "")
     assert snapshot.last_run is not None
     assert snapshot.last_run.status == "partial"
-    rollup = (source / ".autotldr" / ROLLUP_NAME).read_text("utf-8")
+    rollup = (source / ".pantldr" / ROLLUP_NAME).read_text("utf-8")
     assert "bad.png" in rollup
     assert "UnsupportedFormat" in rollup
 
@@ -194,7 +194,7 @@ def test_watch_retries_failed_rollup_when_files_are_unchanged(
     repaired = run_once(tmp_path)
     assert repaired.unchanged == 1
     assert repaired.rollup_written
-    assert "Second source version." in (tmp_path / ".autotldr" / ROLLUP_NAME).read_text()
+    assert "Second source version." in (tmp_path / ".pantldr" / ROLLUP_NAME).read_text()
 
 
 def test_watch_does_not_cache_a_different_acquired_snapshot(
@@ -235,7 +235,7 @@ def test_store_uses_wal_and_status_is_read_only(tmp_path: Path) -> None:
     unwatched.mkdir()
     empty = status(unwatched)
     assert empty.journal_mode == "absent"
-    assert not (unwatched / ".autotldr").exists()
+    assert not (unwatched / ".pantldr").exists()
 
     source = tmp_path / "inbox"
     source.mkdir()
@@ -251,7 +251,7 @@ def test_store_uses_wal_and_status_is_read_only(tmp_path: Path) -> None:
         assert connection.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
         assert connection.execute(
             "SELECT value FROM metadata WHERE key = 'schema'"
-        ).fetchone()[0] == "autotldr-watch-store-v1"
+        ).fetchone()[0] == "pantldr-watch-store-v1"
 
 
 def test_recursive_policy_and_hidden_entries_have_stable_artifacts(
@@ -263,7 +263,7 @@ def test_recursive_policy_and_hidden_entries_have_stable_artifacts(
     _write_markdown(source / "nested" / "deep.md", "Deep", "Visible nested input.")
     _write_markdown(source / ".hidden.md", "Hidden", "Must be ignored.")
     _write_markdown(source / ".git" / "config.md", "Git", "Must be ignored.")
-    generated = source / ".autotldr" / "injected.md"
+    generated = source / ".pantldr" / "injected.md"
     _write_markdown(generated, "Generated", "Must never re-enter acquisition.")
 
     nonrecursive = run_once(source, recursive=False, budget=_GENEROUS_BUDGET)
@@ -276,8 +276,8 @@ def test_recursive_policy_and_hidden_entries_have_stable_artifacts(
     assert artifact_path(source, "nested/deep.md").is_file()
     assert not artifact_path(source, ".hidden.md").exists()
     assert not artifact_path(source, ".git/config.md").exists()
-    assert not artifact_path(source, ".autotldr/injected.md").exists()
-    temporary_artifacts = list((source / ".autotldr").rglob("*.tmp"))
+    assert not artifact_path(source, ".pantldr/injected.md").exists()
+    temporary_artifacts = list((source / ".pantldr").rglob("*.tmp"))
     assert temporary_artifacts == []
 
 

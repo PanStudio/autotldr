@@ -144,7 +144,7 @@ def project(result: Extraction, selected_indexes: set[int]) -> Bundle:
                 "blake2b-128-framed-content-origins-evidence-v1"
             ),
             "versions": {
-                "autotldr": __version__,
+                "pantldr": __version__,
                 "representation": 2,
             },
         },

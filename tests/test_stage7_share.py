@@ -225,7 +225,7 @@ def test_markdown_treats_every_source_field_as_untrusted(cite: bool) -> None:
     assert "```\n# code stays code\n````" in text
     assert "<script>code</script>\\x07\\u2066" in text
 
-    for renderer_heading in ("# AutoTLDR:", "## Units", "## Relations", "## Gaps"):
+    for renderer_heading in ("# PanTLDR:", "## Units", "## Relations", "## Gaps"):
         assert renderer_heading in text
     if cite:
         assert re.search(r"(?<!\\)\]\(https://attacker\.test", text) is None
@@ -472,7 +472,7 @@ def test_pdf_is_a4_paginated_linked_and_byte_deterministic() -> None:
     assert first.startswith(b"%PDF-")
     assert first == second
     assert first.rstrip().endswith(b"%%EOF")
-    assert first.rfind(b"AutoTLDR deterministic byte padding") < first.rfind(
+    assert first.rfind(b"PanTLDR deterministic byte padding") < first.rfind(
         b"startxref"
     )
     with pymupdf.open(stream=first, filetype="pdf") as document:

@@ -143,7 +143,7 @@ def acquire_virtual(source):
     )
 
 
-def autotldr_extension():
+def pantldr_extension():
     return [
         ExtractorSpec(
             name="weird",
@@ -169,7 +169,7 @@ def autotldr_extension():
             callable="build_wire",
             aliases=("wire-json",),
             suffixes=(".wire",),
-            media_types=("application/x-autotldr-wire",),
+            media_types=("application/x-pantldr-wire",),
             supports_citations=False,
         ),
     ]
@@ -221,7 +221,7 @@ def test_extension_routes_signature_kind_media_and_nested_members(
     registry, _reference = _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_runtime_routes",
+        "pantldr_test_runtime_routes",
     )
 
     signed = tmp_path / "signed.bin"
@@ -284,7 +284,7 @@ def test_cli_records_capabilities_and_external_renderer_exact_bytes(
     _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_runtime_cli",
+        "pantldr_test_runtime_cli",
     )
     source = tmp_path / "facts.wfx"
     source.write_text("alpha|beta|gamma", encoding="utf-8")
@@ -293,7 +293,7 @@ def test_cli_records_capabilities_and_external_renderer_exact_bytes(
         [
             str(source),
             "--extension",
-            "autotldr_test_runtime_cli",
+            "pantldr_test_runtime_cli",
             "--out",
             "wire-json",
             "--no-cite",
@@ -307,14 +307,14 @@ def test_cli_records_capabilities_and_external_renderer_exact_bytes(
     assert status == cli_module.EXIT_OK
     assert captured.err == ""
     assert captured.out.endswith("\n")
-    assert envelope["schema"] == "autotldr-extension-render-envelope-v1"
+    assert envelope["schema"] == "pantldr-extension-render-envelope-v1"
     assert envelope["format"]["name"] == "wire"
     selection = payload["manifest"]["selection"]
     assert selection["used"] == len(captured.out.encode("utf-8"))
     assert selection["counter"] == "utf8-byte-v1"
     assert renderer_payload["options"]["output"] == "wire"
     extension_run = payload["manifest"]["extensions"]
-    assert extension_run["requested"] == ["autotldr_test_runtime_cli"]
+    assert extension_run["requested"] == ["pantldr_test_runtime_cli"]
     assert extension_run["capabilities"]["counts"] == {
         "extractors": 1,
         "acquisitions": 1,
@@ -331,7 +331,7 @@ def test_external_renderer_is_inside_the_budget_and_utf8_boundary(
     registry, _reference = _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_runtime_budget",
+        "pantldr_test_runtime_budget",
     )
     source = tmp_path / "large.wfx"
     source.write_text(
@@ -476,13 +476,13 @@ def test_external_acquirer_is_explicit_validated_and_manifested(
     registry, _reference = _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_runtime_acquirer",
+        "pantldr_test_runtime_acquirer",
     )
     status = cli_module.main(
         [
             "memory:demo",
             "--extension",
-            "autotldr_test_runtime_acquirer",
+            "pantldr_test_runtime_acquirer",
             "--acquirer",
             "virtual",
             "--out",
@@ -533,12 +533,12 @@ def test_unknown_cli_acquirer_is_usage_error_before_source_acquisition(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
     _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_unknown_runtime_acquirer",
+        "pantldr_test_unknown_runtime_acquirer",
     )
 
     def fail_acquire(*_args, **_kwargs):
@@ -550,7 +550,7 @@ def test_unknown_cli_acquirer_is_usage_error_before_source_acquisition(
             [
                 "memory:demo",
                 "--extension",
-                "autotldr_test_unknown_runtime_acquirer",
+                "pantldr_test_unknown_runtime_acquirer",
                 "--acquirer",
                 "not-registered",
                 "--out",
@@ -603,7 +603,7 @@ def test_extension_renderer_runtime_output_is_validated(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_bad_runtime_renderer",
+        "pantldr_test_bad_runtime_renderer",
         build,
         name="badwire",
     )
@@ -637,7 +637,7 @@ def test_external_renderer_payload_cannot_omit_core_envelope_or_final_newline(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_omitting_renderer",
+        "pantldr_test_omitting_renderer",
         build,
     )
     unit = Unit(
@@ -685,7 +685,7 @@ def test_oversized_external_payload_has_named_mandatory_envelope_failure(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_oversized_renderer",
+        "pantldr_test_oversized_renderer",
         build,
         name="huge-wire",
     )
@@ -722,7 +722,7 @@ def test_nondeterministic_external_payload_fails_closed(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_nondeterministic_renderer",
+        "pantldr_test_nondeterministic_renderer",
         build,
         name="changing-wire",
     )
@@ -754,7 +754,7 @@ def test_external_envelope_preserves_claim_evidence_closure_and_drop_inventory(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_claim_renderer",
+        "pantldr_test_claim_renderer",
         build,
         name="claim-wire",
     )
@@ -983,7 +983,7 @@ def test_cli_model_flag_fails_before_synthesis_import_or_http(
     capsys: pytest.CaptureFixture[str],
     tmp_path: Path,
 ) -> None:
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
     calls = {"synthesis": 0, "http": 0}
     fake_synthesis = types.ModuleType("pantldr.synthesis")
 
