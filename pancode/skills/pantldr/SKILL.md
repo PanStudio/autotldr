@@ -1,6 +1,6 @@
 ---
-name: autotldr
-description: "Grounded evidence for local files, folders and mixed-format collections from AutoTLDR's native extractors: spreadsheet formula graphs, dataset structure, document and code units, cross-file links, and named gaps, every unit addressed to its source, under an exact output budget. Use it to learn what a source means before answering from it. Not for editing or converting files."
+name: pantldr
+description: "Grounded evidence for local files, folders and mixed-format collections from PanTLDR's native extractors: spreadsheet formula graphs, dataset structure, document and code units, cross-file links, and named gaps, every unit addressed to its source, under an exact output budget. Use it to learn what a source means before answering from it. Not for editing or converting files."
 triggers:
   - what does this folder contain
   - summarize these files with citations
@@ -11,17 +11,17 @@ triggers:
   - what does this source not document
 ---
 
-# AutoTLDR evidence, your prose
+# PanTLDR evidence, your prose
 
-AutoTLDR extracts; you write the answer. Ask it for evidence, not prose: you
-are already the writer, and AutoTLDR's own prose mode needs a second model
+PanTLDR extracts; you write the answer. Ask it for evidence, not prose: you
+are already the writer, and PanTLDR's own prose mode needs a second model
 configured outside this session.
 
-Call the `autotldr_summarize` tool served by this plugin's `autotldr` MCP
-server. PanCode names it `mcp_autotldr__autotldr_summarize`, and Claude Code
-`mcp__autotldr__autotldr_summarize`. When the server is not available, run the
+Call the `pantldr_summarize` tool served by this plugin's `pantldr` MCP
+server. PanCode names it `mcp_pantldr__pantldr_summarize`, and Claude Code
+`mcp__pantldr__pantldr_summarize`. When the server is not available, run the
 CLI with the same choices instead:
-`autotldr --model off --out json --detail standard --budget 65536 -- "PATH"`.
+`pantldr --model off --out json --detail standard --budget 65536 -- "PATH"`.
 
 ## The call
 

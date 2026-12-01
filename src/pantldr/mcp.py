@@ -30,7 +30,7 @@ from ._version import __version__
 PROTOCOL_VERSION = "2026-07-28"
 LEGACY_PROTOCOL_VERSION = "2025-11-25"
 TASKS_EXTENSION = "io.modelcontextprotocol/tasks"
-TOOL_NAME = "autotldr_summarize"
+TOOL_NAME = "pantldr_summarize"
 
 _SERVER_INFO = {"name": "pantldr", "version": __version__}
 _SERVER_META = {"io.modelcontextprotocol/serverInfo": _SERVER_INFO}
@@ -332,7 +332,7 @@ class MCPServer:
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": _SERVER_INFO,
                 "instructions": (
-                    "Use autotldr_summarize for configured-root local sources; "
+                    "Use pantldr_summarize for configured-root local sources; "
                     "URLs are refused. Prose is the default; evidence mode is explicit."
                 ),
             },

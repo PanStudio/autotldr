@@ -120,7 +120,7 @@ def test_modern_discovery_and_tool_schema_are_closed_and_task_capable():
     assert listed["ttlMs"] == 3_600_000
     assert listed["cacheScope"] == "public"
     assert [tool["name"] for tool in listed["tools"]] == [
-        "autotldr_summarize"
+        "pantldr_summarize"
     ]
     schema = listed["tools"][0]["inputSchema"]
     assert schema["additionalProperties"] is False
@@ -807,19 +807,19 @@ def test_pancode_pack_pins_this_release_and_classes_the_served_tool_read():
     assert plugin["version"] == __version__
     assert plugin["license"] == project["project"]["license"] == "Apache-2.0"
     assert plugin["description"] == project["project"]["description"]
-    assert list(servers) == ["autotldr"]
-    server = servers["autotldr"]
+    assert list(servers) == ["pantldr"]
+    server = servers["pantldr"]
     assert set(server) <= {"type", "command", "args", "timeoutMs", "toolActionClasses"}
     assert server["command"] == "uvx"
     args = server["args"]
-    assert args[:3] == ["--from", f"autotldr=={__version__}", "autotldr-mcp"]
+    assert args[:3] == ["--from", f"pantldr=={__version__}", "pantldr-mcp"]
     assert "--refuse-hidden-sources" in args
     parsed = mcp._parser().parse_args(args[3:])
     assert parsed.refuse_hidden_sources is True
     assert parsed.root == [Path("~")]
     assert server["toolActionClasses"] == {mcp.TOOL_NAME: "read"}
     claude = json.loads((pack / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
-    assert claude == {"autotldr": {"command": server["command"], "args": args}}
+    assert claude == {"pantldr": {"command": server["command"], "args": args}}
 
 
 def test_skill_is_concise_instruction_only_and_has_required_ui_metadata():

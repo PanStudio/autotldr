@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "autotldr",
+  "name": "pantldr",
   "version": "0.2.2",
   "description": "Point it at anything. Get back what it means, in the shape you asked for.",
   "author": { "name": "Anthony Kougkas" },
