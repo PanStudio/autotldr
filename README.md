@@ -226,8 +226,9 @@ result = summarize_product(
 print(result.rendered)
 ```
 
-Shell agents use the same CLI. Install the bundled Agent Skill or start a stdio MCP server
-with explicit source roots:
+Shell agents use the same CLI. Install the bundled Agent Skill, the same one the Agent
+Plugin ships, which asks for evidence and has the agent write the cited answer, or start
+a stdio MCP server with explicit source roots:
 
 ```bash
 pantldr integrations skill --install /path/to/skills

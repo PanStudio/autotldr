@@ -823,7 +823,7 @@ def test_pancode_pack_pins_this_release_and_classes_the_served_tool_read():
 
 
 def test_skill_is_concise_instruction_only_and_has_required_ui_metadata():
-    root = ROOT / "integrations" / "skills" / "pantldr"
+    root = ROOT / "pancode" / "skills" / "pantldr"
     files = {
         path.relative_to(root).as_posix()
         for path in root.rglob("*")

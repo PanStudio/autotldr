@@ -50,11 +50,11 @@ path = "src/pantldr/_version.py"
 packages = ["src/pantldr"]
 
 # Runtime code stays small, but the installed distribution must actually carry the
-# agent instructions it advertises.  They are copied under the package so a future
-# `pantldr integrations` command can install a version-matched skill without a source
-# checkout.
+# agent instructions it advertises.  The Agent Plugin's Agent Skill is copied under the
+# package so `pantldr integrations skill` can install it, version-matched, without a
+# source checkout.
 [tool.hatch.build.targets.wheel.force-include]
-"integrations/skills/pantldr" = "pantldr/integrations/skills/pantldr"
+"pancode/skills/pantldr" = "pantldr/integrations/skills/pantldr"
 
 # Source releases contain deliberate product and developer material only.  Frozen
 # research benchmarks remain repository evidence; the explicitly rejected, untracked
@@ -66,7 +66,7 @@ include = [
   "/README.md",
   "docs/*.md",
   "examples/*.py",
-  "integrations/skills/pantldr/**",
+  "pancode/skills/pantldr/**",
   "pyproject.toml",
   "src/pantldr/**",
 ]

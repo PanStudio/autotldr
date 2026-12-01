@@ -892,7 +892,7 @@ def _bundled_agent_skill() -> Path:
     packaged = files("pantldr").joinpath("integrations/skills/pantldr")
     if packaged.is_dir():
         return Path(str(packaged))
-    checkout = Path(__file__).resolve().parents[2] / "integrations/skills/pantldr"
+    checkout = Path(__file__).resolve().parents[2] / "pancode/skills/pantldr"
     if checkout.is_dir():
         return checkout
     raise FileNotFoundError("the installed distribution does not contain the PanTLDR skill")
