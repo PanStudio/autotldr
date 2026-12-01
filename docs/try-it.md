@@ -52,17 +52,19 @@ first request waits for the load; if it times out, rerun `doctor` or raise the l
 
 ## 3. Try a mixed technical package
 
+The checkout ships small fixtures. `capacity/` holds an overview, a formula workbook, a
+CSV export, an XML schema, and a note nothing else mentions:
+
 ```bash
-python acceptance/build_edge_telemetry.py "$autotldr_try/inputs"
-autotldr "$autotldr_try/inputs" --detail brief
+fixtures=benchmarks/fusion/scored/fixtures
+autotldr "$fixtures/capacity" --detail brief
 ```
 
-The package holds a README, a spreadsheet, a SQLite database, a Parquet table, and a
-NetCDF file. Read the opening claims and follow one citation back to its source.
+Read the opening claims and follow one citation back to its source.
 
 ```bash
-autotldr "$autotldr_try/inputs/capacity.xlsx" --detail deep
-autotldr "$autotldr_try/inputs" --detail deep --budget 262144 -o "$autotldr_try/brief.html"
+autotldr "$fixtures/capacity/capacity.xlsx" --detail deep
+autotldr "$fixtures/greenhouse" --detail deep --budget 262144 -o "$autotldr_try/brief.html"
 xdg-open "$autotldr_try/brief.html"   # macOS: open
 ```
 
@@ -71,7 +73,7 @@ Look for formula dependencies, documented assumptions, source links, and explici
 To compare models for a single run without changing the configuration:
 
 ```bash
-autotldr "$autotldr_try/inputs" --detail brief --model ANOTHER_EXACT_ID
+autotldr "$fixtures/capacity" --detail brief --model ANOTHER_EXACT_ID
 ```
 
 To see the native evidence with no model at all, add `--model off`.

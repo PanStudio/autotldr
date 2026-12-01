@@ -2,7 +2,7 @@
 
 This is the preregistered private-alpha learning plan. It exists to keep product decisions
 from being rewritten after seeing favorable or unfavorable sessions. The product contract
-is `product-alpha.md`; the reproducible engineering gate is `../acceptance/README.md`.
+is `product-alpha.md`.
 
 **Release update, 2026-09-17:** D-055 makes owner acceptance and exact-commit CI the
 publication gates for v0.2.0. This five-user study remains follow-up research with its
@@ -56,25 +56,12 @@ Record these facts for every session:
 - the first missing capability they asked for; and
 - whether they would use the product again on a similar artifact.
 
-Record one privacy-safe JSON file per session by copying
-`acceptance/session-template.json`. Use a pseudonymous participant ID and a generic
-artifact kind only. Do not put a participant name, source path, source excerpt, artifact,
-generated report, credential, or other source content in the record; the strict evaluator
-rejects unknown fields and requires `source_content_recorded` to remain false.
-
-After all five sessions, evaluate the preregistered gate without manually transcribing its
-thresholds:
-
-```bash
-uv run python scripts/evaluate_alpha_sessions.py --json \
-  session-1.json session-2.json session-3.json session-4.json session-5.json \
-  > first-user-gate.json
-```
-
-The evaluator exits `0` only when every gate criterion passes, `1` for a valid but failed
-cohort, and `2` for incomplete, unsafe, or structurally invalid records. Keep session files
-and the report in gitignored `.agent/` state unless participants explicitly authorize a
-different retention boundary. Durable conclusions contain aggregate findings only.
+Record one privacy-safe record per session with a pseudonymous participant ID and a
+generic artifact kind only. Do not put a participant name, source path, source excerpt,
+artifact, generated report, credential, or other source content in the record. Keep the
+records in gitignored `.agent/` state unless participants explicitly authorize a different
+retention boundary, and judge the cohort against the criteria below only after all five
+sessions. Durable conclusions contain aggregate findings only.
 
 ## Preregistered study criteria
 

@@ -246,8 +246,8 @@ Two routing rules govern v1:
 200 exact extractor units across five formats and 20 real source groups. A role passed only
 with support >=15, at least three source groups, precision >=0.80, and recall >=0.70.
 Aggregate accuracy was not a gate. The full per-role table, format slices, and confusion
-matrices live in [`benchmarks/roles/report.md`](../benchmarks/roles/report.md); D-013 records
-the product decision.
+matrices were recorded with the Stage 2 benchmark, since removed; D-013 records the
+product decision and its numbers.
 
 - Deterministic rules passed `assumption` only.
 - The selected ZBook-local Ornith-1.5-35B-A3B arm passed `procedure` and correctly

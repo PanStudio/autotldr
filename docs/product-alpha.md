@@ -177,13 +177,11 @@ authorization design.
 
 ## Release acceptance
 
-The reproducible engineering procedure is `acceptance/README.md`. Publication of v0.2.0
-follows owner acceptance, exact-commit CI, and packaging checks (D-055). The external-user
+Publication follows owner acceptance, exact-commit CI, and packaging checks (D-055). The external-user
 study and its preregistered measures remain in `docs/first-user-validation.md` as follow-up
 research; they have not been completed. Invited participants
 receive a version-bound, checksummed bundle whose guide names the support contact; they do
-not install from a mutable checkout. Privacy-safe session records are evaluated by the
-checked-in gate script rather than a retrospectively edited spreadsheet.
+not install from a mutable checkout.
 
 The first release must demonstrate:
 
