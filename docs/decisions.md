@@ -1446,7 +1446,7 @@ renderers worked without special-casing any format.
 ### D-000 · The six prior plans are archived, not built on
 
 **Decided.** `MASTER-PLAN-v4`, `GPT5-PLAN`, `GEMINI-PLAN`, three Haiku master
-plans, the original `INITIAL-PLAN`, and a CLIO-ecosystem analysis all moved to a
+plans, the original `INITIAL-PLAN`, and the earlier ecosystem analysis all moved to a
 gitignored `archive/`.
 
 **Why.** Six restatements of a plan across ten months with no implementation is a

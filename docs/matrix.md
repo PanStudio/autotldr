@@ -3,7 +3,7 @@
 Point it at anything. Get back what it means, in the shape you asked for.
 
 This document began as the broad capability map that replaced the six prior plans and
-the CLIO-framed analysis archived under `archive/`. It remains the product menu and
+the earlier ecosystem analysis archived under `archive/`. It remains the product menu and
 long-range roadmap; it is not the implementation contract.
 
 > **Status and authority.** [`spec-v1.md`](spec-v1.md) defines the authoritative v1
