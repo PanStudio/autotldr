@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "autotldr": {
+      "command": "uvx",
+      "args": ["--from", "autotldr==0.2.2", "autotldr-mcp", "--root", "~", "--refuse-hidden-sources"]
+    }
+  }
+}

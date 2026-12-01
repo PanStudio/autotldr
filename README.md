@@ -106,12 +106,12 @@ Routers and gateways that load models on demand may make the first request slow,
 setup's `--timeout` (default 120 seconds, maximum 300) applies to each model request.
 Use `https://` for servers you reach over untrusted networks.
 
-PanCode users can install the pack in [`pancode/`](pancode/README.md), which starts
-AutoTLDR's MCP server through `uvx` at the exact release, rooted at the home directory
-with hidden paths refused, and classes its tool as read. Evidence mode works offline;
-prose mode from the pack needs a configured model server that takes no key, because
-PanCode passes the server no credential. The pack page covers install, the two
-approvals, the root rule and extras.
+Agent hosts get AutoTLDR from its Agent Plugin in [`pancode/`](pancode/README.md). It
+declares AutoTLDR's MCP server, started through `uvx` at the exact release, rooted at
+the home directory with hidden paths refused, and its Agent Skill asks that server for
+evidence so the host's own model writes the cited answer; no second model is configured.
+PanCode, Claude Code, and Codex load it unchanged. The plugin page covers install, the
+two PanCode approvals, the root rule and extras.
 
 ## Use it
 

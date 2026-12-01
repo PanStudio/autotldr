@@ -818,6 +818,8 @@ def test_pancode_pack_pins_this_release_and_classes_the_served_tool_read():
     assert parsed.refuse_hidden_sources is True
     assert parsed.root == [Path("~")]
     assert server["toolActionClasses"] == {mcp.TOOL_NAME: "read"}
+    claude = json.loads((pack / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
+    assert claude == {"autotldr": {"command": server["command"], "args": args}}
 
 
 def test_skill_is_concise_instruction_only_and_has_required_ui_metadata():
