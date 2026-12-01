@@ -30,7 +30,7 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          VERSION=$(uv run --no-sync python -c 'import autotldr; print(autotldr.__version__)')
+          VERSION=$(uv run --no-sync python -c 'import pantldr; print(pantldr.__version__)')
           if [ "$TAG" != "v$VERSION" ]; then
             echo "::error::tag $TAG does not match package version $VERSION"
             exit 1
@@ -56,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/project/autotldr/
+      url: https://pypi.org/project/pantldr/
     permissions:
       id-token: write
     steps:

@@ -26,8 +26,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from autotldr import cli as cli_module
-from autotldr.cli import (
+from pantldr import cli as cli_module
+from pantldr.cli import (
     EXIT_ERROR,
     EXIT_BUDGET,
     EXIT_NOT_FOUND,
@@ -35,7 +35,7 @@ from autotldr.cli import (
     EXIT_UNSUPPORTED,
     main,
 )
-from autotldr.router import extract
+from pantldr.router import extract
 
 
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
@@ -127,7 +127,7 @@ def test_json_is_a_complete_addressable_projection(tmp_path, capsys):
         }
     ]
     assert set(manifest["timings"]) == {"acquisition_ms", "extraction_ms"}
-    assert manifest["versions"]["autotldr"]
+    assert manifest["versions"]["pantldr"]
     assert manifest["models"] == []
     assert manifest["role_backend"] == "deterministic-rules-v1"
     for unit in payload["units"]:
@@ -430,7 +430,7 @@ def test_explicit_output_wins_over_filename_and_unknown_suffix_defaults_to_ansi(
     assert explicit.read_text(encoding="utf-8").startswith("# ")
     assert fallback_result == (EXIT_OK, "", "")
     fallback_text = fallback.read_text(encoding="utf-8")
-    assert fallback_text.startswith("AutoTLDR")
+    assert fallback_text.startswith("PanTLDR")
     assert not fallback_text.lstrip().startswith(("{", "[", "#"))
 
 
@@ -515,13 +515,13 @@ def test_unknown_output_is_usage_error_before_source_acquisition(
     tmp_path, capsys, monkeypatch
 ):
     missing = tmp_path / "not-acquired.md"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     def fail_acquire(*_args, **_kwargs):
         raise AssertionError("source acquisition must not run")
 
-    monkeypatch.setattr("autotldr.api.acquire", fail_acquire)
+    monkeypatch.setattr("pantldr.api.acquire", fail_acquire)
     with pytest.raises(SystemExit) as raised:
         main([str(missing), "--out", "not-a-renderer"])
     captured = capsys.readouterr()
@@ -544,13 +544,13 @@ def test_invalid_explicit_type_is_named_exit_3_before_source_acquisition(
     tmp_path, capsys, monkeypatch, input_type, expected
 ):
     missing = tmp_path / "not-acquired.data"
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
 
     def fail_acquire(*_args, **_kwargs):
         raise AssertionError("source acquisition must not run")
 
-    monkeypatch.setattr("autotldr.api.acquire", fail_acquire)
+    monkeypatch.setattr("pantldr.api.acquire", fail_acquire)
     status, stdout, stderr = _invoke(
         capsys,
         [str(missing), "--type", input_type, "--out", "json"],
@@ -594,7 +594,7 @@ def test_io_failure_is_reported_without_a_traceback(tmp_path, capsys, monkeypatc
     def fail_read(_path):
         raise PermissionError(13, "Permission denied", str(path))
 
-    monkeypatch.setattr("autotldr.router.extract", fail_read)
+    monkeypatch.setattr("pantldr.router.extract", fail_read)
     status, stdout, stderr = _invoke(capsys, [str(path)])
 
     assert status == EXIT_ERROR

@@ -522,7 +522,7 @@ def _signal_payload(signals: Any, source_map: Mapping[str, str], ids: set[str]) 
 
 
 def _unknown_extractions(extractions: Sequence[Any]) -> list[Any]:
-    from autotldr.unit import Extraction, Role
+    from pantldr.unit import Extraction, Role
 
     return [
         Extraction(
@@ -592,7 +592,7 @@ def _semantic_key_payload(payload: Mapping[str, Any]) -> dict[str, Any]:
 
 
 def _extract_collection(split: str, collection: Mapping[str, Any], root: Path | None = None):
-    from autotldr.router import extract
+    from pantldr.router import extract
 
     collection_id = collection["id"]
     fixture_root = root or (HERE / split / "fixtures" / collection_id)
@@ -602,7 +602,7 @@ def _extract_collection(split: str, collection: Mapping[str, Any], root: Path | 
 
 
 def _run_collection(split: str, collection: Mapping[str, Any]) -> dict[str, Any]:
-    from autotldr.fusion import analyze
+    from pantldr.fusion import analyze
 
     relatives, extractions = _extract_collection(split, collection)
     mapping = _source_map(extractions, relatives)
@@ -764,7 +764,7 @@ def run_predictions(split: str, output: Path, *, force: bool = False) -> dict[st
     payload = _jsonl_bytes(rows)
     _atomic_write(output, payload)
     freeze = _load_json(FREEZE_PATH)
-    fusion_path = HERE.parents[1] / "src" / "autotldr" / "fusion.py"
+    fusion_path = HERE.parents[1] / "src" / "pantldr" / "fusion.py"
     manifest = {
         "schema": 2,
         "evaluator_version": EVALUATOR_VERSION,
@@ -1169,7 +1169,7 @@ def _binding_mismatches(
 
 def _expected_manifest_binding(split: str) -> dict[str, Any]:
     frozen = _load_json(FREEZE_PATH)
-    fusion_path = HERE.parents[1] / "src" / "autotldr" / "fusion.py"
+    fusion_path = HERE.parents[1] / "src" / "pantldr" / "fusion.py"
     collections_rows, _index = _collections(split)
     return {
         "schema": 2,

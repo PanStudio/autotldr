@@ -10,6 +10,51 @@ that names the entry it replaces.
 
 ---
 
+## 2026-12-01 · PanTLDR in the PanStudio portfolio
+
+### D-059 · In an agent host, the host's model writes the prose
+
+**Decided.** The Agent Plugin in `pancode/` ships an Agent Skill that calls the MCP tool
+with `mode: "evidence"` and an explicit budget, and has the host's own model write the
+answer from the returned units, citing their origins and carrying the gaps. When the
+server is absent, the Agent Skill runs the CLI with `--model off`. The MCP tool's default
+stays prose, so a direct caller keeps the D-030 product behavior.
+
+**Why.** An agent host already has a model. Prose mode inside one makes the user configure
+a second model in `~/.config/pantldr`, and PanCode passes an MCP server no credential, so
+only a keyless server worked. Evidence mode needs no model, works offline, and is the part
+no host has: origin-addressed units, the formula graph, fusion, gaps and the exact budget.
+
+**Rejected.** Changing the MCP tool's default to evidence: it would change the contract for
+every non-skill caller. A server flag selecting the default: add it only if the Agent Skill
+proves insufficient.
+
+**Consequences.** The invariants hold for the evidence, not for the host's prose; the Agent
+Skill instructs citation and gap reporting, but the host enforces neither.
+
+### D-058 · AutoTLDR becomes PanTLDR in 0.3.0
+
+**Decided.** The product is PanTLDR. The distribution and import package are `pantldr`, the
+commands `pantldr` and `pantldr-mcp`, the MCP tool `pantldr_summarize`, and the Agent
+Plugin, its server and its Agent Skill `pantldr`. Configuration moves to
+`~/.config/pantldr` and `.pantldr.toml`, environment variables to `PANTLDR_*`, watch
+artifacts to `.pantldr/`, task state to `$XDG_STATE_HOME/pantldr`, record schemas and the
+extension factory to the `pantldr` prefix. The GitHub repository stays
+`PanStudio/autotldr`; releases through 0.2.2 remain on PyPI as `autotldr`. Earlier decision
+entries and changelog sections keep the name they were written under.
+
+**Why.** The maintainer's portfolio names its products Pan*, and the product has no users
+beyond the maintainer, so a clean break costs one `pantldr setup`.
+
+**Rejected.** An `autotldr` command alias, a reader for the old configuration, environment
+or record names, or dual schema prefixes: compatibility code for users who do not exist,
+which would then have to be removed.
+
+**Consequences.** Nothing reads the old names. A watched folder's `.autotldr/` is not reused,
+an old configuration must be recreated, and a consumer matching `autotldr-*` schemas must
+match `pantldr-*`. The rename ships as 0.3.0, the Agent Plugin pins `pantldr==0.3.0`, and PanCode's hub
+pack row must follow under the new name.
+
 ## 2026-11-25 · Hidden sources at an MCP launch
 
 ### D-057 · An MCP launch can refuse hidden sources
@@ -1401,7 +1446,7 @@ renderers worked without special-casing any format.
 ### D-000 · The six prior plans are archived, not built on
 
 **Decided.** `MASTER-PLAN-v4`, `GPT5-PLAN`, `GEMINI-PLAN`, three Haiku master
-plans, the original `INITIAL-PLAN`, and a CLIO-ecosystem analysis all moved to a
+plans, the original `INITIAL-PLAN`, and the earlier ecosystem analysis all moved to a
 gitignored `archive/`.
 
 **Why.** Six restatements of a plan across ten months with no implementation is a

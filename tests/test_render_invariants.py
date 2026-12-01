@@ -8,9 +8,9 @@ import re
 
 import pytest
 
-import autotldr.render as render_module
-from autotldr.render import BudgetTooSmall, render
-from autotldr.unit import (
+import pantldr.render as render_module
+from pantldr.render import BudgetTooSmall, render
+from pantldr.unit import (
     Extraction,
     GroundedStatement,
     Modality,

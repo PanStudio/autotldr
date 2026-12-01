@@ -1,5 +1,5 @@
 [project]
-name = "autotldr"
+name = "pantldr"
 dynamic = ["version"]
 description = "Point it at anything. Get back what it means, in the shape you asked for."
 readme = "README.md"
@@ -9,7 +9,7 @@ license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Anthony Kougkas" }]
 
 # The base install stays deliberately tiny. Anything a single format needs lives
-# in an extra, and is lazy-imported at the point of use. `autotldr notes.md` must
+# in an extra, and is lazy-imported at the point of use. `pantldr notes.md` must
 # never pay for a PDF parser it will not call. See tests/test_startup.py.
 dependencies = []
 
@@ -30,11 +30,11 @@ data = [
   "netCDF4>=1.7",
 ]
 # Everything a full desktop install wants.
-all = ["autotldr[code,data,office,pdf,structured,web]"]
+all = ["pantldr[code,data,office,pdf,structured,web]"]
 
 [project.scripts]
-autotldr = "autotldr.cli:main"
-autotldr-mcp = "autotldr.mcp:main"
+pantldr = "pantldr.cli:main"
+pantldr-mcp = "pantldr.mcp:main"
 
 [dependency-groups]
 dev = ["pytest>=8.0"]
@@ -44,17 +44,17 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
-path = "src/autotldr/_version.py"
+path = "src/pantldr/_version.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/autotldr"]
+packages = ["src/pantldr"]
 
 # Runtime code stays small, but the installed distribution must actually carry the
-# agent instructions it advertises.  They are copied under the package so a future
-# `autotldr integrations` command can install a version-matched skill without a source
-# checkout.
+# agent instructions it advertises.  The Agent Plugin's Agent Skill is copied under the
+# package so `pantldr integrations skill` can install it, version-matched, without a
+# source checkout.
 [tool.hatch.build.targets.wheel.force-include]
-"integrations/skills/autotldr" = "autotldr/integrations/skills/autotldr"
+"pancode/skills/pantldr" = "pantldr/integrations/skills/pantldr"
 
 # Source releases contain deliberate product and developer material only.  Frozen
 # research benchmarks remain repository evidence; the explicitly rejected, untracked
@@ -66,16 +66,16 @@ include = [
   "/README.md",
   "docs/*.md",
   "examples/*.py",
-  "integrations/skills/autotldr/**",
+  "pancode/skills/pantldr/**",
   "pyproject.toml",
-  "src/autotldr/**",
+  "src/pantldr/**",
 ]
 exclude = ["benchmarks/**", "docs/census/**", "tests/**"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # Warnings are build failures. The one exception below is an upstream artifact
-# of a stable-ABI wheel, not an AutoTLDR defect, and is silenced by its exact
+# of a stable-ABI wheel, not an PanTLDR defect, and is silenced by its exact
 # message so any other warning still fails.
 #
 # netCDF4 1.7.4 ships `_netCDF4.abi3.so` (cp311-abi3). Under the limited API its

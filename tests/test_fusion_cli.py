@@ -51,7 +51,7 @@ Deployment also refers to missing-schema.json.
 
 def _invoke(*args: str | Path, stdin: bytes | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "autotldr.cli", *(str(arg) for arg in args)],
+        [sys.executable, "-m", "pantldr.cli", *(str(arg) for arg in args)],
         input=stdin,
         cwd=Path(__file__).resolve().parents[1],
         capture_output=True,
@@ -248,7 +248,7 @@ def test_multi_source_usage_errors_are_exit_2_and_emit_no_stdout(tmp_path):
         stdout, stderr = _decode(completed)
         assert completed.returncode == 2
         assert stdout == ""
-        assert "usage: autotldr" in stderr
+        assert "usage: pantldr" in stderr
         assert expected in stderr
 
 

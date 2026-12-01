@@ -6,7 +6,7 @@ import zipfile
 
 import pytest
 
-from autotldr.router import UnsupportedFormat, detect, extract, supported_suffixes
+from pantldr.router import UnsupportedFormat, detect, extract, supported_suffixes
 
 
 @pytest.mark.parametrize(

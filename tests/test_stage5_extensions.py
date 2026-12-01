@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from autotldr.extensions import (
+from pantldr.extensions import (
     ACQUISITION_CALL_CONTRACT,
     EXTENSION_API_VERSION,
     RENDERER_BUILDER_CONTRACT,
@@ -30,12 +30,12 @@ from autotldr.extensions import (
     validate_renderer_callable,
     validate_renderer_output,
 )
-from autotldr.collection import (
+from pantldr.collection import (
     CollectionAcquisition,
     DeclineKind,
     MemberDecline,
 )
-from autotldr.unit import (
+from pantldr.unit import (
     Extraction,
     Gap,
     GroundedStatement,
@@ -384,7 +384,7 @@ def test_lookup_normalizes_suffix_media_parameters_and_strong_bytes() -> None:
 def test_callable_resolution_is_lazy_and_validates_core_shape(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    module_name = "autotldr_test_lazy_adapter"
+    module_name = "pantldr_test_lazy_adapter"
     marker = tmp_path / "imported"
     (tmp_path / f"{module_name}.py").write_text(
         "from pathlib import Path\n"
@@ -414,11 +414,11 @@ def test_callable_resolution_is_lazy_and_validates_core_shape(
 def test_explicit_third_party_factory_loads_metadata_only_when_requested(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    module_name = "autotldr_test_extension_package"
+    module_name = "pantldr_test_extension_package"
     marker = tmp_path / "factory-ran"
     (tmp_path / f"{module_name}.py").write_text(
         "from pathlib import Path\n"
-        "from autotldr.extensions import ExtractorSpec, RendererSpec\n"
+        "from pantldr.extensions import ExtractorSpec, RendererSpec\n"
         "def register_formats():\n"
         f"    Path({str(marker)!r}).write_text('yes')\n"
         "    return [\n"
@@ -449,12 +449,12 @@ def test_third_party_failure_messages_scrub_exception_details(
     phase: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     secret = "DO-NOT-LEAK-token-/private/path"
-    module_name = f"autotldr_test_failure_{phase}"
+    module_name = f"pantldr_test_failure_{phase}"
     if phase == "import":
         body = f"raise RuntimeError({secret!r})\n"
     else:
         body = (
-            "def autotldr_extension():\n"
+            "def pantldr_extension():\n"
             f"    raise RuntimeError({secret!r})\n"
         )
     (tmp_path / f"{module_name}.py").write_text(body, encoding="utf-8")
@@ -470,10 +470,10 @@ def test_third_party_failure_messages_scrub_exception_details(
 def test_factory_registration_is_atomic_when_its_last_spec_collides(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    module_name = "autotldr_test_colliding_factory"
+    module_name = "pantldr_test_colliding_factory"
     (tmp_path / f"{module_name}.py").write_text(
-        "from autotldr.extensions import ExtractorSpec\n"
-        "def autotldr_extension():\n"
+        "from pantldr.extensions import ExtractorSpec\n"
+        "def pantldr_extension():\n"
         "    return [\n"
         "      ExtractorSpec(name='new', module='builtins', callable='len', "
         "kinds=('new',), suffixes=('.new',)),\n"
@@ -980,11 +980,11 @@ def test_renderer_conformance_preserves_core_budget_boundary() -> None:
 
 def test_importing_registry_runs_no_adapter_or_cli_discovery() -> None:
     heavy_or_surfaces = (
-        "autotldr.cli",
-        "autotldr.router",
-        "autotldr.render",
-        "autotldr.collection",
-        "autotldr.synthesis",
+        "pantldr.cli",
+        "pantldr.router",
+        "pantldr.render",
+        "pantldr.collection",
+        "pantldr.synthesis",
         "pymupdf",
         "openpyxl",
         "duckdb",
@@ -995,7 +995,7 @@ def test_importing_registry_runs_no_adapter_or_cli_discovery() -> None:
         "torch",
     )
     code = (
-        "import sys; import autotldr.extensions; "
+        "import sys; import pantldr.extensions; "
         f"print(','.join(name for name in {heavy_or_surfaces!r} "
         "if name in sys.modules))"
     )

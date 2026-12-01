@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import pytest
 
-from autotldr.synthesis import (
+from pantldr.synthesis import (
     MAX_CLAIMS,
     MAX_CLAIM_BYTES,
     MAX_EVIDENCE_UNITS,
@@ -28,7 +28,7 @@ from autotldr.synthesis import (
     synthesize,
     validate_synthesis_response,
 )
-from autotldr.unit import (
+from pantldr.unit import (
     Extraction,
     Gap,
     GapKind,
@@ -1083,7 +1083,7 @@ def test_product_claim_policy_keeps_qualified_or_noncontrast_formula_claims(
 
     assert [item.content for item in result.extraction.summary_claims] == [claim]
     assert result.model_run["validation"]["product_claim_policy"] == {
-        "schema": "autotldr-product-claim-policy-v1",
+        "schema": "pantldr-product-claim-policy-v1",
         "dropped_claim_count": 0,
         "dropped_claims": [],
     }
@@ -1296,7 +1296,7 @@ def test_success_derives_origins_applies_claims_and_records_complete_run():
         "claim_ids",
         "record_sha256",
     }
-    assert run["schema"] == "autotldr-model-run-v3"
+    assert run["schema"] == "pantldr-model-run-v3"
     assert run["task"] == "collection-synthesis"
     assert run["endpoint"] == "http://127.0.0.1:1234/v1/chat/completions"
     assert run["transport"] == {
@@ -2266,7 +2266,7 @@ def test_public_response_validation_rechecks_pack_hash_closure():
 
 
 def test_low_level_response_and_fallback_authority_seams_are_not_star_exported():
-    import autotldr.synthesis as synthesis_module
+    import pantldr.synthesis as synthesis_module
 
     assert {
         "deterministic_fallback",

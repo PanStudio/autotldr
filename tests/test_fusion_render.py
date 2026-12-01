@@ -7,8 +7,8 @@ import re
 
 import pytest
 
-from autotldr.render import render
-from autotldr.unit import (
+from pantldr.render import render
+from pantldr.unit import (
     Extraction,
     Gap,
     GapKind,

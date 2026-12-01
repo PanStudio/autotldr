@@ -7,7 +7,7 @@ resolution-markers = [
 ]
 
 [[package]]
-name = "autotldr"
+name = "pantldr"
 source = { editable = "." }
 
 [package.optional-dependencies]

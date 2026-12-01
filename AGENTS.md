@@ -4,13 +4,13 @@ Orientation for any agent working in this repository.
 
 ## What this is
 
-AutoTLDR is a Unix tool that understands semantics. Point it at a file, a folder,
+PanTLDR is a Unix tool that understands semantics. Point it at a file, a folder,
 or a URL and it returns what the thing *means*, rendered into the shape the
-caller asked for. `autotldr model.xlsx` returns the formula dependency graph, not
+caller asked for. `pantldr model.xlsx` returns the formula dependency graph, not
 a grid of numbers.
 
-Released on PyPI as `autotldr`. The thin
-Stage 1–8 MVP is complete. The same public pipeline now
+Released on PyPI as `autotldr` through 0.2.2; it publishes as `pantldr` from
+0.3.0. The thin Stage 1–8 MVP is complete. The same public pipeline now
 acquires a file/folder/archive/URL, fuses its addressable representation,
 optionally accepts strictly grounded model claims, and renders ANSI,
 Markdown, HTML, PDF, JSON, or JSONL. Watch and agent surfaces wrap that pipeline;
@@ -33,8 +33,9 @@ choice. It is probably settled, and the reasoning including what was rejected is
 recorded. Supersede an entry with a dated one if you have a new reason; do not
 quietly reverse it.
 
-`archive/` holds six superseded planning documents. They are a record of what was
-tried, not a foundation. Do not build on them.
+The six superseded planning documents (`archive/`) are untracked local history, not
+part of this repository. They are a record of what was tried, not a foundation. Do not
+build on them.
 
 ## Invariants
 
@@ -51,7 +52,7 @@ good the output looks.
 
 ## Conventions
 
-- **Lazy imports, always.** Nothing heavy may be reachable from `autotldr.cli` at
+- **Lazy imports, always.** Nothing heavy may be reachable from `pantldr.cli` at
   module scope. `tests/test_startup.py` fails the build if pymupdf, openpyxl,
   numpy, a tokenizer, or a runtime enters the import graph. Import inside the
   function that needs it.
@@ -78,17 +79,16 @@ good the output looks.
   the raw analyzer retains them only for diagnostics and fresh evaluation.
 - **Model claims are constrained, not trusted.** Synthesis sees a bounded
   canonical evidence pack and may return only claim text plus existing unit IDs.
-  AutoTLDR derives origins and rejects unknown IDs, model substitutions, invalid
+  PanTLDR derives origins and rejects unknown IDs, model substitutions, invalid
   envelopes, and unsupported provider fields. The exact Stage 4 claims remain
   the model-off/failure source of truth.
 - **The core is local; inference is borrowed.** Product prose calls one configured
-  OpenAI-compatible server (`base_url`, model `name`, optional `api_key_env`), local or on
-  the homelab (D-056). Ordinary commands never load, unload, or choose models.
-- **Frozen model evaluation stays ZBook-only.** The historical role benchmark uses
-  `http://127.0.0.1:1234`, one AutoTLDR-owned generation model at a time, 100% GPU
-  offload, and sequential estimate/load/run/unload. Never load, invoke, or unload a
-  Dynamo/LM Link row from that tooling. The Stage 5 synthesis benchmark's live run is
-  archived (D-056).
+  OpenAI-compatible server (`base_url`, model `name`, optional `api_key_env`), on this
+  machine or anywhere on the network (D-056). Ordinary commands never load, unload, or
+  choose models.
+- **In an agent host, the host's model writes the prose.** The Agent Plugin in
+  `pancode/` ships an Agent Skill that calls the MCP tool in evidence mode, so a
+  PanCode, Claude Code, or Codex user configures no second model.
 - Local imports use relative paths within the package. Tests use `pytest`.
 
 ## Commands
@@ -96,10 +96,10 @@ good the output looks.
 ```bash
 uv venv --python 3.12 && uv pip install -e ".[all]"
 uv run pytest
-uv run python -m autotldr.cli FILE # try it
-uv run python -m autotldr.cli DIR --out html -o brief.html
-uv run python -m autotldr.cli watch DIR --once
-uv run python -m autotldr.cli mcp --root .
+uv run python -m pantldr.cli FILE # try it
+uv run python -m pantldr.cli DIR --out html -o brief.html
+uv run python -m pantldr.cli watch DIR --once
+uv run python -m pantldr.cli mcp --root .
 ```
 
 Run the suite before committing.

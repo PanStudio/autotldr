@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from autotldr.fusion import (
+from pantldr.fusion import (
     CONTRADICTION_SIGNAL,
     IDENTIFIER_SIGNAL,
     LITERAL_SIGNAL,
@@ -13,7 +13,7 @@ from autotldr.fusion import (
     analyze,
     fuse,
 )
-from autotldr.unit import (
+from pantldr.unit import (
     Extraction,
     Gap,
     GapKind,

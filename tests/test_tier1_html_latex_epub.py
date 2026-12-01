@@ -6,9 +6,9 @@ import zipfile
 
 import pytest
 
-from autotldr.extract import html as html_module
-from autotldr.router import UnsupportedFormat, extract
-from autotldr.unit import Modality, Role
+from pantldr.extract import html as html_module
+from pantldr.router import UnsupportedFormat, extract
+from pantldr.unit import Modality, Role
 
 
 def test_local_html_removes_chrome_and_keeps_element_provenance(tmp_path):

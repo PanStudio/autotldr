@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pantldr": {
+      "command": "uvx",
+      "args": ["--from", "pantldr==0.3.0", "pantldr-mcp", "--root", "~", "--refuse-hidden-sources"]
+    }
+  }
+}

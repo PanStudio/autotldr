@@ -13,10 +13,10 @@ from pathlib import Path
 
 import pytest
 
-from autotldr import cli as cli_module
-from autotldr import collection, render as render_module, router
-from autotldr.collection import CollectionLimits, DeclineKind, acquire_directory
-from autotldr.extensions import (
+from pantldr import cli as cli_module
+from pantldr import collection, render as render_module, router
+from pantldr.collection import CollectionLimits, DeclineKind, acquire_directory
+from pantldr.extensions import (
     AcquisitionSpec,
     ExtensionCollisionError,
     ExtensionConformanceError,
@@ -26,7 +26,7 @@ from autotldr.extensions import (
     SignatureProbe,
     load_extension,
 )
-from autotldr.unit import Extraction, GroundedStatement, Modality, Origin, Unit
+from pantldr.unit import Extraction, GroundedStatement, Modality, Origin, Unit
 
 
 def _write_adapter_package(tmp_path: Path, module_name: str) -> str:
@@ -36,9 +36,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from autotldr.collection import CollectionAcquisition
-from autotldr.extensions import AcquisitionSpec, ExtractorSpec, RendererSpec, SignatureProbe
-from autotldr.unit import Extraction, Modality, Origin, Unit
+from pantldr.collection import CollectionAcquisition
+from pantldr.extensions import AcquisitionSpec, ExtractorSpec, RendererSpec, SignatureProbe
+from pantldr.unit import Extraction, Modality, Origin, Unit
 
 
 def extract_weird(source):
@@ -143,7 +143,7 @@ def acquire_virtual(source):
     )
 
 
-def autotldr_extension():
+def pantldr_extension():
     return [
         ExtractorSpec(
             name="weird",
@@ -169,7 +169,7 @@ def autotldr_extension():
             callable="build_wire",
             aliases=("wire-json",),
             suffixes=(".wire",),
-            media_types=("application/x-autotldr-wire",),
+            media_types=("application/x-pantldr-wire",),
             supports_citations=False,
         ),
     ]
@@ -199,10 +199,10 @@ def test_cli_import_does_not_create_or_discover_an_extension_registry() -> None:
         [
             sys.executable,
             "-c",
-            "import sys; import autotldr.cli; "
-            "print('autotldr.extensions' in sys.modules); "
-            "print('autotldr.collection' in sys.modules); "
-            "print('autotldr.render' in sys.modules)",
+            "import sys; import pantldr.cli; "
+            "print('pantldr.extensions' in sys.modules); "
+            "print('pantldr.collection' in sys.modules); "
+            "print('pantldr.render' in sys.modules)",
         ],
         cwd=Path(__file__).resolve().parents[1],
         text=True,
@@ -221,7 +221,7 @@ def test_extension_routes_signature_kind_media_and_nested_members(
     registry, _reference = _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_runtime_routes",
+        "pantldr_test_runtime_routes",
     )
 
     signed = tmp_path / "signed.bin"
@@ -284,7 +284,7 @@ def test_cli_records_capabilities_and_external_renderer_exact_bytes(
     _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_runtime_cli",
+        "pantldr_test_runtime_cli",
     )
     source = tmp_path / "facts.wfx"
     source.write_text("alpha|beta|gamma", encoding="utf-8")
@@ -293,7 +293,7 @@ def test_cli_records_capabilities_and_external_renderer_exact_bytes(
         [
             str(source),
             "--extension",
-            "autotldr_test_runtime_cli",
+            "pantldr_test_runtime_cli",
             "--out",
             "wire-json",
             "--no-cite",
@@ -307,14 +307,14 @@ def test_cli_records_capabilities_and_external_renderer_exact_bytes(
     assert status == cli_module.EXIT_OK
     assert captured.err == ""
     assert captured.out.endswith("\n")
-    assert envelope["schema"] == "autotldr-extension-render-envelope-v1"
+    assert envelope["schema"] == "pantldr-extension-render-envelope-v1"
     assert envelope["format"]["name"] == "wire"
     selection = payload["manifest"]["selection"]
     assert selection["used"] == len(captured.out.encode("utf-8"))
     assert selection["counter"] == "utf8-byte-v1"
     assert renderer_payload["options"]["output"] == "wire"
     extension_run = payload["manifest"]["extensions"]
-    assert extension_run["requested"] == ["autotldr_test_runtime_cli"]
+    assert extension_run["requested"] == ["pantldr_test_runtime_cli"]
     assert extension_run["capabilities"]["counts"] == {
         "extractors": 1,
         "acquisitions": 1,
@@ -331,7 +331,7 @@ def test_external_renderer_is_inside_the_budget_and_utf8_boundary(
     registry, _reference = _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_runtime_budget",
+        "pantldr_test_runtime_budget",
     )
     source = tmp_path / "large.wfx"
     source.write_text(
@@ -476,13 +476,13 @@ def test_external_acquirer_is_explicit_validated_and_manifested(
     registry, _reference = _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_runtime_acquirer",
+        "pantldr_test_runtime_acquirer",
     )
     status = cli_module.main(
         [
             "memory:demo",
             "--extension",
-            "autotldr_test_runtime_acquirer",
+            "pantldr_test_runtime_acquirer",
             "--acquirer",
             "virtual",
             "--out",
@@ -500,7 +500,7 @@ def test_external_acquirer_is_explicit_validated_and_manifested(
     assert payload["manifest"]["extension_acquisition"]["name"] == "virtual"
     assert payload["manifest"]["collection_acquisitions"][0]["requested"] == "memory:demo"
 
-    from autotldr.api import acquire, summarize_product
+    from pantldr.api import acquire, summarize_product
 
     acquired = acquire(
         "memory:demo", registry=registry, acquirer="virtual"
@@ -533,24 +533,24 @@ def test_unknown_cli_acquirer_is_usage_error_before_source_acquisition(
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
-    monkeypatch.delenv("AUTOTLDR_MODEL", raising=False)
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing-config.toml"))
+    monkeypatch.delenv("PANTLDR_MODEL", raising=False)
     _registry(
         tmp_path,
         monkeypatch,
-        "autotldr_test_unknown_runtime_acquirer",
+        "pantldr_test_unknown_runtime_acquirer",
     )
 
     def fail_acquire(*_args, **_kwargs):
         raise AssertionError("source acquisition must not run")
 
-    monkeypatch.setattr("autotldr.api.acquire", fail_acquire)
+    monkeypatch.setattr("pantldr.api.acquire", fail_acquire)
     with pytest.raises(SystemExit) as raised:
         cli_module.main(
             [
                 "memory:demo",
                 "--extension",
-                "autotldr_test_unknown_runtime_acquirer",
+                "pantldr_test_unknown_runtime_acquirer",
                 "--acquirer",
                 "not-registered",
                 "--out",
@@ -603,7 +603,7 @@ def test_extension_renderer_runtime_output_is_validated(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_bad_runtime_renderer",
+        "pantldr_test_bad_runtime_renderer",
         build,
         name="badwire",
     )
@@ -637,7 +637,7 @@ def test_external_renderer_payload_cannot_omit_core_envelope_or_final_newline(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_omitting_renderer",
+        "pantldr_test_omitting_renderer",
         build,
     )
     unit = Unit(
@@ -685,7 +685,7 @@ def test_oversized_external_payload_has_named_mandatory_envelope_failure(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_oversized_renderer",
+        "pantldr_test_oversized_renderer",
         build,
         name="huge-wire",
     )
@@ -722,7 +722,7 @@ def test_nondeterministic_external_payload_fails_closed(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_nondeterministic_renderer",
+        "pantldr_test_nondeterministic_renderer",
         build,
         name="changing-wire",
     )
@@ -754,7 +754,7 @@ def test_external_envelope_preserves_claim_evidence_closure_and_drop_inventory(
 
     registry = _runtime_renderer_registry(
         monkeypatch,
-        "autotldr_test_claim_renderer",
+        "pantldr_test_claim_renderer",
         build,
         name="claim-wire",
     )
@@ -983,9 +983,9 @@ def test_cli_model_flag_fails_before_synthesis_import_or_http(
     capsys: pytest.CaptureFixture[str],
     tmp_path: Path,
 ) -> None:
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
     calls = {"synthesis": 0, "http": 0}
-    fake_synthesis = types.ModuleType("autotldr.synthesis")
+    fake_synthesis = types.ModuleType("pantldr.synthesis")
 
     def synthesize(*_args: object, **_kwargs: object) -> None:
         calls["synthesis"] += 1
@@ -994,7 +994,7 @@ def test_cli_model_flag_fails_before_synthesis_import_or_http(
         calls["http"] += 1
 
     fake_synthesis.synthesize = synthesize  # type: ignore[attr-defined]
-    monkeypatch.setitem(sys.modules, "autotldr.synthesis", fake_synthesis)
+    monkeypatch.setitem(sys.modules, "pantldr.synthesis", fake_synthesis)
     monkeypatch.setattr(router, "extract_url", extract_url)
 
     with pytest.raises(SystemExit) as raised:

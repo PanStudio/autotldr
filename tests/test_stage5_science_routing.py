@@ -22,20 +22,20 @@ from typing import Any
 
 import pytest
 
-from autotldr import router
-from autotldr.collection import acquire_archive, acquire_directory
-from autotldr.errors import MissingOptionalDependency
-from autotldr.extensions import (
+from pantldr import router
+from pantldr.collection import acquire_archive, acquire_directory
+from pantldr.errors import MissingOptionalDependency
+from pantldr.extensions import (
     ExtensionCollisionError,
     ExtensionRegistry,
     ExtractorSpec,
     SignatureProbe,
 )
-from autotldr.extract.astronomy import InvalidFitsData
-from autotldr.extract.columnar_interchange import InvalidColumnarData
-from autotldr.extract.scientific_arrays import InvalidScientificArrayData
-from autotldr.router import Handler, UnknownFormat, UnsupportedFormat
-from autotldr.unit import (
+from pantldr.extract.astronomy import InvalidFitsData
+from pantldr.extract.columnar_interchange import InvalidColumnarData
+from pantldr.extract.scientific_arrays import InvalidScientificArrayData
+from pantldr.router import Handler, UnknownFormat, UnsupportedFormat
+from pantldr.unit import (
     Extraction,
     Gap,
     GapKind,
@@ -64,7 +64,7 @@ CANARY_ORC = "RAW_CANARY_ORC_TABLE_ROW_3377"
 def _assert_canary_not_present(
     obj: object, canary: str, _visited: set[int] | None = None
 ) -> None:
-    """Traverse only exact known AutoTLDR IR concrete types and exact built-in primitives."""
+    """Traverse only exact known PanTLDR IR concrete types and exact built-in primitives."""
     if _visited is None:
         _visited = set()
     obj_id = id(obj)
@@ -108,7 +108,7 @@ def _assert_canary_not_present(
             _assert_canary_not_present(item, canary, _visited)
         return
 
-    # 4. Exact AutoTLDR IR dataclasses
+    # 4. Exact PanTLDR IR dataclasses
     if obj_type is Extraction:
         ext: Extraction = obj  # type: ignore[assignment]
         _assert_canary_not_present(ext.source, canary, _visited)
@@ -683,7 +683,7 @@ def test_lazy_imports():
         [
             sys.executable,
             "-c",
-            "import sys; import autotldr.router; import autotldr.cli; "
+            "import sys; import pantldr.router; import pantldr.cli; "
             "heavy = ['numpy', 'pyarrow', 'astropy', 'openpyxl', 'pymupdf', 'duckdb', 'h5py']; "
             "leaked = [m for m in heavy if m in sys.modules]; "
             "assert not leaked, f'Leaked: {leaked}'",
@@ -721,13 +721,13 @@ def test_local_file_extraction_invariants(science_fixtures: dict[str, Path]):
             assert u.origin.source == str(p)
             assert str(p) in u.origin.source
             # Ensure private snapshot path does not leak
-            assert "autotldr-snapshot" not in u.origin.source
-            assert "autotldr-snapshot" not in u.origin.ref
-            assert "autotldr-snapshot" not in u.content
+            assert "pantldr-snapshot" not in u.origin.source
+            assert "pantldr-snapshot" not in u.origin.ref
+            assert "pantldr-snapshot" not in u.content
 
         for gap in res1.gaps:
             assert gap.origin.source == str(p)
-            assert "autotldr-snapshot" not in gap.origin.source
+            assert "pantldr-snapshot" not in gap.origin.source
 
         # Invariant 2: Exact byte count and sha256 manifest
         manifest = res1.meta["inputs"][0]
@@ -1031,19 +1031,19 @@ def test_public_extract_url_all_science_routes(
         for u in res.units:
             assert u.role is Role.UNKNOWN
             assert u.origin.source == url
-            assert "autotldr-snapshot" not in u.origin.source
-            assert "autotldr-snapshot" not in u.origin.ref
+            assert "pantldr-snapshot" not in u.origin.source
+            assert "pantldr-snapshot" not in u.origin.ref
 
         # Exact origins on gaps
         for gap in res.gaps:
             assert gap.origin.source == url
-            assert "autotldr-snapshot" not in gap.origin.source
+            assert "pantldr-snapshot" not in gap.origin.source
 
         # Exact origins on summary claims
         for claim in res.summary_claims:
             for origin in claim.origins:
                 assert origin.source == url
-                assert "autotldr-snapshot" not in origin.source
+                assert "pantldr-snapshot" not in origin.source
 
         # Relation closure over emitted units
         for rel in res.relations:
@@ -1121,16 +1121,16 @@ def test_collection_directory_leaves(tmp_path: Path, science_fixtures: dict[str,
         for u in ext.units:
             assert u.role is Role.UNKNOWN
             assert u.origin.source == expected_logical_source
-            assert "autotldr-snapshot" not in u.origin.source
+            assert "pantldr-snapshot" not in u.origin.source
 
         for gap in ext.gaps:
             assert gap.origin.source == expected_logical_source
-            assert "autotldr-snapshot" not in gap.origin.source
+            assert "pantldr-snapshot" not in gap.origin.source
 
         for claim in ext.summary_claims:
             for origin in claim.origins:
                 assert origin.source == expected_logical_source
-                assert "autotldr-snapshot" not in origin.source
+                assert "pantldr-snapshot" not in origin.source
             for ev_id in claim.evidence_unit_ids:
                 assert ev_id in unit_ids
 
@@ -1183,16 +1183,16 @@ def test_collection_archive_leaves(tmp_path: Path, science_fixtures: dict[str, P
         for u in ext.units:
             assert u.role is Role.UNKNOWN
             assert u.origin.source == expected_logical_source
-            assert "autotldr-snapshot" not in u.origin.source
+            assert "pantldr-snapshot" not in u.origin.source
 
         for gap in ext.gaps:
             assert gap.origin.source == expected_logical_source
-            assert "autotldr-snapshot" not in gap.origin.source
+            assert "pantldr-snapshot" not in gap.origin.source
 
         for claim in ext.summary_claims:
             for origin in claim.origins:
                 assert origin.source == expected_logical_source
-                assert "autotldr-snapshot" not in origin.source
+                assert "pantldr-snapshot" not in origin.source
             for ev_id in claim.evidence_unit_ids:
                 assert ev_id in unit_ids
 
@@ -1459,7 +1459,7 @@ def test_missing_numpy_dependency_isolated(
     http_science_server: tuple[str, dict[str, tuple[bytes, str]]],
     monkeypatch: pytest.MonkeyPatch,
 ):
-    """Missing NumPy raises sanitized user-facing ImportError naming autotldr[data] across local, stdin, and URL without leaking raw payloads or canaries."""
+    """Missing NumPy raises sanitized user-facing ImportError naming pantldr[data] across local, stdin, and URL without leaking raw payloads or canaries."""
     p_npy = science_fixtures["npy"]
     npy_bytes = p_npy.read_bytes()
     base, _ = http_science_server
@@ -1475,10 +1475,10 @@ def test_missing_numpy_dependency_isolated(
     with pytest.raises(ImportError) as exc_local:
         router.extract(p_npy)
     msg_local = str(exc_local.value)
-    assert "autotldr[data]" in msg_local
+    assert "pantldr[data]" in msg_local
     assert "numpy" in msg_local.lower() or "scientific array" in msg_local.lower()
     assert str(p_npy) in msg_local
-    assert "autotldr-snapshot" not in msg_local
+    assert "pantldr-snapshot" not in msg_local
     assert "pyarrow" not in msg_local
     assert raw_canary not in msg_local
     assert raw_repr not in msg_local
@@ -1488,10 +1488,10 @@ def test_missing_numpy_dependency_isolated(
     with pytest.raises(ImportError) as exc_stdin:
         router.extract_stdin(npy_bytes)
     msg_stdin = str(exc_stdin.value)
-    assert "autotldr[data]" in msg_stdin
+    assert "pantldr[data]" in msg_stdin
     assert "numpy" in msg_stdin.lower() or "scientific array" in msg_stdin.lower()
     assert "<stdin>" in msg_stdin
-    assert "autotldr-snapshot" not in msg_stdin
+    assert "pantldr-snapshot" not in msg_stdin
     assert "/tmp/" not in msg_stdin
     assert "pyarrow" not in msg_stdin
     assert raw_canary not in msg_stdin
@@ -1502,10 +1502,10 @@ def test_missing_numpy_dependency_isolated(
     with pytest.raises(ImportError) as exc_url:
         router.extract_url(url_npy)
     msg_url = str(exc_url.value)
-    assert "autotldr[data]" in msg_url
+    assert "pantldr[data]" in msg_url
     assert "numpy" in msg_url.lower() or "scientific array" in msg_url.lower()
     assert url_npy in msg_url
-    assert "autotldr-snapshot" not in msg_url
+    assert "pantldr-snapshot" not in msg_url
     assert "/tmp/" not in msg_url
     assert "pyarrow" not in msg_url
     assert raw_canary not in msg_url
@@ -1518,7 +1518,7 @@ def test_missing_pyarrow_dependency_isolated(
     http_science_server: tuple[str, dict[str, tuple[bytes, str]]],
     monkeypatch: pytest.MonkeyPatch,
 ):
-    """Missing PyArrow raises sanitized user-facing ImportError naming autotldr[data] across local, stdin, and URL without leaking raw payloads or canaries."""
+    """Missing PyArrow raises sanitized user-facing ImportError naming pantldr[data] across local, stdin, and URL without leaking raw payloads or canaries."""
     p_arrow = science_fixtures["arrow_file"]
     arrow_bytes = p_arrow.read_bytes()
     base, _ = http_science_server
@@ -1535,10 +1535,10 @@ def test_missing_pyarrow_dependency_isolated(
     with pytest.raises(ImportError) as exc_local:
         router.extract(p_arrow)
     msg_local = str(exc_local.value)
-    assert "autotldr[data]" in msg_local
+    assert "pantldr[data]" in msg_local
     assert "pyarrow" in msg_local.lower() or "arrow" in msg_local.lower()
     assert str(p_arrow) in msg_local
-    assert "autotldr-snapshot" not in msg_local
+    assert "pantldr-snapshot" not in msg_local
     assert "numpy" not in msg_local
     assert raw_canary not in msg_local
     assert raw_repr not in msg_local
@@ -1548,10 +1548,10 @@ def test_missing_pyarrow_dependency_isolated(
     with pytest.raises(ImportError) as exc_stdin:
         router.extract_stdin(arrow_bytes)
     msg_stdin = str(exc_stdin.value)
-    assert "autotldr[data]" in msg_stdin
+    assert "pantldr[data]" in msg_stdin
     assert "pyarrow" in msg_stdin.lower() or "arrow" in msg_stdin.lower()
     assert "<stdin>" in msg_stdin
-    assert "autotldr-snapshot" not in msg_stdin
+    assert "pantldr-snapshot" not in msg_stdin
     assert "/tmp/" not in msg_stdin
     assert "numpy" not in msg_stdin
     assert raw_canary not in msg_stdin
@@ -1562,10 +1562,10 @@ def test_missing_pyarrow_dependency_isolated(
     with pytest.raises(ImportError) as exc_url:
         router.extract_url(url_arrow)
     msg_url = str(exc_url.value)
-    assert "autotldr[data]" in msg_url
+    assert "pantldr[data]" in msg_url
     assert "pyarrow" in msg_url.lower() or "arrow" in msg_url.lower()
     assert url_arrow in msg_url
-    assert "autotldr-snapshot" not in msg_url
+    assert "pantldr-snapshot" not in msg_url
     assert "/tmp/" not in msg_url
     assert "numpy" not in msg_url
     assert raw_canary not in msg_url
@@ -1577,9 +1577,9 @@ def test_extractor_body_programmer_import_error_not_reclassified(
     science_fixtures: dict[str, Path], monkeypatch: pytest.MonkeyPatch
 ):
     """An ordinary programmer ImportError raised within an extractor body propagates directly without being converted into a missing-dependency diagnosis."""
-    import autotldr.extract.scientific_arrays as sa_mod
-    import autotldr.extract.columnar_interchange as ci_mod
-    import autotldr.extract.astronomy as astro_mod
+    import pantldr.extract.scientific_arrays as sa_mod
+    import pantldr.extract.columnar_interchange as ci_mod
+    import pantldr.extract.astronomy as astro_mod
 
     # 1. Scientific arrays programmer ImportError
     def buggy_extract_npy(path):
@@ -1592,7 +1592,7 @@ def test_extractor_body_programmer_import_error_not_reclassified(
     assert msg_npy == "programmer defect sentinel in NPY extractor"
     assert "not installed" not in msg_npy
     assert "pip install" not in msg_npy
-    assert "autotldr[data]" not in msg_npy
+    assert "pantldr[data]" not in msg_npy
 
     # 2. Columnar interchange programmer ImportError
     def buggy_extract_columnar(path, kind=None):
@@ -1605,7 +1605,7 @@ def test_extractor_body_programmer_import_error_not_reclassified(
     assert msg_arrow == "programmer defect sentinel in Arrow extractor"
     assert "not installed" not in msg_arrow
     assert "pip install" not in msg_arrow
-    assert "autotldr[data]" not in msg_arrow
+    assert "pantldr[data]" not in msg_arrow
 
     # 3. Astronomy programmer ImportError
     def buggy_extract_fits(path):
@@ -1627,7 +1627,7 @@ def test_module_initialization_import_error_not_reclassified(
     original = router.importlib.import_module
 
     def buggy_import(name: str):
-        if name == "autotldr.extract.astronomy":
+        if name == "pantldr.extract.astronomy":
             raise ImportError("module initialization defect sentinel")
         return original(name)
 
@@ -1643,7 +1643,7 @@ def test_critical_exceptions_propagate_unchanged(
     science_fixtures: dict[str, Path], monkeypatch: pytest.MonkeyPatch
 ):
     """MemoryError, AssertionError, and KeyboardInterrupt propagate through router unchanged."""
-    import autotldr.extract.scientific_arrays as sa_mod
+    import pantldr.extract.scientific_arrays as sa_mod
 
     # 1. MemoryError
     def mem_err(path):

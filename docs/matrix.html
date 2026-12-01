@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AutoTLDR project documentation.">
-<title>AutoTLDR Product Matrix</title>
+<meta name="description" content="PanTLDR project documentation.">
+<title>PanTLDR Product Matrix</title>
 <link rel="icon" href="../assets/autotldr_logo_transparent.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -374,7 +374,7 @@ footer {
   <div class="docnav__inner">
     <a class="docnav__brand" href="../README.md">
       <img src="../assets/autotldr_logo_transparent.png" alt="">
-      <span>AutoTLDR&nbsp;docs</span>
+      <span>PanTLDR&nbsp;docs</span>
     </a>
     <div class="docnav__links">
       <a href="vision.md">Vision</a>
@@ -393,23 +393,23 @@ footer {
   <p class="lede">A single command-line tool that reads any format a person or an agent might hand it, extracts the semantics rather than the bytes, and renders the result into whatever shape the caller needs.</p>
 
   <div class="term">
-<span class="p">$</span> autotldr paper.pdf                            <span class="cm"># read it, in the terminal</span>
-<span class="p">$</span> autotldr paper.pdf <span class="c">--out</span> html <span class="f">&gt;</span> brief.html    <span class="cm"># share it</span>
-<span class="p">$</span> autotldr ./repo <span class="c">--ask</span> <span class="f">"how does auth work"</span>    <span class="cm"># task-conditioned</span>
-<span class="p">$</span> autotldr model.xlsx <span class="c">--out</span> mermaid            <span class="cm"># the formula graph</span>
-<span class="p">$</span> autotldr *.pdf <span class="c">--out</span> jsonl <span class="f">|</span> jq <span class="f">'.units[]'</span>    <span class="cm"># pipeline</span>
-<span class="p">$</span> autotldr standup.m4a <span class="c">--brief</span>                 <span class="cm"># decisions and owners</span></div>
+<span class="p">$</span> pantldr paper.pdf                            <span class="cm"># read it, in the terminal</span>
+<span class="p">$</span> pantldr paper.pdf <span class="c">--out</span> html <span class="f">&gt;</span> brief.html    <span class="cm"># share it</span>
+<span class="p">$</span> pantldr ./repo <span class="c">--ask</span> <span class="f">"how does auth work"</span>    <span class="cm"># task-conditioned</span>
+<span class="p">$</span> pantldr model.xlsx <span class="c">--out</span> mermaid            <span class="cm"># the formula graph</span>
+<span class="p">$</span> pantldr *.pdf <span class="c">--out</span> jsonl <span class="f">|</span> jq <span class="f">'.units[]'</span>    <span class="cm"># pipeline</span>
+<span class="p">$</span> pantldr standup.m4a <span class="c">--brief</span>                 <span class="cm"># decisions and owners</span></div>
 </header>
 
 <div class="callout">
-  <p><strong>Status and authority.</strong> This page is the broad capability menu and long-range roadmap, not the implementation contract. <a href="spec-v1.html">Spec v1</a> is authoritative, and later entries in <a href="decisions.md">Decisions</a> supersede both. The complete thin Stage 1–8 MVP is implemented: locked Tier 0/1 extraction, bounded Tier 2 collections, the required Tier 3 adapters, measured fusion, strict grounded synthesis through ZBook-local LM Studio over its OpenAI-compatible wire, watch, HTML/PDF, and local agent surfaces (D-018 through D-020). The functional localhost inference proof is distinct from independent physical no-CPU-spill certification, which current telemetry cannot provide.</p>
+  <p><strong>Status and authority.</strong> This page is the broad capability menu and long-range roadmap, not the implementation contract. <a href="spec-v1.html">Spec v1</a> is authoritative, and later entries in <a href="decisions.md">Decisions</a> supersede both. The complete thin Stage 1–8 MVP is implemented: locked Tier 0/1 extraction, bounded Tier 2 collections, the required Tier 3 adapters, measured fusion, strict grounded synthesis, watch, HTML/PDF, and local agent surfaces (D-018 through D-020). The functional localhost inference proof is distinct from independent physical no-CPU-spill certification, which current telemetry cannot provide.</p>
 </div>
 
 <section>
   <div class="part">Part 0</div>
   <h2>The positioning</h2>
   <div class="prose">
-    <p><code>file</code> tells you what something is. <code>pandoc</code> converts format A into format B. <strong>AutoTLDR tells you what something means, and renders that meaning into any shape.</strong></p>
+    <p><code>file</code> tells you what something is. <code>pandoc</code> converts format A into format B. <strong>PanTLDR tells you what something means, and renders that meaning into any shape.</strong></p>
     <p>It is a Unix tool. It reads a path, a URL, or stdin. It writes to stdout or a file. It exits non-zero and says why. It composes.</p>
     <p>Coding agents get this for free, because agents call bash. That is the entire integration story for the largest agent audience, and it costs nothing to serve. Root-scoped MCP exists for agents that cannot shell out; A2A waits for a real client and server need.</p>
   </div>
@@ -434,7 +434,7 @@ footer {
   <h2>The pivot that makes this buildable</h2>
   <div class="prose">
     <p>The prior plans treated crawl4ai, Repomix, Context7, gitingest and DeepWiki as competitors and spent pages on differentiation. That framing made the project unbuildable, because every one of them is better at its narrow job than a new project will be in year one.</p>
-    <p><strong>They are input adapters.</strong> AutoTLDR shells out to them, takes their output as raw material, and does the part none of them do.</p>
+    <p><strong>They are input adapters.</strong> PanTLDR shells out to them, takes their output as raw material, and does the part none of them do.</p>
   </div>
 
   <div class="tablewrap"><table>
@@ -487,7 +487,7 @@ footer {
   </div>
 
   <div class="prose">
-    <p>Adding an input costs one extractor and zero renderers. Adding an output costs one renderer and zero extractors. <strong>The intermediate representation is the whole company.</strong> Adapters are replaceable and renderers are cosmetic. If the representation is right, AutoTLDR outlives every tool it wraps. If it is wrong, nothing else matters.</p>
+    <p>Adding an input costs one extractor and zero renderers. Adding an output costs one renderer and zero extractors. <strong>The intermediate representation is the whole company.</strong> Adapters are replaceable and renderers are cosmetic. If the representation is right, PanTLDR outlives every tool it wraps. If it is wrong, nothing else matters.</p>
   </div>
 
   <h3>What a semantic unit has to carry</h3>
@@ -737,7 +737,7 @@ footer {
     </tbody>
   </table></div>
   <div class="prose">
-    <p>The Agent Skill is worth being precise about. It carries <em>instructions</em>, not execution: it tells an agent that AutoTLDR exists, when to reach for it, and what flags to pass. The execution is the CLI. That pairing is why a bash-first design covers the agent market almost for free.</p>
+    <p>The Agent Skill is worth being precise about. It carries <em>instructions</em>, not execution: it tells an agent that PanTLDR exists, when to reach for it, and what flags to pass. The execution is the CLI. That pairing is why a bash-first design covers the agent market almost for free.</p>
   </div>
 </section>
 
@@ -749,8 +749,8 @@ footer {
   <ol class="probs">
     <li><b>The representation is the bet, and each new modality must validate it again.</b> Stage 1 already proved that one representation can hold dissimilar PDF, XLSX and folder-derived units. That is evidence for the representation, not permission to flatten future visual, temporal or scientific formats into text and call them supported.</li>
     <li><b>Role extraction is measured, backend-scoped and deliberately smaller than the original menu.</b> Stage 2 retained seven named tags plus <code>unknown</code>; <code>claim</code>, <code>parameter</code> and <code>result</code> were removed. The remaining problem is preserving each backend's measured guarantees and leaving unsupported units <code>unknown</code>, not choosing a nominal model size.</li>
-    <li><b>Tiers 4 and 5 break the latency contract.</b> <code>autotldr paper.pdf</code> should feel like <code>cat</code>. A one-hour video cannot. Two interaction models are required: synchronous for Tiers 0–3, and a job with a durable handle for Tiers 4–6. Deciding that at CLI-design time is cheap now and expensive in six months.</li>
-    <li><b>Local inference is a measured workload, not a parameter-count product tier.</b> Tiers 0–3 need no model for deterministic extraction, but D-019/D-020 require a ZBook-local generation model for the first complete grounded TLDR; OpenAI-compatible names the localhost wire, not a hosted endpoint. There is no parameter-count eligibility ceiling: the selected model must pass the synthesis task and fit the user's hardware. Grounded synthesis is implemented as a strict opt-in seam over existing evidence IDs. Vision and speech remain later, hardware-dependent workloads.</li>
+    <li><b>Tiers 4 and 5 break the latency contract.</b> <code>pantldr paper.pdf</code> should feel like <code>cat</code>. A one-hour video cannot. Two interaction models are required: synchronous for Tiers 0–3, and a job with a durable handle for Tiers 4–6. Deciding that at CLI-design time is cheap now and expensive in six months.</li>
+    <li><b>Local inference is a measured workload, not a parameter-count product tier.</b> Tiers 0–3 need no model for deterministic extraction; a grounded TLDR needs one configured generation model on any reachable OpenAI-compatible server (D-056). There is no parameter-count eligibility ceiling: the selected model must pass the synthesis task and fit the user's hardware. Grounded synthesis is implemented as a strict opt-in seam over existing evidence IDs. Vision and speech remain later, hardware-dependent workloads.</li>
     <li><b>Some semantics require domain knowledge.</b> A climate model spreadsheet and a financial model spreadsheet have different meanings for the same formula graph. This needs a plugin point for domain packs. It should exist as a seam from the beginning even if it stays empty for a year.</li>
     <li><b>Quality will vary enormously by modality, and hiding that would be fatal.</b> A tool that is excellent on markdown and mediocre on scanned PDFs, and says so per result, is trustworthy. One that presents both with equal confidence is not.</li>
   </ol>
@@ -769,7 +769,7 @@ footer {
       <tr><td class="fmt">2 · Role-tagging eval</td><td class="mean">200 exact units, five formats, rules/local/frontier arms and per-role gates</td><td class="how"><strong>Complete.</strong> Seven named roles plus <code>unknown</code>; backend-scoped guarantees</td></tr>
       <tr><td class="fmt">3 · Invoke mode</td><td class="mean">One Tier 0/1 source from path/stdin/HTTP(S); ansi, md, json, jsonl; citations, exact output budget, omissions, manifests and named exits</td><td class="how"><strong>Complete.</strong> Bounded Unix pipeline</td></tr>
       <tr><td class="fmt">4 · Measured fusion</td><td class="mean">Repeated explicitly named sources; model-free literal, identifier and structural signals; grounded collection findings</td><td class="how"><strong>Complete.</strong> D-018 ships literal and structural, native/native identifiers and local-path unresolved gaps; failed contradiction/orphan signals remain disabled and named</td></tr>
-      <tr><td class="fmt">5 · Integrated Tiers 0–3 plus grounded synthesis</td><td class="mean">Direct directory/repository/archive/doc-site acquisition; required Tier 3 adapters; separately budgeted evidence and strictly ID-grounded synthesis through ZBook-local LM Studio</td><td class="how"><strong>Complete software/functional slice.</strong> Borealis is fully grounded: 14 mixed inputs, three accepted cited claims, no fallback, all six shapes from one synthesis. Physical no-spill attestation remains explicitly unproved by current telemetry</td></tr>
+      <tr><td class="fmt">5 · Integrated Tiers 0–3 plus grounded synthesis</td><td class="mean">Direct directory/repository/archive/doc-site acquisition; required Tier 3 adapters; separately budgeted evidence and strictly ID-grounded synthesis through one configured OpenAI-compatible server</td><td class="how"><strong>Complete software/functional slice.</strong> Borealis is fully grounded: 14 mixed inputs, three accepted cited claims, no fallback, all six shapes from one synthesis. Physical no-spill attestation remains explicitly unproved by current telemetry</td></tr>
       <tr><td class="fmt">6 · Watch daemon</td><td class="mean">Debounced watched-folder processing, stable artifacts and cache/store integration</td><td class="how"><strong>Complete.</strong> Polling, SHA suppression, SQLite/WAL, atomic artifacts</td></tr>
       <tr><td class="fmt">7 · Shareable output</td><td class="mean">Self-contained html and pdf with source linking</td><td class="how"><strong>Complete.</strong> Exact budgets and omission inventory carry through both. PDF byte identity is a within-process contract (D-027)</td></tr>
       <tr><td class="fmt">8 · Agent surfaces</td><td class="mean">Root-scoped MCP Tasks extension and installable SKILL.md; A2A deferred</td><td class="how"><strong>Complete alpha surface.</strong> Same prose and detail policy as the CLI; no nonexistent endpoint advertised</td></tr>
@@ -790,13 +790,13 @@ footer {
     <div class="card pick">
       <span class="tag">Candidate 1 · recommended</span>
       <h4>The spreadsheet nobody can read</h4>
-      <p><code>autotldr model.xlsx</code> returns the formula dependency graph, the assumptions, and the hardcoded override someone buried in row 400.</p>
+      <p><code>pantldr model.xlsx</code> returns the formula dependency graph, the assumptions, and the hardcoded override someone buried in row 400.</p>
       <p><strong>Why:</strong> semantics fully recoverable without a model, the demo is immediate and visual, the pain is universal among analysts and scientists, and no competitor is close. XLSX already validates the representation against a non-text-shaped source.</p>
     </div>
     <div class="card">
       <span class="tag">Candidate 2</span>
       <h4>The meeting that becomes decisions</h4>
-      <p><code>autotldr standup.m4a --brief</code> returns four decisions with owners and clickable timestamps.</p>
+      <p><code>pantldr standup.m4a --brief</code> returns four decisions with owners and clickable timestamps.</p>
       <p><strong>Trade:</strong> everyone has the pain, but the space is crowded and Tier 5 remains later roadmap work.</p>
     </div>
     <div class="card">
@@ -820,7 +820,7 @@ footer {
 
 <footer>
   53 input formats across 7 tiers · 10 output shapes · 8 distribution surfaces.<br>
-  Matrix source at matrix.md. Six prior plans and the CLIO-framed analysis preserved untracked in archive/.
+  Matrix source at matrix.md. Six prior plans and the earlier ecosystem analysis preserved untracked in archive/.
 </footer>
 
 </div>

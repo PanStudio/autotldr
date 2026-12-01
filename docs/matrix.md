@@ -1,9 +1,9 @@
-# AutoTLDR Product Matrix
+# PanTLDR Product Matrix
 
 Point it at anything. Get back what it means, in the shape you asked for.
 
 This document began as the broad capability map that replaced the six prior plans and
-the CLIO-framed analysis archived under `archive/`. It remains the product menu and
+the earlier ecosystem analysis archived under `archive/`. It remains the product menu and
 long-range roadmap; it is not the implementation contract.
 
 > **Status and authority.** [`spec-v1.md`](spec-v1.md) defines the authoritative v1
@@ -21,7 +21,7 @@ long-range roadmap; it is not the implementation contract.
 ## Part 0: The product
 
 ```
-autotldr <source> [--ask "question"] [--budget N] [--out FORMAT] [--depth LEVEL]
+pantldr <source> [--ask "question"] [--budget N] [--out FORMAT] [--depth LEVEL]
 ```
 
 One binary. Point it at a file, a folder, a URL, a dataset, a recording. It figures out
@@ -32,17 +32,17 @@ pipeline gets JSONL it can pipe.
 ### The positioning
 
 `file` tells you what something is. `pandoc` converts format A to format B.
-**AutoTLDR tells you what something means, and renders that meaning into any shape.**
+**PanTLDR tells you what something means, and renders that meaning into any shape.**
 
 It is a Unix tool. It reads from a path, a URL, or stdin. It writes to stdout or a file.
 It exits non-zero when it fails and says why. It composes:
 
 ```bash
-autotldr paper.pdf                            # human reads it, in the terminal
-autotldr paper.pdf --out html > brief.html    # human shares it
-autotldr ./repo --ask "how does auth work"    # task-conditioned
-autotldr *.xlsx --out jsonl | jq '.units[]'   # pipeline
-autotldr meeting.m4a --out md --brief         # one paragraph
+pantldr paper.pdf                            # human reads it, in the terminal
+pantldr paper.pdf --out html > brief.html    # human shares it
+pantldr ./repo --ask "how does auth work"    # task-conditioned
+pantldr *.xlsx --out jsonl | jq '.units[]'   # pipeline
+pantldr meeting.m4a --out md --brief         # one paragraph
 ```
 
 Coding agents get this for free, because agents call bash. That is the entire
@@ -69,7 +69,7 @@ competitors and spent pages on differentiation. That was the wrong frame and it 
 project unbuildable, because every one of those tools is better at its narrow job than a
 new project will be in year one.
 
-**They are input adapters.** AutoTLDR shells out to them, takes their output as raw
+**They are input adapters.** PanTLDR shells out to them, takes their output as raw
 material, and does the part none of them do.
 
 | Tool | What it is good at | Its role here |
@@ -110,7 +110,7 @@ and zero renderers. Adding an output format costs one renderer and zero extracto
 ```
 
 **The intermediate representation is the whole company.** Adapters are replaceable;
-renderers are cosmetic. If the IR is right, AutoTLDR outlives every tool it wraps. If
+renderers are cosmetic. If the IR is right, PanTLDR outlives every tool it wraps. If
 the IR is wrong, nothing else matters.
 
 ### What a Semantic Unit has to carry
@@ -341,7 +341,7 @@ meeting it means clicking a decision and hearing the fourteen seconds where it w
 | GUI | Non-terminal users | High | Not this product |
 
 The Agent Skill is worth being precise about. It carries *instructions*, not execution:
-it tells an agent that AutoTLDR exists, when to reach for it, and what flags to pass.
+it tells an agent that PanTLDR exists, when to reach for it, and what flags to pass.
 The execution is the CLI. That pairing is why the bash-first design covers the agent
 market almost for free.
 
@@ -360,16 +360,15 @@ and `result` were removed. The remaining problem is not choosing a nominal model
 but preserving each backend's measured guarantees and leaving unsupported units
 `unknown`.
 
-**3. Tier 4 and 5 break the latency contract.** `autotldr paper.pdf` should feel like
+**3. Tier 4 and 5 break the latency contract.** `pantldr paper.pdf` should feel like
 `cat`. A one-hour video cannot. Two different interaction models are required: the
 synchronous one for Tiers 0–3, and a job with a durable handle for Tiers 4–6. Deciding
 this at the CLI-design level rather than retrofitting it later is cheap now and
 expensive in six months.
 
 **4. Local inference is a measured workload, not a parameter-count product tier.**
-Tiers 0–3 need no model for deterministic extraction, but D-019 requires a configured
-ZBook-local generation model for the first complete grounded TLDR. OpenAI-compatible
-names the localhost wire protocol, not a hosted endpoint.
+Tiers 0–3 need no model for deterministic extraction; a grounded TLDR needs one
+configured generation model on any reachable OpenAI-compatible server (D-056).
 There is no parameter-count eligibility ceiling: the selected model must pass the actual
 synthesis task and fit the user's hardware. Grounded synthesis is implemented as a
 strict opt-in seam over existing evidence IDs. Vision and speech workloads remain later
@@ -397,7 +396,7 @@ tier tables above do not reorder it.
 | **2. Role-tagging eval** | 200 exact units, five formats, rules/local/frontier arms, per-role gates | **Complete.** Seven named roles plus `unknown`; backend-scoped guarantees |
 | **3. Invoke mode** | One Tier 0/1 source from path/stdin/HTTP(S); `ansi`, `md`, `json`, `jsonl`; citations, exact output budget, omissions, manifests, named exits | **Complete.** Bounded Unix pipeline |
 | **4. Measured fusion** | Repeated explicitly named sources; model-free literal, identifier, and structural signals; grounded collection findings | **Complete.** D-018 ships literal and structural, native/native identifiers, and local-path unresolved gaps; failed contradiction/orphan signals remain disabled and named |
-| **5. Integrated Tiers 0–3 plus grounded synthesis** | Direct directory/repository/archive/doc-site acquisition; required Tier 3 adapters; a separately budgeted evidence pack and strictly ID-grounded synthesis through ZBook-local LM Studio | **Complete software/functional slice.** Borealis is fully grounded: 14 mixed inputs, three accepted cited claims, no fallback, all six shapes from one synthesis. Physical no-spill attestation remains explicitly unproved by current telemetry |
+| **5. Integrated Tiers 0–3 plus grounded synthesis** | Direct directory/repository/archive/doc-site acquisition; required Tier 3 adapters; a separately budgeted evidence pack and strictly ID-grounded synthesis through one configured OpenAI-compatible server | **Complete software/functional slice.** Borealis is fully grounded: 14 mixed inputs, three accepted cited claims, no fallback, all six shapes from one synthesis. Physical no-spill attestation remains explicitly unproved by current telemetry |
 | **6. Watch daemon** | Debounced watched-folder processing, stable artifacts, cache/store integration | **Complete.** Polling, SHA suppression, SQLite/WAL, atomic artifacts |
 | **7. Shareable output** | Self-contained `html` and `pdf` with source linking | **Complete.** Exact budgets and omission inventory carry through both. PDF byte identity is a within-process contract (D-027) |
 | **8. Agent surfaces** | Root-scoped MCP Tasks extension and installable `SKILL.md`; A2A deferred | **Complete alpha surface.** Same prose/detail policy as the CLI; no nonexistent endpoint advertised (D-031) |
@@ -413,17 +412,17 @@ and grounded synthesis rather than presenting any one wedge as the whole product
 
 Four candidate wedges:
 
-1. **The spreadsheet nobody can read.** `autotldr model.xlsx` returns the formula
+1. **The spreadsheet nobody can read.** `pantldr model.xlsx` returns the formula
    dependency graph, the assumptions, the hardcoded overrides someone buried in row 400.
    Nothing on the market does this. Highest "holy shit" per unit of effort, and it needs
    no model at all.
-2. **The meeting that becomes decisions.** `autotldr standup.m4a --brief` returns four
+2. **The meeting that becomes decisions.** `pantldr standup.m4a --brief` returns four
    decisions with owners and timestamps you can click. Crowded space, but everyone has
    the pain.
 3. **The mixed folder.** A directory holding a paper, its dataset, and its code returns
    one bundle explaining how the three relate. Genuinely nobody does cross-modal, and it
    is the hardest to build.
-4. **The version-pinned API answer.** `autotldr --ask "how do I stream responses"`
+4. **The version-pinned API answer.** `pantldr --ask "how do I stream responses"`
    against the version in your lockfile, not the docs site's latest. Narrow, deeply
    useful to the agent audience, and directly attacks a real bug source.
 

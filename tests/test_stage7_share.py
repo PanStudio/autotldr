@@ -14,17 +14,17 @@ from pathlib import Path
 
 import pytest
 
-import autotldr.render as render_module
-import autotldr.share as share_module
-from autotldr.errors import MissingOptionalDependency
-from autotldr.extensions import (
+import pantldr.render as render_module
+import pantldr.share as share_module
+from pantldr.errors import MissingOptionalDependency
+from pantldr.extensions import (
     ExtensionCollisionError,
     ExtensionRegistry,
     RendererSpec,
 )
-from autotldr.render import BudgetTooSmall, RenderOptions, render
-from autotldr.share import render_pdf
-from autotldr.unit import (
+from pantldr.render import BudgetTooSmall, RenderOptions, render
+from pantldr.share import render_pdf
+from pantldr.unit import (
     Extraction,
     Gap,
     GroundedStatement,
@@ -225,7 +225,7 @@ def test_markdown_treats_every_source_field_as_untrusted(cite: bool) -> None:
     assert "```\n# code stays code\n````" in text
     assert "<script>code</script>\\x07\\u2066" in text
 
-    for renderer_heading in ("# AutoTLDR:", "## Units", "## Relations", "## Gaps"):
+    for renderer_heading in ("# PanTLDR:", "## Units", "## Relations", "## Gaps"):
         assert renderer_heading in text
     if cite:
         assert re.search(r"(?<!\\)\]\(https://attacker\.test", text) is None
@@ -472,7 +472,7 @@ def test_pdf_is_a4_paginated_linked_and_byte_deterministic() -> None:
     assert first.startswith(b"%PDF-")
     assert first == second
     assert first.rstrip().endswith(b"%%EOF")
-    assert first.rfind(b"AutoTLDR deterministic byte padding") < first.rfind(
+    assert first.rfind(b"PanTLDR deterministic byte padding") < first.rfind(
         b"startxref"
     )
     with pymupdf.open(stream=first, filetype="pdf") as document:
@@ -642,7 +642,7 @@ def test_missing_pdf_dependency_is_named_and_transitive_errors_are_not_masked(
     assert raised.value.feature == "PDF output"
     assert raised.value.dependency == "pymupdf"
     assert raised.value.extra == "pdf"
-    assert "autotldr[pdf]" in str(raised.value)
+    assert "pantldr[pdf]" in str(raised.value)
 
     def broken(name, *args, **kwargs):
         if name == "pymupdf":
@@ -658,9 +658,9 @@ def test_importing_render_and_share_and_rendering_html_stays_pdf_lazy() -> None:
     root = Path(__file__).resolve().parents[1]
     code = (
         "import sys; "
-        "from autotldr.render import render; "
-        "import autotldr.share; "
-        "from autotldr.unit import Extraction, Modality, Origin, Unit; "
+        "from pantldr.render import render; "
+        "import pantldr.share; "
+        "from pantldr.unit import Extraction, Modality, Origin, Unit; "
         "u=Unit('x', Modality.PROSE, 'fact', Origin('x', 'line:1')); "
         "render(Extraction('x', 'text', [u]), output='html'); "
         "print(','.join(name for name in ('pymupdf','fitz') if name in sys.modules))"
@@ -682,7 +682,7 @@ def test_public_api_and_cli_share_the_binary_pdf_path(tmp_path) -> None:
     source = tmp_path / "brief.md"
     source.write_text("# Purpose\n\nThe relay validates signed jobs.\n", encoding="utf-8")
 
-    from autotldr.api import summarize
+    from pantldr.api import summarize
 
     api_result = summarize([source], output="pdf")
     assert isinstance(api_result.rendered, bytes)
@@ -693,7 +693,7 @@ def test_public_api_and_cli_share_the_binary_pdf_path(tmp_path) -> None:
         [
             sys.executable,
             "-m",
-            "autotldr.cli",
+            "pantldr.cli",
             str(source),
             "--out",
             "pdf",

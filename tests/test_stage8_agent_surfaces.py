@@ -23,7 +23,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from autotldr import mcp
+from pantldr import mcp
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -35,7 +35,7 @@ def _meta(*, tasks: bool = False, version: str = mcp.PROTOCOL_VERSION):
     return {
         "io.modelcontextprotocol/protocolVersion": version,
         "io.modelcontextprotocol/clientInfo": {
-            "name": "autotldr-tests",
+            "name": "pantldr-tests",
             "version": "1",
         },
         "io.modelcontextprotocol/clientCapabilities": capabilities,
@@ -83,9 +83,9 @@ def _poll(server, task_id, expected):
 def test_mcp_import_is_stdlib_only_and_keeps_public_pipeline_lazy():
     script = """
 import sys
-import autotldr.mcp
+import pantldr.mcp
 blocked = {
-    'autotldr.api', 'numpy', 'pyarrow', 'openpyxl', 'fitz', 'duckdb',
+    'pantldr.api', 'numpy', 'pyarrow', 'openpyxl', 'fitz', 'duckdb',
     'h5py', 'netCDF4'
 }
 print(','.join(sorted(name for name in blocked if name in sys.modules)))
@@ -120,7 +120,7 @@ def test_modern_discovery_and_tool_schema_are_closed_and_task_capable():
     assert listed["ttlMs"] == 3_600_000
     assert listed["cacheScope"] == "public"
     assert [tool["name"] for tool in listed["tools"]] == [
-        "autotldr_summarize"
+        "pantldr_summarize"
     ]
     schema = listed["tools"][0]["inputSchema"]
     assert schema["additionalProperties"] is False
@@ -232,7 +232,7 @@ def test_mcp_default_prose_fails_actionably_without_a_configured_model(
 ):
     source = tmp_path / "notes.md"
     source.write_text("# Notes\n\nGrounded source.\n")
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(tmp_path / "missing.toml"))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(tmp_path / "missing.toml"))
 
     response = _request(
         mcp.MCPServer(roots=(tmp_path,)),
@@ -249,7 +249,7 @@ def test_mcp_default_prose_fails_actionably_without_a_configured_model(
 
 
 def test_mcp_reports_effective_product_mode_and_detail(tmp_path, monkeypatch):
-    import autotldr.api as api
+    import pantldr.api as api
 
     source = tmp_path / "notes.md"
     source.write_text("# Notes\n\nGrounded source.\n")
@@ -300,7 +300,7 @@ def test_mcp_fallback_override_preserves_shared_config_authority(
         f"allow_evidence_fallback = {str(configured).lower()}\n",
         encoding="utf-8",
     )
-    monkeypatch.setenv("AUTOTLDR_CONFIG", str(config))
+    monkeypatch.setenv("PANTLDR_CONFIG", str(config))
 
     result = _tool_call(
         mcp.MCPServer(roots=(tmp_path,)),
@@ -320,7 +320,7 @@ def test_mcp_fallback_override_preserves_shared_config_authority(
 def test_tasks_are_durable_pollable_results_for_long_collections(
     tmp_path, monkeypatch
 ):
-    import autotldr.api as api
+    import pantldr.api as api
 
     entered = threading.Event()
     release = threading.Event()
@@ -381,7 +381,7 @@ def test_tasks_are_durable_pollable_results_for_long_collections(
 
 
 def test_task_cancellation_is_acknowledged_and_observed(tmp_path, monkeypatch):
-    import autotldr.api as api
+    import pantldr.api as api
 
     entered = threading.Event()
     release = threading.Event()
@@ -437,7 +437,7 @@ def test_task_methods_require_per_request_capability_and_use_current_methods():
 
 
 def test_deferred_task_rechecks_roots_after_source_replacement(tmp_path, monkeypatch):
-    import autotldr.api as api
+    import pantldr.api as api
 
     root = tmp_path / "allowed"
     root.mkdir()
@@ -509,7 +509,7 @@ def test_refuse_hidden_sources_accepts_a_hidden_root_itself(tmp_path):
 def test_deferred_task_keeps_the_hidden_source_rule_it_was_created_with(
     tmp_path, monkeypatch
 ):
-    import autotldr.api as api
+    import pantldr.api as api
 
     root = tmp_path / "home"
     source = root / "collection"
@@ -536,7 +536,7 @@ def test_deferred_task_keeps_the_hidden_source_rule_it_was_created_with(
 def test_task_record_without_the_hidden_source_key_runs_with_the_rule_off(
     tmp_path, monkeypatch
 ):
-    import autotldr.api as api
+    import pantldr.api as api
 
     root = tmp_path / "home"
     source = root / "collection"
@@ -701,7 +701,7 @@ def test_stdio_is_one_json_rpc_message_per_line():
         separators=(",", ":"),
     )
     result = subprocess.run(
-        [sys.executable, "-m", "autotldr.mcp", "--root", str(ROOT)],
+        [sys.executable, "-m", "pantldr.mcp", "--root", str(ROOT)],
         cwd=ROOT,
         input=f"not-json\n{discover}\n",
         text=True,
@@ -724,7 +724,7 @@ def test_detached_task_result_survives_stdio_reconnect(tmp_path):
     right.write_text('{"worker_limit": 8}\n')
     task_dir = tmp_path / "durable-tasks"
     environment = os.environ.copy()
-    environment["AUTOTLDR_MCP_TASK_DIR"] = str(task_dir)
+    environment["PANTLDR_MCP_TASK_DIR"] = str(task_dir)
 
     create = {
         "jsonrpc": "2.0",
@@ -742,7 +742,7 @@ def test_detached_task_result_survives_stdio_reconnect(tmp_path):
         },
     }
     launched = subprocess.run(
-        [sys.executable, "-m", "autotldr.mcp", "--root", str(tmp_path)],
+        [sys.executable, "-m", "pantldr.mcp", "--root", str(tmp_path)],
         cwd=ROOT,
         env=environment,
         input=json.dumps(create) + "\n",
@@ -767,7 +767,7 @@ def test_detached_task_result_survives_stdio_reconnect(tmp_path):
             },
         }
         polled = subprocess.run(
-            [sys.executable, "-m", "autotldr.mcp", "--root", str(tmp_path)],
+            [sys.executable, "-m", "pantldr.mcp", "--root", str(tmp_path)],
             cwd=ROOT,
             env=environment,
             input=json.dumps(get_task) + "\n",
@@ -796,7 +796,7 @@ def test_a2a_is_not_advertised_without_a_real_server():
 def test_pancode_pack_pins_this_release_and_classes_the_served_tool_read():
     import tomllib
 
-    from autotldr._version import __version__
+    from pantldr._version import __version__
 
     pack = ROOT / "pancode"
     plugin = json.loads((pack / "plugin.json").read_text(encoding="utf-8"))
@@ -807,21 +807,23 @@ def test_pancode_pack_pins_this_release_and_classes_the_served_tool_read():
     assert plugin["version"] == __version__
     assert plugin["license"] == project["project"]["license"] == "Apache-2.0"
     assert plugin["description"] == project["project"]["description"]
-    assert list(servers) == ["autotldr"]
-    server = servers["autotldr"]
+    assert list(servers) == ["pantldr"]
+    server = servers["pantldr"]
     assert set(server) <= {"type", "command", "args", "timeoutMs", "toolActionClasses"}
     assert server["command"] == "uvx"
     args = server["args"]
-    assert args[:3] == ["--from", f"autotldr=={__version__}", "autotldr-mcp"]
+    assert args[:3] == ["--from", f"pantldr=={__version__}", "pantldr-mcp"]
     assert "--refuse-hidden-sources" in args
     parsed = mcp._parser().parse_args(args[3:])
     assert parsed.refuse_hidden_sources is True
     assert parsed.root == [Path("~")]
     assert server["toolActionClasses"] == {mcp.TOOL_NAME: "read"}
+    claude = json.loads((pack / ".mcp.json").read_text(encoding="utf-8"))["mcpServers"]
+    assert claude == {"pantldr": {"command": server["command"], "args": args}}
 
 
 def test_skill_is_concise_instruction_only_and_has_required_ui_metadata():
-    root = ROOT / "integrations" / "skills" / "autotldr"
+    root = ROOT / "pancode" / "skills" / "pantldr"
     files = {
         path.relative_to(root).as_posix()
         for path in root.rglob("*")
@@ -830,12 +832,12 @@ def test_skill_is_concise_instruction_only_and_has_required_ui_metadata():
     assert files == {"SKILL.md", "agents/openai.yaml"}
     skill = (root / "SKILL.md").read_text()
     assert len(skill.splitlines()) < 150
-    assert "name: autotldr" in skill
+    assert "name: pantldr" in skill
     assert "TODO" not in skill
     metadata = (root / "agents" / "openai.yaml").read_text()
-    assert 'display_name: "AutoTLDR"' in metadata
+    assert 'display_name: "PanTLDR"' in metadata
     assert (
         'short_description: "Grounded local summaries for files and folders"'
         in metadata
     )
-    assert "$autotldr" in metadata
+    assert "$pantldr" in metadata

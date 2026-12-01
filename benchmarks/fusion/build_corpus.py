@@ -313,7 +313,7 @@ def _snapshot_extraction(result: Any, logical_source: str) -> dict[str, Any]:
 
 
 def build_split(split: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]], str]:
-    from autotldr.router import extract
+    from pantldr.router import extract
 
     collections = _collections(split)
     source_rows: list[dict[str, Any]] = []

@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from autotldr.router import extract
-from autotldr.unit import Role
+from pantldr.router import extract
+from pantldr.unit import Role
 
 
 def test_yaml_emits_schema_paths_with_parser_marks(tmp_path):
@@ -50,7 +50,7 @@ def test_invalid_yaml_is_a_named_data_error(tmp_path):
 def test_markdown_path_does_not_import_yaml(md_file):
     root = Path(__file__).resolve().parents[1]
     code = (
-        "import sys; from pathlib import Path; from autotldr.router import extract; "
+        "import sys; from pathlib import Path; from pantldr.router import extract; "
         f"extract(Path({str(md_file)!r})); print('yaml' in sys.modules)"
     )
     process = subprocess.run(

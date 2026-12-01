@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from autotldr.collection import (
+from pantldr.collection import (
     CollectionError,
     CollectionLimits,
     DeclineKind,
@@ -85,8 +85,8 @@ def _write_project(root: Path) -> None:
     root.mkdir(parents=True)
     (root / ".git").mkdir()
     (root / ".git" / "config").write_text("[core]\n", encoding="utf-8")
-    (root / ".autotldr").mkdir()
-    (root / ".autotldr" / "stale.md").write_text("secret", encoding="utf-8")
+    (root / ".pantldr").mkdir()
+    (root / ".pantldr" / "stale.md").write_text("secret", encoding="utf-8")
     (root / "__pycache__").mkdir()
     (root / "__pycache__" / "cache.pyc").write_bytes(b"cache")
     (root / "README.md").write_text(

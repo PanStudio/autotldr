@@ -17,10 +17,10 @@ from urllib.parse import unquote, urlsplit
 
 import pytest
 
-from autotldr import cli as cli_module
-from autotldr import router
-from autotldr.extensions import ExtensionRegistry, ExtractorSpec
-from autotldr.unit import (
+from pantldr import cli as cli_module
+from pantldr import router
+from pantldr.extensions import ExtensionRegistry, ExtractorSpec
+from pantldr.unit import (
     Extraction,
     Gap,
     GroundedStatement,
@@ -40,7 +40,7 @@ def _restore_times(path: Path, times: os.stat_result) -> None:
 def test_acquisition_does_not_chase_a_continuously_growing_file(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, surface: str,
 ) -> None:
-    from autotldr.watch import UnstableSourceError, _hash_snapshot
+    from pantldr.watch import UnstableSourceError, _hash_snapshot
 
     source = tmp_path / "growing.txt"
     source.write_bytes(b"seed")
@@ -120,7 +120,7 @@ def test_same_size_restored_mtime_after_capture_cannot_split_hash_and_semantics(
     assert manifest["bytes"] == len(captured)
     assert manifest["sha256"] == hashlib.sha256(captured).hexdigest()
     _assert_closed(result, source)
-    assert "autotldr-snapshot-" not in repr(result)
+    assert "pantldr-snapshot-" not in repr(result)
     assert snapshots and all(not path.exists() for path in snapshots)
     assert all(not path.parent.exists() for path in snapshots)
 
@@ -137,7 +137,7 @@ def test_extension_aba_mutation_rebases_ids_claims_relations_and_metadata(
     original_stat = source.stat()
     seen: list[Path] = []
 
-    module_name = "autotldr_test_local_snapshot_aba"
+    module_name = "pantldr_test_local_snapshot_aba"
     extension_module = types.ModuleType(module_name)
 
     def extract_snapshot(acquired):
@@ -219,7 +219,7 @@ def test_extension_aba_mutation_rebases_ids_claims_relations_and_metadata(
     assert str(source) in result.relations[0].evidence
     assert str(source) in result.summary_claims[0].content
     _assert_closed(result, source)
-    assert "autotldr-snapshot-" not in repr(result)
+    assert "pantldr-snapshot-" not in repr(result)
     assert seen and all(not path.exists() for path in seen)
 
 
@@ -289,13 +289,13 @@ def test_tier3_path_only_connection_reopens_snapshot_and_manifest_is_exact(
     database_uri = next(value for value in opened if value.startswith("file:"))
     physical = Path(unquote(urlsplit(database_uri).path))
     assert physical != source
-    assert "autotldr-snapshot-" in str(physical)
+    assert "pantldr-snapshot-" in str(physical)
     assert not physical.exists()
     assert not physical.parent.exists()
     assert result.meta["inputs"][0]["bytes"] == len(payload)
     assert result.meta["inputs"][0]["sha256"] == hashlib.sha256(payload).hexdigest()
     _assert_closed(result, source)
-    assert "autotldr-snapshot-" not in repr(result)
+    assert "pantldr-snapshot-" not in repr(result)
 
 
 def test_explicit_suffix_coercion_never_whole_file_reads_the_original(
@@ -432,7 +432,7 @@ def test_alias_is_read_only_and_basename_rebasing_is_provenance_shaped(
     assert result.meta["physical_path"] == str(source)
     assert result.meta["snapshot_root"] == str(source.parent)
     _assert_closed(result, source)
-    assert "autotldr-snapshot-" not in repr(result)
+    assert "pantldr-snapshot-" not in repr(result)
     assert seen and all(not path.exists() for path in seen)
     assert all(not path.parent.exists() for path in seen)
 
@@ -461,7 +461,7 @@ def test_rebasing_refuses_metadata_dictionary_key_collisions(
     with pytest.raises(ValueError, match="dictionary-key collision") as raised:
         router.extract(source)
 
-    assert "autotldr-snapshot-" not in str(raised.value)
+    assert "pantldr-snapshot-" not in str(raised.value)
     assert seen and all(not path.exists() for path in seen)
     assert all(not path.parent.exists() for path in seen)
 
@@ -485,7 +485,7 @@ def test_dispatch_error_is_scrubbed_and_snapshot_is_removed(
 
     message = str(raised.value)
     assert str(source) in message
-    assert "autotldr-snapshot-" not in message
+    assert "pantldr-snapshot-" not in message
     assert seen and all(not path.exists() for path in seen)
     assert all(not path.parent.exists() for path in seen)
 
@@ -575,7 +575,7 @@ def test_original_path_mutation_during_copy_is_diagnosed_even_if_mtime_is_restor
     assert writes > 1
     assert "source changed" in str(raised.value)
     assert source.name in str(raised.value)
-    assert "autotldr-snapshot-" not in str(raised.value)
+    assert "pantldr-snapshot-" not in str(raised.value)
 
 
 def test_detection_failure_scrubs_and_cleans_the_private_snapshot(
@@ -596,7 +596,7 @@ def test_detection_failure_scrubs_and_cleans_the_private_snapshot(
         router.extract(source)
 
     assert str(source) in str(raised.value)
-    assert "autotldr-snapshot-" not in str(raised.value)
+    assert "pantldr-snapshot-" not in str(raised.value)
     assert seen and all(not path.exists() for path in seen)
     assert all(not path.parent.exists() for path in seen)
 
@@ -627,7 +627,7 @@ def test_database_sidecars_are_rejected_before_and_after_dispatch(
 
     assert "checkpoint" in str(raised.value)
     assert source.name in str(raised.value)
-    assert "autotldr-snapshot-" not in str(raised.value)
+    assert "pantldr-snapshot-" not in str(raised.value)
 
 
 def test_database_sidecar_removed_during_copy_is_still_rejected(
@@ -662,7 +662,7 @@ def test_database_sidecar_removed_during_copy_is_still_rejected(
     assert writes >= 1
     assert not sidecar.exists()
     assert source.name in str(raised.value)
-    assert "autotldr-snapshot-" not in str(raised.value)
+    assert "pantldr-snapshot-" not in str(raised.value)
     assert detected and all(not path.exists() for path in detected)
     assert all(not path.parent.exists() for path in detected)
 
@@ -709,7 +709,7 @@ def test_missing_source_preserves_oserror_contract_cli_exit_and_cleanup(
     assert error.errno == errno.ENOENT
     assert error.filename == str(source)
     assert str(source) in str(error)
-    assert "autotldr-snapshot-" not in str(error)
+    assert "pantldr-snapshot-" not in str(error)
     assert created and all(not path.exists() for path in created)
 
     status = cli_module.main([str(source)])
@@ -747,5 +747,5 @@ def test_permission_source_preserves_subclass_errno_filename_and_cleanup(
     assert error.errno == errno.EACCES
     assert error.filename == str(source)
     assert str(source) in str(error)
-    assert "autotldr-snapshot-" not in str(error)
+    assert "pantldr-snapshot-" not in str(error)
     assert created and all(not path.exists() for path in created)

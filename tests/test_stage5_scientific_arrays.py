@@ -20,9 +20,9 @@ from pathlib import Path
 from unittest.mock import patch
 import pytest
 
-from autotldr.unit import Modality, RelationKind, Role
-from autotldr.extract import scientific_arrays
-from autotldr.extract.scientific_arrays import (
+from pantldr.unit import Modality, RelationKind, Role
+from pantldr.extract import scientific_arrays
+from pantldr.extract.scientific_arrays import (
     extract_scientific_array,
     extract_npy,
     extract_npz,
@@ -83,7 +83,7 @@ def test_lazy_imports():
     cmd = [
         sys.executable,
         "-c",
-        "import sys; import autotldr.extract.scientific_arrays; assert 'numpy' not in sys.modules, 'numpy was eagerly imported!'",
+        "import sys; import pantldr.extract.scientific_arrays; assert 'numpy' not in sys.modules, 'numpy was eagerly imported!'",
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
     assert res.returncode == 0, f"Lazy import failed: {res.stderr}"
@@ -293,7 +293,7 @@ def test_npy_reject_non_bool_fortran_order(tmp_path):
 
 
 def test_dtype_reject_duplicate_field_names(tmp_path):
-    """NumPy rejects duplicate field names; AutoTLDR must not rewrite evidence and must decline stably."""
+    """NumPy rejects duplicate field names; PanTLDR must not rewrite evidence and must decline stably."""
     data = _make_npy_bytes((10,), [("x", "<i4"), ("x", "<f8")], payload=b"\x00" * (10 * 12))
     p = tmp_path / "dup_fields.npy"
     p.write_bytes(data)
@@ -651,7 +651,7 @@ def test_same_size_mutation_with_restored_mtime_rejected(tmp_path):
 
         return original_parse(stream, max_read)
 
-    with patch("autotldr.extract.scientific_arrays._parse_npy_header_bytes", side_effect=tampered_parse_restore_mtime):
+    with patch("pantldr.extract.scientific_arrays._parse_npy_header_bytes", side_effect=tampered_parse_restore_mtime):
         with pytest.raises(InvalidScientificArrayData, match="source changed while it was being extracted"):
             extract_npy(p)
 
@@ -669,7 +669,7 @@ def test_pathname_replacement_rejected(tmp_path):
         p.write_bytes(valid_data)
         return original_parse(stream, max_read)
 
-    with patch("autotldr.extract.scientific_arrays._parse_npy_header_bytes", side_effect=replaced_parse):
+    with patch("pantldr.extract.scientific_arrays._parse_npy_header_bytes", side_effect=replaced_parse):
         with pytest.raises(InvalidScientificArrayData, match="source pathname replaced while it was being extracted"):
             extract_npy(p)
 
@@ -700,7 +700,7 @@ def test_programmer_exceptions_propagate(tmp_path):
     p.write_bytes(valid_data)
 
     for exc_cls in (RuntimeError, TypeError, AssertionError, ZeroDivisionError, MemoryError):
-        with patch("autotldr.extract.scientific_arrays._parse_npy_header_bytes", side_effect=exc_cls("injected")):
+        with patch("pantldr.extract.scientific_arrays._parse_npy_header_bytes", side_effect=exc_cls("injected")):
             with pytest.raises(exc_cls):
                 extract_npy(p)
 

@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from autotldr.extract.docx import InvalidDocx, extract as extract_docx
-from autotldr.extract.notebook import InvalidNotebook, extract as extract_notebook
-from autotldr.unit import Modality, RelationKind, Role
+from pantldr.extract.docx import InvalidDocx, extract as extract_docx
+from pantldr.extract.notebook import InvalidNotebook, extract as extract_notebook
+from pantldr.unit import Modality, RelationKind, Role
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 

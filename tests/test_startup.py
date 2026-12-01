@@ -1,6 +1,6 @@
 """The cold-start contract.
 
-Python's import cost is the one thing that can make AutoTLDR feel unlike a Unix
+Python's import cost is the one thing that can make PanTLDR feel unlike a Unix
 tool, and it degrades silently: someone adds a convenient top-level import, every
 invocation gets 200ms slower, and nobody notices for a month.
 
@@ -53,31 +53,31 @@ def _run(*args: str) -> subprocess.CompletedProcess:
 def test_cli_module_pulls_in_nothing_heavy():
     """Importing the entry point must not drag in a single parser."""
     proc = _run(
-        "import sys; import autotldr.cli; "
+        "import sys; import pantldr.cli; "
         f"bad=[m for m in {HEAVY!r} if m in sys.modules]; "
         "print(','.join(bad))"
     )
     assert proc.returncode == 0, proc.stderr
     leaked = proc.stdout.strip()
-    assert not leaked, f"autotldr.cli imports heavy modules at module scope: {leaked}"
+    assert not leaked, f"pantldr.cli imports heavy modules at module scope: {leaked}"
 
 
 def test_router_pulls_in_nothing_heavy():
     """Detection must be free. Only dispatch may cost anything."""
     proc = _run(
-        "import sys; from autotldr.router import detect; "
+        "import sys; from pantldr.router import detect; "
         f"bad=[m for m in {HEAVY!r} if m in sys.modules]; "
         "print(','.join(bad))"
     )
     assert proc.returncode == 0, proc.stderr
     leaked = proc.stdout.strip()
-    assert not leaked, f"autotldr.router imports heavy modules at module scope: {leaked}"
+    assert not leaked, f"pantldr.router imports heavy modules at module scope: {leaked}"
 
 
 def test_reading_markdown_does_not_load_a_pdf_parser(md_file):
     """The lazy-import promise, verified end to end on a real file."""
     proc = _run(
-        "import sys; from autotldr.router import extract; "
+        "import sys; from pantldr.router import extract; "
         f"extract(__import__('pathlib').Path({str(md_file)!r})); "
         f"bad=[m for m in {HEAVY!r} if m in sys.modules]; "
         "print(','.join(bad))"
@@ -98,7 +98,7 @@ def test_tier_zero_cold_start_is_under_budget(md_file):
     for _ in range(RUNS):
         start = time.perf_counter()
         proc = subprocess.run(
-            [sys.executable, "-m", "autotldr.cli", str(md_file)],
+            [sys.executable, "-m", "pantldr.cli", str(md_file)],
             capture_output=True,
             text=True,
             cwd=Path(__file__).resolve().parents[1],

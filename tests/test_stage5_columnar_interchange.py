@@ -25,7 +25,7 @@ from unittest.mock import patch
 
 import pytest
 
-from autotldr.extract.columnar_interchange import (
+from pantldr.extract.columnar_interchange import (
     InvalidColumnarData,
     _begin_and_bind,
     _verify_and_finish,
@@ -36,7 +36,7 @@ from autotldr.extract.columnar_interchange import (
     extract_feather,
     extract_orc,
 )
-from autotldr.unit import Modality, RelationKind, Role
+from pantldr.unit import Modality, RelationKind, Role
 
 CANARY_SECRET = "CANARY_SECRET_PAYLOAD_VAL_998877"
 
@@ -55,7 +55,7 @@ def sample_tables(tmp_path: Path):
             pa.field("score", pa.float64(), nullable=True),
             pa.field("active", pa.bool_(), nullable=False),
         ],
-        metadata={"app": "autotldr-test", "version": "1.0"},
+        metadata={"app": "pantldr-test", "version": "1.0"},
     )
 
     data = [
@@ -106,7 +106,7 @@ def test_lazy_imports():
     cmd = [
         sys.executable,
         "-c",
-        "import sys; import autotldr.extract.columnar_interchange; "
+        "import sys; import pantldr.extract.columnar_interchange; "
         "assert 'pyarrow' not in sys.modules, 'pyarrow was eagerly imported!'",
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
@@ -135,7 +135,7 @@ def test_extract_arrow_file(sample_tables):
     assert "4 fields" in t_unit.content
     assert t_unit.meta["field_count"] == 4
     assert t_unit.meta["batch_count"] == 1
-    assert t_unit.meta["metadata"]["app"] == "autotldr-test"
+    assert t_unit.meta["metadata"]["app"] == "pantldr-test"
 
     # Field units
     field_units = [u for u in extraction.units if u.origin.ref.startswith("field:")]
@@ -397,7 +397,7 @@ for k in list(sys.modules.keys()):
 
 sys.meta_path.insert(0, BlockPyArrow())
 
-from autotldr.extract.columnar_interchange import (
+from pantldr.extract.columnar_interchange import (
     detect_columnar_kind,
     extract_arrow_file,
     extract_arrow_stream,
@@ -492,7 +492,7 @@ def test_descriptor_closed_on_emission_failure(sample_tables, extractor_func, ke
     def crash_emission(*args, **kwargs):
         raise RuntimeError("Injected IR emission crash")
 
-    with patch("autotldr.extract.columnar_interchange._extract_arrow_schema_units", crash_emission):
+    with patch("pantldr.extract.columnar_interchange._extract_arrow_schema_units", crash_emission):
         with pytest.raises(RuntimeError, match="Injected IR emission crash"):
             extractor_func(path)
 
@@ -522,7 +522,7 @@ def test_programmer_errors_escape_unchanged_from_parser_and_emission(sample_tabl
     def crash_emission(*args, **kwargs):
         raise error_cls(f"Injected emission {error_cls.__name__}")
 
-    with patch("autotldr.extract.columnar_interchange._extract_arrow_schema_units", crash_emission):
+    with patch("pantldr.extract.columnar_interchange._extract_arrow_schema_units", crash_emission):
         with pytest.raises(error_cls, match=f"Injected emission {error_cls.__name__}"):
             extract_arrow_file(path)
 
