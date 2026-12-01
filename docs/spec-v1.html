@@ -332,13 +332,13 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
       <tr><td class="k">Formula graph</td><td class="v"><strong>No model.</strong> openpyxl dependency walk</td></tr>
       <tr><td class="k">Role tagging</td><td class="v">Measured routing: rules prove <code>assumption</code>; opt-in local adds <code>procedure</code>; configured frontier enrichment adds six named roles</td></tr>
       <tr><td class="k">Embeddings for fusion</td><td class="v">Deferred. The first complete demo uses none; residency requires a separate eval proving semantic-link value</td></tr>
-      <tr><td class="k">Folder-level synthesis</td><td class="v">Implemented public seam: the ZBook-local LM Studio endpoint, using its OpenAI-compatible wire, returns strict claims over existing evidence IDs; AutoTLDR derives origins and rejects unsupported IDs and model substitutions</td></tr>
+      <tr><td class="k">Folder-level synthesis</td><td class="v">Implemented public seam: one configured OpenAI-compatible server (D-056) returns strict claims over existing evidence IDs; AutoTLDR derives origins and rejects unsupported IDs and model substitutions</td></tr>
     </tbody>
   </table></div>
   <div class="callout">
     <p><strong>Stage 2 settled role tagging.</strong> On 200 exact units across five formats, a role passed only with support at least 15, at least three source groups, precision at least 0.80, and recall at least 0.70. Aggregate accuracy was not a gate.</p>
     <p>Rules passed <code>assumption</code>; selected local Ornith passed <code>procedure</code> and the <code>unknown</code> fallback; the frontier ceiling passed <code>definition</code>, <code>procedure</code>, <code>caveat</code>, <code>example</code>, <code>decision</code>, and <code>limitation</code>. <code>claim</code>, <code>parameter</code>, and <code>result</code> passed no arm and were removed. Reliability is backend-scoped; anything the running backend did not prove remains <code>unknown</code>.</p>
-    <p><strong>Deterministic extraction and measured fusion remain useful with every model turned off.</strong> They are the fallback and source of truth. Stage 5 added the grounded model-written TLDR on top of them; ZBook evaluation loads one AutoTLDR-owned generation model at a time, requires 100% GPU offload, runs candidates sequentially, and unloads the owned model afterward. Independent certification that nothing spilled to CPU is still unavailable, and the certification wrapper fails closed rather than accept a configuration-only GPU claim.</p>
+    <p><strong>Deterministic extraction and measured fusion remain useful with every model turned off.</strong> They are the fallback and source of truth. Stage 5 added the grounded model-written TLDR on top of them; its evaluation, since removed, loaded one generation model at a time with 100% GPU offload, ran candidates sequentially, and unloaded the model afterward. Independent certification that nothing spilled to CPU was never available.</p>
   </div>
 </section>
 

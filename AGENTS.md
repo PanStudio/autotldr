@@ -33,8 +33,9 @@ choice. It is probably settled, and the reasoning including what was rejected is
 recorded. Supersede an entry with a dated one if you have a new reason; do not
 quietly reverse it.
 
-`archive/` holds six superseded planning documents. They are a record of what was
-tried, not a foundation. Do not build on them.
+The six superseded planning documents (`archive/`) are untracked local history, not
+part of this repository. They are a record of what was tried, not a foundation. Do not
+build on them.
 
 ## Invariants
 
@@ -82,13 +83,12 @@ good the output looks.
   envelopes, and unsupported provider fields. The exact Stage 4 claims remain
   the model-off/failure source of truth.
 - **The core is local; inference is borrowed.** Product prose calls one configured
-  OpenAI-compatible server (`base_url`, model `name`, optional `api_key_env`), local or on
-  the homelab (D-056). Ordinary commands never load, unload, or choose models.
-- **Frozen model evaluation stays ZBook-only.** The historical role benchmark uses
-  `http://127.0.0.1:1234`, one AutoTLDR-owned generation model at a time, 100% GPU
-  offload, and sequential estimate/load/run/unload. Never load, invoke, or unload a
-  Dynamo/LM Link row from that tooling. The Stage 5 synthesis benchmark's live run is
-  archived (D-056).
+  OpenAI-compatible server (`base_url`, model `name`, optional `api_key_env`), on this
+  machine or anywhere on the network (D-056). Ordinary commands never load, unload, or
+  choose models.
+- **In an agent host, the host's model writes the prose.** The Agent Plugin in
+  `pancode/` ships an Agent Skill that calls the MCP tool in evidence mode, so a
+  PanCode, Claude Code, or Codex user configures no second model.
 - Local imports use relative paths within the package. Tests use `pytest`.
 
 ## Commands

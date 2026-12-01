@@ -367,9 +367,8 @@ this at the CLI-design level rather than retrofitting it later is cheap now and
 expensive in six months.
 
 **4. Local inference is a measured workload, not a parameter-count product tier.**
-Tiers 0–3 need no model for deterministic extraction, but D-019 requires a configured
-ZBook-local generation model for the first complete grounded TLDR. OpenAI-compatible
-names the localhost wire protocol, not a hosted endpoint.
+Tiers 0–3 need no model for deterministic extraction; a grounded TLDR needs one
+configured generation model on any reachable OpenAI-compatible server (D-056).
 There is no parameter-count eligibility ceiling: the selected model must pass the actual
 synthesis task and fit the user's hardware. Grounded synthesis is implemented as a
 strict opt-in seam over existing evidence IDs. Vision and speech workloads remain later
@@ -397,7 +396,7 @@ tier tables above do not reorder it.
 | **2. Role-tagging eval** | 200 exact units, five formats, rules/local/frontier arms, per-role gates | **Complete.** Seven named roles plus `unknown`; backend-scoped guarantees |
 | **3. Invoke mode** | One Tier 0/1 source from path/stdin/HTTP(S); `ansi`, `md`, `json`, `jsonl`; citations, exact output budget, omissions, manifests, named exits | **Complete.** Bounded Unix pipeline |
 | **4. Measured fusion** | Repeated explicitly named sources; model-free literal, identifier, and structural signals; grounded collection findings | **Complete.** D-018 ships literal and structural, native/native identifiers, and local-path unresolved gaps; failed contradiction/orphan signals remain disabled and named |
-| **5. Integrated Tiers 0–3 plus grounded synthesis** | Direct directory/repository/archive/doc-site acquisition; required Tier 3 adapters; a separately budgeted evidence pack and strictly ID-grounded synthesis through ZBook-local LM Studio | **Complete software/functional slice.** Borealis is fully grounded: 14 mixed inputs, three accepted cited claims, no fallback, all six shapes from one synthesis. Physical no-spill attestation remains explicitly unproved by current telemetry |
+| **5. Integrated Tiers 0–3 plus grounded synthesis** | Direct directory/repository/archive/doc-site acquisition; required Tier 3 adapters; a separately budgeted evidence pack and strictly ID-grounded synthesis through one configured OpenAI-compatible server | **Complete software/functional slice.** Borealis is fully grounded: 14 mixed inputs, three accepted cited claims, no fallback, all six shapes from one synthesis. Physical no-spill attestation remains explicitly unproved by current telemetry |
 | **6. Watch daemon** | Debounced watched-folder processing, stable artifacts, cache/store integration | **Complete.** Polling, SHA suppression, SQLite/WAL, atomic artifacts |
 | **7. Shareable output** | Self-contained `html` and `pdf` with source linking | **Complete.** Exact budgets and omission inventory carry through both. PDF byte identity is a within-process contract (D-027) |
 | **8. Agent surfaces** | Root-scoped MCP Tasks extension and installable `SKILL.md`; A2A deferred | **Complete alpha surface.** Same prose/detail policy as the CLI; no nonexistent endpoint advertised (D-031) |

@@ -10,14 +10,14 @@ input into the same addressable representation; applies the measured role/fusion
 accepts strictly ID-grounded model claims in the ordinary product path; and renders
 six output shapes. Watch, root-scoped MCP, and the installable Agent Skill wrap that
 pipeline. A2A is deliberately absent until a real server and authorization design exist.
-The software gate is complete; independent physical proof of zero CPU spill remains
-unavailable from the current LM Studio/process telemetry and is reported separately rather
+The software gate is complete; independent physical proof of zero CPU spill was
+unavailable from the inference telemetry of the time and is reported separately rather
 than invented.
 
 **Release update (2026-09-17):** v0.2.0 is prepared for owner acceptance under D-055.
 D-056 replaces the loopback runtime profiles with one OpenAI-compatible server connection,
-so inference can come from any reachable homelab node or gateway. It does not rewrite the
-historical LM Studio/ZBook evaluations below. See `try-it.md` for the current setup.
+so inference can come from any reachable server or gateway. It does not rewrite the
+historical single-workstation evaluations below. See `try-it.md` for the current setup.
 
 This document makes the stack decisions and the representation concrete. It supersedes
 nothing in [`matrix.md`](matrix.md); the matrix is the menu, this is what we cook
@@ -240,7 +240,7 @@ Two routing rules govern v1:
 | Formula graph | **No model.** openpyxl dependency walk |
 | Role tagging | Measured backend routing: rules prove `assumption`; opt-in local adds `procedure`; configured frontier enrichment adds six named roles |
 | Embeddings for fusion | Deferred. The first complete demo uses none; an embedding resident is allowed only after a separate eval proves semantic-link value |
-| Folder-level synthesis | Implemented public seam: the ZBook-local LM Studio endpoint, using its OpenAI-compatible wire, returns strict claims over existing evidence IDs; AutoTLDR derives origins and rejects unsupported IDs/model substitutions |
+| Folder-level synthesis | Implemented public seam: one configured OpenAI-compatible server (D-056) returns strict claims over existing evidence IDs; AutoTLDR derives origins and rejects unsupported IDs/model substitutions |
 
 **Stage 2 settled the honest question on role tagging.** The frozen diagnostic set contains
 200 exact extractor units across five formats and 20 real source groups. A role passed only
@@ -261,8 +261,8 @@ backend-scoped. The fast path emits a named role only for a structurally proven
 `assumption`; every other unit stays `unknown` unless an enabled enrichment backend passed
 that specific role. Model use belongs in the bundle manifest so a downstream consumer can
 tell which guarantee applies. A model's parameter count is not an eligibility ceiling.
-Local evaluation instead enforces one ZBook-local resident at a time, 100% GPU offload,
-and sequential load/run/unload without touching LM Link peers.
+The Stage 2 local evaluation ran one resident model at a time with 100% GPU offload and
+sequential load/run/unload.
 
 The labels were independently reviewed and adjudicated by AI agents, with 91.5% reviewer
 agreement and Cohen's kappa .906. That is sufficient for the v1 engineering gate, not a
@@ -271,8 +271,8 @@ substitute for a later human domain-expert audit.
 Extraction and measured fusion across Tiers 0 through 3 remain useful with every model
 turned off; that deterministic representation is the fallback and source of truth. The
 first demo described as the AutoTLDR product nevertheless requires a grounded model-written
-TLDR. On ZBook, evaluation loads one AutoTLDR-owned generation model at a time, requires
-100% GPU offload, runs candidates sequentially, and unloads the owned model after the run.
+TLDR. Its evaluation, since removed, loaded one generation model at a time with 100% GPU
+offload, ran candidates sequentially, and unloaded the model after the run.
 
 ---
 

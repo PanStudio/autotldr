@@ -9,7 +9,7 @@ Only the bounded evidence pack for each run travels to that server.
 
 ```bash
 git clone https://github.com/PanStudio/autotldr.git
-cd AutoTLDR
+cd autotldr
 uv venv --python 3.12
 uv pip install -e '.[all]'
 source .venv/bin/activate
