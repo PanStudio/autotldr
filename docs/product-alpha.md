@@ -1,4 +1,4 @@
-# AutoTLDR first-release product contract
+# PanTLDR first-release product contract
 
 This is the first-user contract. It describes the product we are building, not the
 incidental limits of the first two implementation days. The technical representation and
@@ -10,10 +10,10 @@ jobs below remain the scope.
 
 ## The promise
 
-> Point AutoTLDR at a technical file, mixed folder, archive, or documentation URL and get
+> Point PanTLDR at a technical file, mixed folder, archive, or documentation URL and get
 > a concise model-written TLDR whose claims link back to native evidence.
 
-AutoTLDR understands each supported format on its own terms. A spreadsheet contributes
+PanTLDR understands each supported format on its own terms. A spreadsheet contributes
 its formula graph, a database its schema and relationships, a scientific array its
 dimensions and attributes, a notebook its cell/output graph, code its symbols and
 imports, and prose its addressable structure. The model writes over that evidence;
@@ -40,10 +40,10 @@ marketplace are not alpha promises.
 ## The ordinary command
 
 ```bash
-autotldr report.xlsx
-autotldr ./experiment --detail brief
-autotldr ./handoff --detail deep --out html -o handoff.html
-autotldr ./handoff --out json --budget 131072
+pantldr report.xlsx
+pantldr ./experiment --detail brief
+pantldr ./handoff --detail deep --out html -o handoff.html
+pantldr ./handoff --out json --budget 131072
 ```
 
 For file output, the recognized `.md`/`.markdown`, `.html`/`.htm`, `.pdf`, `.json`, and
@@ -56,7 +56,7 @@ declines, and provenance at the requested detail. Machine output retains the com
 addressable representation and run manifest.
 
 If no usable local model is configured, the command prints one short diagnosis and the
-exact `autotldr setup` or `autotldr doctor` action to take. If synthesis fails validation,
+exact `pantldr setup` or `pantldr doctor` action to take. If synthesis fails validation,
 the command fails rather than relabeling an IR report as a TLDR. A caller may explicitly
 choose evidence fallback when continuity matters more than prose.
 
@@ -66,7 +66,7 @@ evidence fallback retain their ordinary meanings.
 
 ## Detail, not model tuning
 
-Users choose the answer shape. AutoTLDR owns the provider settings needed to produce it.
+Users choose the answer shape. PanTLDR owns the provider settings needed to produce it.
 
 | Detail | User intent | Initial profile target |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ use-case need rather than exposing provider internals preemptively.
 
 ## Model server contract
 
-`autotldr setup` writes one explicit profile: an OpenAI-compatible `base_url`, an exact
+`pantldr setup` writes one explicit profile: an OpenAI-compatible `base_url`, an exact
 model name, an optional `api_key_env`, and a request timeout. The server may run on this
 machine or anywhere on the user's network, directly or behind a gateway. Setup and every
 prose run check that the server's `/models` catalog lists the configured model; `doctor`
@@ -125,8 +125,8 @@ user's data-boundary decision.
 The deterministic representation remains a public strength, but it is an explicit mode:
 
 ```bash
-autotldr report.xlsx --model off --out json
-autotldr ./experiment --model off --detail deep
+pantldr report.xlsx --model off --out json
+pantldr ./experiment --model off --detail deep
 ```
 
 Human evidence-mode output calls itself an evidence map, never a TLDR. It is useful for

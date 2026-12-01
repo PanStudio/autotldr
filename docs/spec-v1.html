@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AutoTLDR project documentation.">
-<title>AutoTLDR v1 Build Spec</title>
+<meta name="description" content="PanTLDR project documentation.">
+<title>PanTLDR v1 Build Spec</title>
 <link rel="icon" href="../assets/autotldr_logo_transparent.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,7 +171,7 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
   <div class="docnav__inner">
     <a class="docnav__brand" href="../README.md">
       <img src="../assets/autotldr_logo_transparent.png" alt="">
-      <span>AutoTLDR&nbsp;docs</span>
+      <span>PanTLDR&nbsp;docs</span>
     </a>
     <div class="docnav__links">
       <a href="vision.md">Vision</a>
@@ -187,7 +187,7 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
 <header class="hero">
   <div class="kicker">Build specification · v1 · 30 August 2026</div>
   <h1>The mixed folder,<br>fused and cited.</h1>
-  <p class="lede">The v1 target: point AutoTLDR at a folder of mixed text documents and learn what the collection is, how the pieces relate, and where every claim came from.</p>
+  <p class="lede">The v1 target: point PanTLDR at a folder of mixed text documents and learn what the collection is, how the pieces relate, and where every claim came from.</p>
   <div class="scope">
     <span class="pill on">Tier 0 · text-shaped</span>
     <span class="pill on">Tier 1 · document-shaped</span>
@@ -211,20 +211,20 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
       <span class="tag">Mode 1</span>
       <h4>Invoke</h4>
       <div class="term">
-<span class="p">$</span> autotldr report.pdf
-<span class="p">$</span> printf <span class="cm">'# Notes\nhello\n'</span> | autotldr - <span class="c">--type md</span>
-<span class="p">$</span> autotldr https://docs.example.com/guide <span class="c">--out md</span>
-<span class="p">$</span> autotldr paper.pdf analysis.ipynb results.xlsx</div>
+<span class="p">$</span> pantldr report.pdf
+<span class="p">$</span> printf <span class="cm">'# Notes\nhello\n'</span> | pantldr - <span class="c">--type md</span>
+<span class="p">$</span> pantldr https://docs.example.com/guide <span class="c">--out md</span>
+<span class="p">$</span> pantldr paper.pdf analysis.ipynb results.xlsx</div>
       <p>Synchronous. Feels like <code>cat</code> for Tier 0 and remains bounded for Tier 1. Two or more explicit inputs are fused as a Stage 4 collection. Writes to stdout by default.</p>
     </div>
     <div class="mode">
       <span class="tag">Mode 2</span>
       <h4>Watch</h4>
       <div class="term">
-<span class="p">$</span> autotldr watch ./inbox <span class="c">--once</span>
-<span class="p">$</span> autotldr watch ./inbox <span class="c">--status</span>
-<span class="p">$</span> autotldr watch ./inbox <span class="c">--recursive --debounce 10</span></div>
-      <p>A foreground polling service monitors one folder. Drop a file in and a per-file artifact appears under <code>.autotldr/files/</code> without anyone asking. The fused <code>.autotldr/FOLDER.tldr.md</code> roll-up is rebuilt on a debounce, so twelve files dropped produce one rebuild. This is the service.</p>
+<span class="p">$</span> pantldr watch ./inbox <span class="c">--once</span>
+<span class="p">$</span> pantldr watch ./inbox <span class="c">--status</span>
+<span class="p">$</span> pantldr watch ./inbox <span class="c">--recursive --debounce 10</span></div>
+      <p>A foreground polling service monitors one folder. Drop a file in and a per-file artifact appears under <code>.pantldr/files/</code> without anyone asking. The fused <code>.pantldr/FOLDER.tldr.md</code> roll-up is rebuilt on a debounce, so twelve files dropped produce one rebuild. This is the service.</p>
     </div>
   </div>
   <h3>Stage 3–5 invoke contract — implemented</h3>
@@ -255,7 +255,7 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
   <h3>Language: Python, distributed with uv</h3>
   <div class="prose">
     <p>The extraction ecosystem this depends on is Python: MarkItDown, Docling, openpyxl, pypdf, pymupdf, pinned tree-sitter bindings, h5py and trafilatura, alongside stdlib OOXML, JSON and HTML adapters where a smaller native parser preserves the required structure. Rust would give a faster cold start and a static binary, and would cost most of year one reimplementing extractors that already exist and are maintained.</p>
-    <p><strong>The cost, named.</strong> Python startup is the one thing that can make this feel unlike a Unix tool, so the mitigation is not optional. Every extractor is lazy-imported; <code>autotldr notes.md</code> must never import Docling, h5py, or a tokenizer. The entry path imports only standard-library argument, path and stream primitives until the router has decided what the input is.</p>
+    <p><strong>The cost, named.</strong> Python startup is the one thing that can make this feel unlike a Unix tool, so the mitigation is not optional. Every extractor is lazy-imported; <code>pantldr notes.md</code> must never import Docling, h5py, or a tokenizer. The entry path imports only standard-library argument, path and stream primitives until the router has decided what the input is.</p>
   </div>
   <div class="callout">
     <p><strong>Budget: under 120ms to first output for a Tier 0 file.</strong> A tested contract, not an aspiration. If it regresses, that is a build failure. The migration path, if it ever comes to that, is a Rust core calling Python extractors as subprocesses, and the CLI contract is designed so that swap is invisible to callers.</p>
@@ -273,7 +273,7 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
     </tbody>
   </table></div>
   <div class="prose">
-    <p>One durable file per project at <code>.autotldr/store.db</code>. Opens in microseconds. Concurrent readers alongside the daemon's writer, which is exactly what WAL mode is for. DuckDB is spun up, asked a question, and closed, so its single-writer limitation never bites.</p>
+    <p>One durable file per project at <code>.pantldr/store.db</code>. Opens in microseconds. Concurrent readers alongside the daemon's writer, which is exactly what WAL mode is for. DuckDB is spun up, asked a question, and closed, so its single-writer limitation never bites.</p>
   </div>
 
   <h3>The SurrealDB verdict</h3>
@@ -297,7 +297,7 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
   </div>
 
   <h3>Extraction: a router, not a converter</h3>
-  <div class="prose"><p>No single extractor wins across formats, and accuracy gaps above 20% between parsers on complex layouts are normal. So AutoTLDR routes.</p></div>
+  <div class="prose"><p>No single extractor wins across formats, and accuracy gaps above 20% between parsers on complex layouts are normal. So PanTLDR routes.</p></div>
   <div class="tablewrap"><table>
     <thead><tr><th>Input</th><th>Extractor</th><th>Why this one</th></tr></thead>
     <tbody>
@@ -332,7 +332,7 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
       <tr><td class="k">Formula graph</td><td class="v"><strong>No model.</strong> openpyxl dependency walk</td></tr>
       <tr><td class="k">Role tagging</td><td class="v">Measured routing: rules prove <code>assumption</code>; opt-in local adds <code>procedure</code>; configured frontier enrichment adds six named roles</td></tr>
       <tr><td class="k">Embeddings for fusion</td><td class="v">Deferred. The first complete demo uses none; residency requires a separate eval proving semantic-link value</td></tr>
-      <tr><td class="k">Folder-level synthesis</td><td class="v">Implemented public seam: one configured OpenAI-compatible server (D-056) returns strict claims over existing evidence IDs; AutoTLDR derives origins and rejects unsupported IDs and model substitutions</td></tr>
+      <tr><td class="k">Folder-level synthesis</td><td class="v">Implemented public seam: one configured OpenAI-compatible server (D-056) returns strict claims over existing evidence IDs; PanTLDR derives origins and rejects unsupported IDs and model substitutions</td></tr>
     </tbody>
   </table></div>
   <div class="callout">
@@ -364,7 +364,7 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
     <tbody>
       <tr><td class="k">subject</td><td class="v">What was pointed at</td></tr>
       <tr><td class="k">summary</td><td class="v">Stage 3 structural statement; Stage 4 measured fusion findings; Stage 5 grounded semantic TLDR</td></tr>
-      <tr><td class="k">summary_claims</td><td class="v">Addressable statements with existing evidence unit IDs and origins derived by AutoTLDR</td></tr>
+      <tr><td class="k">summary_claims</td><td class="v">Addressable statements with existing evidence unit IDs and origins derived by PanTLDR</td></tr>
       <tr><td class="k">units</td><td class="v">Selected, budgeted, ordered</td></tr>
       <tr><td class="k">relations</td><td class="v">The graph among them</td></tr>
       <tr class="hl"><td class="k">gaps</td><td class="v"><strong>What the sources never documented.</strong> A first-class field, not an afterthought. "No file in this folder documents why the threshold is 0.7" is a finding</td></tr>
@@ -434,7 +434,7 @@ footer { margin-top:58px; padding-top:22px; border-top:1px solid var(--line); fo
       <tr><td class="k">FS events</td><td class="v">Stdlib polling, deterministic on local and network filesystems</td></tr>
       <tr><td class="k">Re-trigger storms</td><td class="v">Content-hash comparison. A re-save with identical bytes does nothing</td></tr>
       <tr><td class="k">Batch drops</td><td class="v">Debounce window, default 30s. Twelve files dropped produce one fusion</td></tr>
-      <tr><td class="k">Where artifacts land</td><td class="v"><code>.autotldr/</code> beside the folder, never scattered next to sources unless asked</td></tr>
+      <tr><td class="k">Where artifacts land</td><td class="v"><code>.pantldr/</code> beside the folder, never scattered next to sources unless asked</td></tr>
       <tr><td class="k">Partial writes</td><td class="v">Wait for size and mtime to settle before reading</td></tr>
       <tr><td class="k">Failure</td><td class="v">Logged to the store, surfaced by <code>--status</code>. One bad file never stalls the folder</td></tr>
       <tr class="hl"><td class="k">Daemon required?</td><td class="v"><strong>No. Invoke mode never needs the daemon running.</strong> A tool that requires a background service to answer a question is not a Unix tool</td></tr>

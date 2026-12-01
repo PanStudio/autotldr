@@ -1,7 +1,7 @@
-# AutoTLDR v1 — Technical Specification
+# PanTLDR v1 — Technical Specification
 
 **Scope target locked:** the mixed folder, text-only, Tiers 0 through 3. No images, no
-audio, no video. The v1 target is to point AutoTLDR at a file or folder and get back one
+audio, no video. The v1 target is to point PanTLDR at a file or folder and get back one
 fused context bundle.
 
 **Implementation status:** the complete thin Stage 1–8 MVP is implemented. One public
@@ -32,10 +32,10 @@ Two execution modes over one engine.
 ### Mode 1 — Invoke
 
 ```bash
-autotldr report.pdf                                  # one local path
-printf '# Notes\nhello\n' | autotldr - --type md    # stdin
-autotldr https://docs.example.com/guide --out md     # one HTTP(S) URL
-autotldr paper.pdf analysis.ipynb results.xlsx       # explicit collection
+pantldr report.pdf                                  # one local path
+printf '# Notes\nhello\n' | pantldr - --type md    # stdin
+pantldr https://docs.example.com/guide --out md     # one HTTP(S) URL
+pantldr paper.pdf analysis.ipynb results.xlsx       # explicit collection
 ```
 
 Synchronous. Feels like `cat` for Tier 0 and remains bounded for Tier 1. Writes to stdout
@@ -56,7 +56,7 @@ an explicit `--model off` evidence mode, not a prose-shaped silent fallback.
 | Citations | Human output cites exact origins inline by default. `--no-cite` uses stable IDs plus a source map instead. Structured output always retains origins |
 | Budget | `--budget N` is a hard ceiling over the complete rendered UTF-8 byte stream under the named `utf8-byte-v1` estimator. Framing, escaping, citations, ANSI bytes, the manifest, omission records, and the final newline all count |
 | Omissions | Units and relations are atomic. Every omitted unit and relation is identified concretely in the selection report; an impossible required envelope produces no partial stdout |
-| Machine manifest | JSON and JSONL record input source/kind/tier/byte count/SHA-256, acquisition and extraction timings, AutoTLDR and representation versions, model and role backend, estimator and ID schemes, and selection accounting |
+| Machine manifest | JSON and JSONL record input source/kind/tier/byte count/SHA-256, acquisition and extraction timings, PanTLDR and representation versions, model and role backend, estimator and ID schemes, and selection accounting |
 | Exit status | `0` success; `1` runtime or extraction error; `2` invalid CLI usage; `3` unsupported format or tier; `4` input not found; `5` budget cannot be satisfied |
 
 `Unit.tokens` does not enforce `--budget`. It is a cheap `char4-floor-v1` diagnostic for
@@ -66,13 +66,13 @@ whether output fits.
 ### Mode 2 — Watch
 
 ```bash
-autotldr watch ./inbox --once             # deterministic foreground pass
-autotldr watch ./inbox --status           # persisted file/folder state
-autotldr watch ./inbox --recursive --debounce 10
+pantldr watch ./inbox --once             # deterministic foreground pass
+pantldr watch ./inbox --status           # persisted file/folder state
+pantldr watch ./inbox --recursive --debounce 10
 ```
 
 A foreground polling service monitors one folder. Drop a file in and an artifact appears
-under `.autotldr/files/`; the fused `.autotldr/FOLDER.tldr.md` roll-up is rebuilt after a
+under `.pantldr/files/`; the fused `.pantldr/FOLDER.tldr.md` roll-up is rebuilt after a
 debounce. SQLite/WAL stores status, SHA-256 suppresses unchanged content, writes are atomic,
 and one failing file is contained and reported without stalling siblings.
 
@@ -98,7 +98,7 @@ Everything here is text-derivable and needs no vision or speech model.
 | 3 | XLSX, Parquet, SQLite, DuckDB files, HDF5, NetCDF |
 
 Explicitly out of v1: scanned PDF, PPTX rendering, images, audio, video, binaries. When
-AutoTLDR meets one, it says so by name and moves on rather than failing the run.
+PanTLDR meets one, it says so by name and moves on rather than failing the run.
 
 ---
 
@@ -106,7 +106,7 @@ AutoTLDR meets one, it says so by name and moves on rather than failing the run.
 
 ### 3.1 Language: Python, distributed with uv
 
-**Decision:** Python 3.12+, packaged for `uvx autotldr` and `uv tool install`.
+**Decision:** Python 3.12+, packaged for `uvx pantldr` and `uv tool install`.
 
 The extraction ecosystem this product depends on is Python: MarkItDown, Docling, openpyxl,
 pypdf, pymupdf, pinned tree-sitter bindings, h5py, and trafilatura, alongside stdlib OOXML,
@@ -117,7 +117,7 @@ one reimplementing extractors that already exist and are maintained.
 **The cost, named:** Python startup is the one thing that can make this feel unlike a Unix
 tool. The mitigation is not optional.
 
-- Every format extractor is lazy-imported. `autotldr notes.md` must never import Docling,
+- Every format extractor is lazy-imported. `pantldr notes.md` must never import Docling,
   h5py, or a tokenizer.
 - The CLI entry path imports only standard-library argument, path, and stream primitives
   until the format router has decided what the input is.
@@ -143,7 +143,7 @@ expensive to reverse and the one you asked about by name.
 | **Recursive CTEs** | The relation graph. Unit-to-unit, formula dependencies, import edges |
 | **DuckDB** | Invoked transiently to profile a data file. Never a persistent store |
 
-One durable file per project (`.autotldr/store.db`). Opens in microseconds. Concurrent
+One durable file per project (`.pantldr/store.db`). Opens in microseconds. Concurrent
 readers alongside the watch daemon's writer, which is exactly what WAL mode is for.
 
 DuckDB earns its place for a specific reason: it reads CSV, Parquet, JSON, and Excel
@@ -194,7 +194,7 @@ reason.
 
 The consensus in the current tooling literature is that no single extractor wins across
 formats, and that accuracy gaps above 20% between parsers on complex layouts are normal.
-So AutoTLDR routes.
+So PanTLDR routes.
 
 | Input | Extractor | Why this one |
 | --- | --- | --- |
@@ -240,7 +240,7 @@ Two routing rules govern v1:
 | Formula graph | **No model.** openpyxl dependency walk |
 | Role tagging | Measured backend routing: rules prove `assumption`; opt-in local adds `procedure`; configured frontier enrichment adds six named roles |
 | Embeddings for fusion | Deferred. The first complete demo uses none; an embedding resident is allowed only after a separate eval proves semantic-link value |
-| Folder-level synthesis | Implemented public seam: one configured OpenAI-compatible server (D-056) returns strict claims over existing evidence IDs; AutoTLDR derives origins and rejects unsupported IDs/model substitutions |
+| Folder-level synthesis | Implemented public seam: one configured OpenAI-compatible server (D-056) returns strict claims over existing evidence IDs; PanTLDR derives origins and rejects unsupported IDs/model substitutions |
 
 **Stage 2 settled the honest question on role tagging.** The frozen diagnostic set contains
 200 exact extractor units across five formats and 20 real source groups. A role passed only
@@ -270,7 +270,7 @@ substitute for a later human domain-expert audit.
 
 Extraction and measured fusion across Tiers 0 through 3 remain useful with every model
 turned off; that deterministic representation is the fallback and source of truth. The
-first demo described as the AutoTLDR product nevertheless requires a grounded model-written
+first demo described as the PanTLDR product nevertheless requires a grounded model-written
 TLDR. Its evaluation, since removed, loaded one generation model at a time with 100% GPU
 offload, ran candidates sequentially, and unloaded the model after the run.
 
@@ -406,7 +406,7 @@ exists. D-018 and `benchmarks/fusion/report.md` hold the frozen details.
 
 Stage 5 adds the actual concise statement of what the collection means. The model receives
 only a bounded canonical evidence pack, returns strict structured claims containing existing
-unit IDs, and cannot create origins, roles, relations, contradictions, or gaps. AutoTLDR
+unit IDs, and cannot create origins, roles, relations, contradictions, or gaps. PanTLDR
 validates IDs, derives `GroundedStatement` origins itself, and applies the existing exact
 complete-output budget. An invalid model response falls back deterministically or fails
 explicitly; it never becomes uncited repaired prose.
@@ -416,7 +416,7 @@ explicitly; it never becomes uncited repaired prose.
 ## Part 6: The watch daemon
 
 ```
-autotldr watch ./inbox [--out bundle|md|html] [--debounce 30s] [--recursive]
+pantldr watch ./inbox [--out bundle|md|html] [--debounce 30s] [--recursive]
 ```
 
 | Concern | Decision |
@@ -424,7 +424,7 @@ autotldr watch ./inbox [--out bundle|md|html] [--debounce 30s] [--recursive]
 | FS events | Stdlib polling, deterministic on local and network filesystems |
 | Re-trigger storms | Content-hash comparison. A re-save with identical bytes does nothing |
 | Batch drops | Debounce window, default 30s. Twelve files dropped produce one fusion |
-| Where artifacts land | `.autotldr/` beside the folder by default, never scattered next to sources unless asked |
+| Where artifacts land | `.pantldr/` beside the folder by default, never scattered next to sources unless asked |
 | Partial writes | Wait for size and mtime to settle before reading |
 | Failure | Logged to the store and surfaced by `--status`. One bad file never stalls the folder |
 | Daemon required? | **No.** Invoke mode never needs the daemon running |

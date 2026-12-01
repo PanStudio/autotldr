@@ -1,31 +1,32 @@
 <p align="center">
-  <img src="assets/autotldr_logo_transparent.png" alt="AutoTLDR" width="180" />
+  <img src="assets/autotldr_logo_transparent.png" alt="PanTLDR" width="180" />
 </p>
 
-<h1 align="center">AutoTLDR</h1>
+<h1 align="center">PanTLDR</h1>
 
 <p align="center"><strong>Understand technical work. Follow the evidence.</strong></p>
 
-AutoTLDR turns a file, a mixed folder, an archive, or a documentation URL into a
+PanTLDR turns a file, a mixed folder, an archive, or a documentation URL into a
 concise, cited brief. A spreadsheet contributes its formula dependencies; a database
 contributes its schema; scientific data contributes dimensions and units. A model then
 explains the selected evidence, with references you can follow back to the source.
 
 ```bash
-autotldr model.xlsx
-autotldr ./research --detail brief
-autotldr paper.pdf results.parquet analysis.ipynb --detail deep
-autotldr ./handoff --out html --budget 262144 -o brief.html
+pantldr model.xlsx
+pantldr ./research --detail brief
+pantldr paper.pdf results.parquet analysis.ipynb --detail deep
+pantldr ./handoff --out html --budget 262144 -o brief.html
 ```
 
-**AutoTLDR is on [PyPI](https://pypi.org/project/autotldr/).** The CLI, configuration, and
+**PanTLDR publishes to PyPI as `pantldr` from its next release;** releases through 0.2.2
+are on PyPI as [`autotldr`](https://pypi.org/project/autotldr/). The CLI, configuration, and
 output schemas may evolve during 0.x development. [Release notes](docs/changelog.md) · [Try it](docs/try-it.md)
 
-## Why AutoTLDR
+## Why PanTLDR
 
 - **Native meaning.** Read formulas, schemas, symbols, and scientific metadata in their
   original formats instead of flattening everything into text.
-- **Evidence you can inspect.** Accepted claims cite existing evidence; AutoTLDR derives
+- **Evidence you can inspect.** Accepted claims cite existing evidence; PanTLDR derives
   their source locations and rejects unknown references and model substitutions.
 - **Visible gaps.** Missing documentation, unsupported inputs, and incomplete extraction
   remain part of the result.
@@ -44,19 +45,19 @@ qualified version for the complete optional parser set.
 From PyPI:
 
 ```bash
-uv tool install --python 3.12 'autotldr[all]'
-autotldr --version
+uv tool install --python 3.12 'pantldr[all]'
+pantldr --version
 ```
 
 From a checkout:
 
 ```bash
 git clone https://github.com/PanStudio/autotldr.git
-cd AutoTLDR
+cd PanTLDR
 uv venv --python 3.12
 uv pip install -e '.[all]'
 source .venv/bin/activate
-autotldr --version
+pantldr --version
 ```
 
 If you already have the checkout, start at `uv venv`. The `[all]` extra installs every
@@ -66,8 +67,8 @@ use the `office`, `pdf`, `code`, `structured`, `web`, or `data` extras.
 Check extraction immediately:
 
 ```bash
-autotldr README.md --model off --detail brief
-autotldr formats
+pantldr README.md --model off --detail brief
+pantldr formats
 ```
 
 `--model off` produces an evidence map. Ordinary commands use a configured model to write
@@ -76,24 +77,24 @@ the exact wheel from a release bundle.
 
 ## Connect the AI
 
-AutoTLDR borrows inference from one OpenAI-compatible server and one exact model. Only
+PanTLDR borrows inference from one OpenAI-compatible server and one exact model. Only
 the bounded evidence pack for a run is sent to that server; your files are read and
-rendered locally. AutoTLDR never downloads, loads, or swaps models.
+rendered locally. PanTLDR never downloads, loads, or swaps models.
 
 ```bash
 # LM Studio, Ollama, or llama.cpp on this machine (the default base URL is LM Studio's)
-autotldr setup --model EXACT_MODEL_ID
-autotldr setup --base-url http://127.0.0.1:8080/v1 --model EXACT_MODEL_ID
+pantldr setup --model EXACT_MODEL_ID
+pantldr setup --base-url http://127.0.0.1:8080/v1 --model EXACT_MODEL_ID
 
 # A server elsewhere on your network
-autotldr setup --base-url http://inference-node:8080/v1 --model EXACT_MODEL_ID
+pantldr setup --base-url http://inference-node:8080/v1 --model EXACT_MODEL_ID
 
 # An authenticated gateway such as LiteLLM; the key stays in your environment
 export LITELLM_API_KEY=...
-autotldr setup --base-url http://gateway:4000/v1 --api-key-env LITELLM_API_KEY \
+pantldr setup --base-url http://gateway:4000/v1 --api-key-env LITELLM_API_KEY \
   --model node/EXACT_MODEL_ID
 
-autotldr doctor
+pantldr doctor
 ```
 
 Setup reads the server's `/v1/models` catalog and refuses a model that is not listed.
@@ -106,8 +107,8 @@ Routers and gateways that load models on demand may make the first request slow,
 setup's `--timeout` (default 120 seconds, maximum 300) applies to each model request.
 Use `https://` for servers you reach over untrusted networks.
 
-Agent hosts get AutoTLDR from its Agent Plugin in [`pancode/`](pancode/README.md). It
-declares AutoTLDR's MCP server, started through `uvx` at the exact release, rooted at
+Agent hosts get PanTLDR from its Agent Plugin in [`pancode/`](pancode/README.md). It
+declares PanTLDR's MCP server, started through `uvx` at the exact release, rooted at
 the home directory with hidden paths refused, and its Agent Skill asks that server for
 evidence so the host's own model writes the cited answer; no second model is configured.
 PanCode, Claude Code, and Codex load it unchanged. The plugin page covers install, the
@@ -127,19 +128,19 @@ These are ceilings, not padding targets. Detail controls the evidence available 
 model and the supporting evidence shown in human output.
 
 ```bash
-autotldr ./experiment --detail brief
-autotldr model.xlsx --detail deep
-autotldr https://docs.example.org/guide --crawl --detail standard
+pantldr ./experiment --detail brief
+pantldr model.xlsx --detail deep
+pantldr https://docs.example.org/guide --crawl --detail standard
 ```
 
 ### Save or share a result
 
 ```bash
-autotldr report.pdf -o brief.md
-autotldr ./experiment --budget 262144 -o brief.html
-autotldr ./experiment --budget 1048576 -o brief.pdf
-autotldr ./experiment --out json --budget 262144 -o context.json
-printf '# Notes\nThe service stores events in SQLite.\n' | autotldr - --type md
+pantldr report.pdf -o brief.md
+pantldr ./experiment --budget 262144 -o brief.html
+pantldr ./experiment --budget 1048576 -o brief.pdf
+pantldr ./experiment --out json --budget 262144 -o context.json
+printf '# Notes\nThe service stores events in SQLite.\n' | pantldr - --type md
 ```
 
 The six output formats are **ANSI, Markdown, HTML, PDF, JSON, and JSONL**. A recognized
@@ -154,12 +155,12 @@ minimum cannot fit, exit status `5` names the measured minimum and no partial re
 ### Keep a folder brief current
 
 ```bash
-autotldr watch ./inbox --once
-autotldr watch ./inbox --recursive --debounce 10
-autotldr watch ./inbox --status
+pantldr watch ./inbox --once
+pantldr watch ./inbox --recursive --debounce 10
+pantldr watch ./inbox --status
 ```
 
-Watch writes per-file briefs and a folder roll-up beneath `.autotldr/`. It reuses successful
+Watch writes per-file briefs and a folder roll-up beneath `.pantldr/`. It reuses successful
 outputs when both the source and effective policy match. Missing outputs and failed work
 are retried on subsequent scans; failures remain visible in status and roll-up gaps.
 
@@ -175,7 +176,7 @@ are retried on subsequent scans; failures remain visible in status and roll-up g
 | PDF, DOCX, HTML, notebooks, LaTeX, EPUB | Text-layer content and document structure |
 | Folders, Git worktrees, ZIP / TAR, documentation sites | Bounded acquisition, source outcomes, cross-file relationships |
 
-`autotldr formats` is the authoritative inventory for your installation, including missing
+`pantldr formats` is the authoritative inventory for your installation, including missing
 optional dependencies and named declines. Bulk dataset rows and arrays are not put into
 the model's evidence pack. Scanned PDFs, images, audio, and video are outside this release.
 
@@ -186,14 +187,14 @@ at the affected formula instead of silently presenting a complete dependency gra
 ## Configuration and troubleshooting
 
 ```bash
-autotldr doctor
-autotldr config show
-autotldr config paths
-autotldr formats
+pantldr doctor
+pantldr config show
+pantldr config paths
+pantldr formats
 ```
 
-Setup writes an owner-only user configuration. A project can use `.autotldr.toml`;
-precedence is CLI flags, project settings, user settings, then defaults. `AUTOTLDR_CONFIG`
+Setup writes an owner-only user configuration. A project can use `.pantldr.toml`;
+precedence is CLI flags, project settings, user settings, then defaults. `PANTLDR_CONFIG`
 selects a separate user configuration, useful for trying the tool without changing your
 usual setup. `--no-config` ignores configuration files.
 
@@ -216,7 +217,7 @@ independently, rerun with `--model off`.
 ## Python and agents
 
 ```python
-from autotldr import summarize_product
+from pantldr import summarize_product
 
 result = summarize_product(
     ["paper.pdf", "results.parquet", "analysis.ipynb"],
@@ -229,8 +230,8 @@ Shell agents use the same CLI. Install the bundled Agent Skill or start a stdio 
 with explicit source roots:
 
 ```bash
-autotldr integrations skill --install /path/to/skills
-autotldr mcp --root /path/to/project --root /path/to/data
+pantldr integrations skill --install /path/to/skills
+pantldr mcp --root /path/to/project --root /path/to/data
 ```
 
 Add `--refuse-hidden-sources` to refuse any source whose resolved path passes through a
@@ -239,7 +240,7 @@ dot-named directory or file below its root, such as `~/.ssh` under a `--root ~`.
 ## Trust and current limits
 
 The model receives a bounded evidence pack and returns claim text plus existing unit IDs.
-AutoTLDR validates the response, derives origins, and rejects known authority errors.
+PanTLDR validates the response, derives origins, and rejects known authority errors.
 **A valid citation does not independently prove that a sentence is entailed.** Follow
 important citations and evaluate the result against your sources.
 

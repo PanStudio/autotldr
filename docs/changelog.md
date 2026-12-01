@@ -3,6 +3,23 @@
 Commands, configuration, and output schemas may evolve during 0.x development. Entries
 before 0.2.0 record development checkpoints.
 
+## Unreleased — AutoTLDR becomes PanTLDR
+
+- Breaking: the product is PanTLDR (D-058). Install `pantldr`; the commands are `pantldr`
+  and `pantldr-mcp`, the import package `pantldr`, and `pantldr[...]` the extras. Releases
+  through 0.2.2 stay on PyPI as `autotldr`.
+- Breaking: configuration lives in `~/.config/pantldr/config.toml` and `.pantldr.toml`;
+  rerun `pantldr setup`. Environment variables are `PANTLDR_*`, watch artifacts go under
+  `.pantldr/`, MCP task state under `$XDG_STATE_HOME/pantldr`, and record schemas,
+  manifests and the extension factory use the `pantldr` prefix. Nothing reads the old names.
+- Breaking: the MCP tool is `pantldr_summarize`, and the PanCode Agent Plugin, its server
+  and its Agent Skill are `pantldr`.
+- The Agent Plugin ships an Agent Skill that asks the server for evidence, so the host's
+  model writes the cited answer and no second model is configured (D-059). A root
+  `.mcp.json` declares the same server for Claude Code.
+- Removed the Stage 2 role benchmark, the Stage 5 synthesis benchmark, the alpha
+  acceptance corpus and the alpha-session evaluator; their results stay in the decision log.
+
 ## 0.2.2 — Apache-2.0, maintained under PanStudio — 2026-11-26
 
 - AutoTLDR is now licensed under the Apache License 2.0, copyright PanStudio. It was MIT

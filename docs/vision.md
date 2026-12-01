@@ -1,6 +1,6 @@
 # Vision
 
-The stable part. What AutoTLDR is, who it is for, and what it refuses to become.
+The stable part. What PanTLDR is, who it is for, and what it refuses to become.
 Capabilities move; this should not. When something here changes, it is a product
 pivot and belongs in [`decisions.md`](decisions.md) with a date on it.
 
@@ -9,7 +9,7 @@ pivot and belongs in [`decisions.md`](decisions.md) with a date on it.
 ## The thesis
 
 > `file` tells you what something is. `pandoc` converts format A into format B.
-> **AutoTLDR tells you what something means, and renders that meaning into any
+> **PanTLDR tells you what something means, and renders that meaning into any
 > shape.**
 
 Every tool in this space stops at bytes in a friendlier encoding. Repomix hands
@@ -21,7 +21,7 @@ The work that is left over after all of them have run is the product.
 
 ## Product placement
 
-**AutoTLDR is a Unix tool that happens to understand semantics.** It reads a
+**PanTLDR is a Unix tool that happens to understand semantics.** It reads a
 path, a URL, or stdin. It writes to stdout or a file. It exits non-zero and says
 why. It composes with pipes.
 
@@ -64,7 +64,7 @@ The per-modality semantic contract is the defensible part. It is documented in
 ### The competition is the toolchain
 
 Repomix, gitingest, crawl4ai, Context7, Docling, MarkItDown, and Whisper are
-**input adapters**. AutoTLDR shells out to them and does the part none of them
+**input adapters**. PanTLDR shells out to them and does the part none of them
 do. This is not a rhetorical dodge; it is what makes the project buildable in a
 year rather than five.
 
@@ -76,7 +76,7 @@ and everything renders from it. A new input costs one extractor and zero
 renderers. A new output costs one renderer and zero extractors.
 
 **The representation is the whole company.** Adapters are replaceable and
-renderers are cosmetic. If it is right, AutoTLDR outlives every tool it wraps.
+renderers are cosmetic. If it is right, PanTLDR outlives every tool it wraps.
 
 ### Role labels are measured claims
 
@@ -117,7 +117,7 @@ breaking one is a bug regardless of how good the output looks.
 Naming these is how the project stays finishable.
 
 - **Not a session-context compactor.** The 2026 evidence is that with prompt
-  caching, keeping conversation history often beats summarizing it. AutoTLDR
+  caching, keeping conversation history often beats summarizing it. PanTLDR
   operates on external corpora, not on an agent's own transcript.
 - **Not a repo summarizer.** Repomix, gitingest, and DeepWiki own that. A static
   "what is this repo" bundle is a commodity.
@@ -133,7 +133,7 @@ Naming these is how the project stays finishable.
 Not stars, not installs, not demo views. Those measure attention.
 
 **The metric is whether a pack beats the alternative.** An agent given an
-AutoTLDR bundle should produce better output at fewer tokens than the same agent
+PanTLDR bundle should produce better output at fewer tokens than the same agent
 given filesystem access and a grep. A person given the HTML should understand the
 folder faster than opening the files. Both are measurable, and neither is assumed.
 

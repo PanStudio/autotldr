@@ -1,6 +1,6 @@
 # Security and data boundaries
 
-AutoTLDR is local software, not a sandbox. It parses untrusted technical files
+PanTLDR is local software, not a sandbox. It parses untrusted technical files
 with bounded adapters and treats extracted text as data, but parser defects and dependency
 defects remain possible. Run it with the operating-system permissions appropriate for the
 sources it may read.
@@ -29,7 +29,7 @@ sources it may read.
   load/unload endpoints. Runtime lifecycle and physical residency remain outside its
   authority.
 
-Routers and gateways may load a listed model on first use. AutoTLDR does not control or
+Routers and gateways may load a listed model on first use. PanTLDR does not control or
 observe where or how the server runs the model.
 
 ## Agent authority
@@ -51,7 +51,7 @@ mutation; operating-system permissions remain necessary.
 
 ## Extensions
 
-Extensions are executable Python code. AutoTLDR never discovers or imports installed
+Extensions are executable Python code. PanTLDR never discovers or imports installed
 packages ambiently; a CLI flag or reviewed configuration must name each extension import.
 Only enable code you trust.
 
@@ -59,6 +59,6 @@ Only enable code you trust.
 
 Do not include confidential source content in a public issue. Until a private security
 contact is published, report a suspected vulnerability to the repository owner through a
-private GitHub security advisory. Include the AutoTLDR version, platform, minimal safe
+private GitHub security advisory. Include the PanTLDR version, platform, minimal safe
 reproduction, and whether the issue crosses a filesystem, network, model, or output
 boundary.

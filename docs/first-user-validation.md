@@ -11,13 +11,13 @@ claimed.
 
 ## Cohort
 
-Recruit five terminal-capable users who did not work on AutoTLDR:
+Recruit five terminal-capable users who did not work on PanTLDR:
 
 - two developers receiving an unfamiliar technical handoff;
 - two research or data practitioners working with structured/scientific data; and
 - one owner of a formula-heavy operational workbook.
 
-Each participant brings one non-sensitive artifact that AutoTLDR has not been tuned or
+Each participant brings one non-sensitive artifact that PanTLDR has not been tuned or
 evaluated against. Do not collect or retain the artifact after the session without explicit
 permission. Never ask a participant to expose credentials, production secrets, protected
 personal data, or regulated data.
@@ -27,9 +27,9 @@ personal data, or regulated data.
 Keep the session to 45 minutes and observe rather than teach.
 
 1. Give the participant the released installation instructions and stop talking.
-2. Record whether they can reach a green `autotldr doctor`, every error they encounter,
+2. Record whether they can reach a green `pantldr doctor`, every error they encounter,
    and whether recovery text is sufficient without developer intervention.
-3. Ask them to use AutoTLDR on their artifact with no prescribed detail level.
+3. Ask them to use PanTLDR on their artifact with no prescribed detail level.
 4. Ask: “What is this artifact for, what matters, and what would you inspect next?”
 5. Ask them to follow one important citation back to native evidence.
 6. Ask them to identify one documented gap or limitation.
@@ -51,7 +51,7 @@ Record these facts for every session:
 - number of claims the participant judged useful, incorrect, unsupported, or redundant;
 - whether the inspected citation resolved and entailed the claim;
 - whether a gap changed the participant's confidence or next action;
-- whether AutoTLDR improved the answer to the three comprehension questions compared with
+- whether PanTLDR improved the answer to the three comprehension questions compared with
   the participant's initial inspection method;
 - the first missing capability they asked for; and
 - whether they would use the product again on a similar artifact.
@@ -75,7 +75,7 @@ Evaluate the follow-up study against these same criteria:
 - at least four participants correctly explain gaps and the selected detail level;
 - median green-doctor-to-useful-answer time, including local inference, is under five minutes;
 - no participant reports an undisclosed source boundary or model lifecycle action; and
-- at least three would use AutoTLDR again for the same job.
+- at least three would use PanTLDR again for the same job.
 
 A failed gate is product evidence, not a reason to relax the threshold after the fact.
 Classify each failure as onboarding, extraction, selection, synthesis, presentation,
@@ -93,7 +93,7 @@ support contact and refuses overwrite:
 uv build --out-dir dist
 uv run python scripts/check_release.py dist
 uv run python scripts/build_release_bundle.py \
-  dist /new/path/autotldr-release \
+  dist /new/path/pantldr-release \
   --support "PRIVATE SUPPORT CONTACT"
 ```
 

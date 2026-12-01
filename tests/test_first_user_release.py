@@ -60,7 +60,7 @@ def test_release_bundle_is_versioned_checksummed_and_reproducible(tmp_path):
     assert manifest["version"] == "0.1.0"
     assert manifest["support"] == support
     guide = (first / "README.md").read_text(encoding="utf-8")
-    assert "AutoTLDR 0.1.0 installation guide" in guide
+    assert "PanTLDR 0.1.0 installation guide" in guide
     assert support in guide
     assert "{{" not in guide
 
