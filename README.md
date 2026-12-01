@@ -53,7 +53,7 @@ From a checkout:
 
 ```bash
 git clone https://github.com/PanStudio/autotldr.git
-cd PanTLDR
+cd autotldr
 uv venv --python 3.12
 uv pip install -e '.[all]'
 source .venv/bin/activate
