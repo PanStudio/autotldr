@@ -7,7 +7,7 @@ import zipfile
 
 import pytest
 
-from autotldr.router import extract
+from pantldr.router import extract
 
 
 def _workbook(tmp_path: Path, cells: dict, *, sheet: str = "Model"):
@@ -120,7 +120,7 @@ def test_xlsx_entity_declarations_are_refused_before_openpyxl(tmp_path):
 
 def test_xlsx_package_size_limit_precedes_native_parser(tmp_path, monkeypatch):
     path = _workbook(tmp_path, {"A1": 1})
-    from autotldr.extract import xlsx
+    from pantldr.extract import xlsx
 
     monkeypatch.setattr(xlsx, "_MAX_PACKAGE_BYTES", 100)
     monkeypatch.setattr(xlsx.openpyxl, "load_workbook", lambda *a, **kw: pytest.fail(
@@ -164,7 +164,7 @@ def test_hyperlink_grid_expansion_is_bounded(tmp_path):
 @pytest.mark.parametrize("namespace", ["", ' xmlns="urn:foreign"'])
 def test_native_localname_matching_cannot_bypass_expansion_limit(tmp_path, monkeypatch, namespace):
     path = _workbook(tmp_path, {"A1": 1})
-    from autotldr.extract import xlsx
+    from pantldr.extract import xlsx
 
     monkeypatch.setattr(xlsx, "_MAX_POPULATED_CELLS", 10)
     _replace_xml(path, "xl/worksheets/sheet1.xml", lambda data: data.replace(

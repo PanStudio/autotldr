@@ -18,7 +18,7 @@ from typing import Any
 
 
 SCHEMA = "autotldr-release-bundle-v1"
-PACKAGE = "autotldr"
+PACKAGE = "pantldr"
 TEMPLATE_FIELDS = ("{{VERSION}}", "{{SUPPORT}}")
 FIXED_ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
@@ -116,7 +116,7 @@ def _file_record(path: Path, *, root: Path) -> dict[str, Any]:
 
 
 def _write_deterministic_zip(root: Path, destination: Path, *, version: str) -> None:
-    archive_root = f"autotldr-{version}"
+    archive_root = f"pantldr-{version}"
     with zipfile.ZipFile(destination, mode="w", compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(item for item in root.rglob("*") if item.is_file()):
             relative = path.relative_to(root).as_posix()

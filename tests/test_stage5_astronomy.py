@@ -12,9 +12,9 @@ import sys
 from pathlib import Path
 import pytest
 
-from autotldr.unit import Modality, Role
-import autotldr.extract.astronomy as astronomy
-from autotldr.extract.astronomy import (
+from pantldr.unit import Modality, Role
+import pantldr.extract.astronomy as astronomy
+from pantldr.extract.astronomy import (
     extract_astronomy,
     extract_fits,
     detect_astronomy_kind,
@@ -57,7 +57,7 @@ def test_lazy_imports():
     cmd = [
         sys.executable,
         "-c",
-        "import sys; import autotldr.extract.astronomy; assert 'astropy' not in sys.modules, 'astropy was eagerly imported!'",
+        "import sys; import pantldr.extract.astronomy; assert 'astropy' not in sys.modules, 'astropy was eagerly imported!'",
     ]
     res = subprocess.run(cmd, capture_output=True, text=True)
     assert res.returncode == 0, f"Lazy import failed: {res.stderr}"

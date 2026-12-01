@@ -19,7 +19,7 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from autotldr.collection import (
+from pantldr.collection import (
     CollectionError,
     CollectionLimits,
     DeclineKind,

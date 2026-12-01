@@ -10,10 +10,10 @@ import typing
 
 import pytest
 
-import autotldr
-from autotldr.api import AutoTLDRResult, acquire, summarize
-from autotldr.router import extract
-from autotldr.synthesis import SynthesisConfig, SynthesisTimeoutError
+import pantldr
+from pantldr.api import AutoTLDRResult, acquire, summarize
+from pantldr.router import extract
+from pantldr.synthesis import SynthesisConfig, SynthesisTimeoutError
 
 
 class _Client:
@@ -80,7 +80,7 @@ def test_single_file_acquire_is_the_native_router_path(tmp_path):
     assert public.gaps == direct.gaps
     assert public.meta["inputs"] == direct.meta["inputs"]
 
-    lazy_public = autotldr.acquire([source])
+    lazy_public = pantldr.acquire([source])
     assert lazy_public.units == direct.units
 
 
@@ -91,19 +91,19 @@ def test_one_source_accepts_scalar_paths_and_root_exports_keep_signatures(tmp_pa
     expected = acquire([source])
     assert acquire(source).units == expected.units
     assert acquire(str(source)).units == expected.units
-    assert autotldr.summarize(
+    assert pantldr.summarize(
         source, output="json", budget=12_000
     ).extraction.units == expected.units
 
-    import autotldr.api as api
+    import pantldr.api as api
 
     for name in ("acquire", "summarize", "summarize_product"):
-        assert inspect.signature(getattr(autotldr, name)) == inspect.signature(
+        assert inspect.signature(getattr(pantldr, name)) == inspect.signature(
             getattr(api, name)
         )
-    assert typing.get_type_hints(autotldr.summarize)["return"] is typing.Any
+    assert typing.get_type_hints(pantldr.summarize)["return"] is typing.Any
     assert (
-        typing.get_type_hints(autotldr.summarize_product)["return"]
+        typing.get_type_hints(pantldr.summarize_product)["return"]
         is typing.Any
     )
 
@@ -211,7 +211,7 @@ def test_summarize_preserves_stage4_fallback_and_reports_model_outcome(tmp_path)
 def test_importing_public_api_keeps_heavy_parsers_and_runtimes_lazy():
     script = """
 import sys
-import autotldr.api
+import pantldr.api
 blocked = {'numpy', 'pyarrow', 'openpyxl', 'fitz', 'duckdb', 'h5py', 'netCDF4'}
 seen = sorted(name for name in blocked if name in sys.modules)
 print(','.join(seen))

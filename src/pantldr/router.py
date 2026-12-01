@@ -255,94 +255,94 @@ def _write_all(fd: int, payload: bytes) -> None:
 # Extension to handler. Only what v1 actually implements is wired up; the rest
 # of the tiered surface in MATRIX.md gets added here one row at a time.
 _BY_SUFFIX: dict[str, Handler] = {
-    ".md": Handler("markdown", "autotldr.extract.text", tier=0),
-    ".markdown": Handler("markdown", "autotldr.extract.text", tier=0),
-    ".txt": Handler("text", "autotldr.extract.text", tier=0),
-    ".rst": Handler("rst", "autotldr.extract.rst", tier=0),
-    ".json": Handler("json", "autotldr.extract.structured", tier=0),
-    ".jsonl": Handler("jsonl", "autotldr.extract.structured", tier=0),
-    ".ndjson": Handler("jsonl", "autotldr.extract.structured", tier=0),
-    ".yaml": Handler("yaml", "autotldr.extract.structured", tier=0, extra="structured"),
-    ".yml": Handler("yaml", "autotldr.extract.structured", tier=0, extra="structured"),
-    ".toml": Handler("toml", "autotldr.extract.structured", tier=0),
-    ".xml": Handler("xml", "autotldr.extract.structured", tier=0),
-    ".csv": Handler("csv", "autotldr.extract.structured", tier=0),
-    ".tsv": Handler("tsv", "autotldr.extract.structured", tier=0),
-    ".py": Handler("python", "autotldr.extract.code", tier=0),
-    ".pyi": Handler("python", "autotldr.extract.code", tier=0),
-    ".js": Handler("source", "autotldr.extract.code", tier=0),
-    ".jsx": Handler("source", "autotldr.extract.code", tier=0),
-    ".ts": Handler("source", "autotldr.extract.code", tier=0),
-    ".tsx": Handler("source", "autotldr.extract.code", tier=0),
-    ".c": Handler("source", "autotldr.extract.code", tier=0),
-    ".h": Handler("source", "autotldr.extract.code", tier=0),
-    ".cc": Handler("source", "autotldr.extract.code", tier=0),
-    ".cpp": Handler("source", "autotldr.extract.code", tier=0),
-    ".cxx": Handler("source", "autotldr.extract.code", tier=0),
-    ".hpp": Handler("source", "autotldr.extract.code", tier=0),
-    ".java": Handler("source", "autotldr.extract.code", tier=0),
-    ".rs": Handler("source", "autotldr.extract.code", tier=0),
-    ".go": Handler("source", "autotldr.extract.code", tier=0),
-    ".rb": Handler("source", "autotldr.extract.code", tier=0),
-    ".php": Handler("source", "autotldr.extract.code", tier=0),
-    ".swift": Handler("source", "autotldr.extract.code", tier=0),
-    ".kt": Handler("source", "autotldr.extract.code", tier=0),
-    ".kts": Handler("source", "autotldr.extract.code", tier=0),
-    ".cs": Handler("source", "autotldr.extract.code", tier=0),
-    ".sh": Handler("source", "autotldr.extract.code", tier=0),
-    ".bash": Handler("source", "autotldr.extract.code", tier=0),
-    ".zsh": Handler("source", "autotldr.extract.code", tier=0),
-    ".fish": Handler("source", "autotldr.extract.code", tier=0),
-    ".sql": Handler("source", "autotldr.extract.code", tier=0),
-    ".scala": Handler("source", "autotldr.extract.code", tier=0),
-    ".lua": Handler("source", "autotldr.extract.code", tier=0),
-    ".pl": Handler("source", "autotldr.extract.code", tier=0),
-    ".r": Handler("source", "autotldr.extract.code", tier=0),
-    ".dart": Handler("source", "autotldr.extract.code", tier=0),
-    ".ex": Handler("source", "autotldr.extract.code", tier=0),
-    ".exs": Handler("source", "autotldr.extract.code", tier=0),
-    ".clj": Handler("source", "autotldr.extract.code", tier=0),
-    ".cljs": Handler("source", "autotldr.extract.code", tier=0),
-    ".hs": Handler("source", "autotldr.extract.code", tier=0),
-    ".fs": Handler("source", "autotldr.extract.code", tier=0),
-    ".fsx": Handler("source", "autotldr.extract.code", tier=0),
-    ".vb": Handler("source", "autotldr.extract.code", tier=0),
-    ".m": Handler("source", "autotldr.extract.code", tier=0),
-    ".mm": Handler("source", "autotldr.extract.code", tier=0),
-    ".groovy": Handler("source", "autotldr.extract.code", tier=0),
-    ".vue": Handler("source", "autotldr.extract.code", tier=0),
-    ".svelte": Handler("source", "autotldr.extract.code", tier=0),
-    ".html": Handler("html", "autotldr.extract.html", tier=1),
-    ".htm": Handler("html", "autotldr.extract.html", tier=1),
-    ".docx": Handler("docx", "autotldr.extract.docx", tier=1),
-    ".ipynb": Handler("notebook", "autotldr.extract.notebook", tier=1),
-    ".tex": Handler("latex", "autotldr.extract.latex", tier=1),
-    ".epub": Handler("epub", "autotldr.extract.epub", tier=1),
-    ".xlsx": Handler("xlsx", "autotldr.extract.xlsx", tier=3, extra="office"),
-    ".xlsm": Handler("xlsx", "autotldr.extract.xlsx", tier=3, extra="office"),
-    ".parquet": Handler("parquet", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".pq": Handler("parquet", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".sqlite": Handler("sqlite", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".sqlite3": Handler("sqlite", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".db3": Handler("sqlite", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".s3db": Handler("sqlite", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".duckdb": Handler("duckdb", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".h5": Handler("hdf5", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".hdf5": Handler("hdf5", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".hdf": Handler("hdf5", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".he5": Handler("hdf5", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".nc": Handler("netcdf", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".nc4": Handler("netcdf", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".netcdf": Handler("netcdf", "autotldr.extract.tier3", tier=3, extra="data"),
-    ".npy": Handler("numpy", "autotldr.extract.scientific_arrays", tier=3, extra="data"),
-    ".npz": Handler("numpy", "autotldr.extract.scientific_arrays", tier=3, extra="data"),
-    ".fits": Handler("fits", "autotldr.extract.astronomy", tier=3),
-    ".fts": Handler("fits", "autotldr.extract.astronomy", tier=3),
-    ".arrow": Handler("arrow", "autotldr.extract.columnar_interchange", tier=3, extra="data"),
-    ".arrows": Handler("arrow-stream", "autotldr.extract.columnar_interchange", tier=3, extra="data"),
-    ".feather": Handler("feather", "autotldr.extract.columnar_interchange", tier=3, extra="data"),
-    ".orc": Handler("orc", "autotldr.extract.columnar_interchange", tier=3, extra="data"),
-    ".pdf": Handler("pdf", "autotldr.extract.pdf", tier=1, extra="pdf"),
+    ".md": Handler("markdown", "pantldr.extract.text", tier=0),
+    ".markdown": Handler("markdown", "pantldr.extract.text", tier=0),
+    ".txt": Handler("text", "pantldr.extract.text", tier=0),
+    ".rst": Handler("rst", "pantldr.extract.rst", tier=0),
+    ".json": Handler("json", "pantldr.extract.structured", tier=0),
+    ".jsonl": Handler("jsonl", "pantldr.extract.structured", tier=0),
+    ".ndjson": Handler("jsonl", "pantldr.extract.structured", tier=0),
+    ".yaml": Handler("yaml", "pantldr.extract.structured", tier=0, extra="structured"),
+    ".yml": Handler("yaml", "pantldr.extract.structured", tier=0, extra="structured"),
+    ".toml": Handler("toml", "pantldr.extract.structured", tier=0),
+    ".xml": Handler("xml", "pantldr.extract.structured", tier=0),
+    ".csv": Handler("csv", "pantldr.extract.structured", tier=0),
+    ".tsv": Handler("tsv", "pantldr.extract.structured", tier=0),
+    ".py": Handler("python", "pantldr.extract.code", tier=0),
+    ".pyi": Handler("python", "pantldr.extract.code", tier=0),
+    ".js": Handler("source", "pantldr.extract.code", tier=0),
+    ".jsx": Handler("source", "pantldr.extract.code", tier=0),
+    ".ts": Handler("source", "pantldr.extract.code", tier=0),
+    ".tsx": Handler("source", "pantldr.extract.code", tier=0),
+    ".c": Handler("source", "pantldr.extract.code", tier=0),
+    ".h": Handler("source", "pantldr.extract.code", tier=0),
+    ".cc": Handler("source", "pantldr.extract.code", tier=0),
+    ".cpp": Handler("source", "pantldr.extract.code", tier=0),
+    ".cxx": Handler("source", "pantldr.extract.code", tier=0),
+    ".hpp": Handler("source", "pantldr.extract.code", tier=0),
+    ".java": Handler("source", "pantldr.extract.code", tier=0),
+    ".rs": Handler("source", "pantldr.extract.code", tier=0),
+    ".go": Handler("source", "pantldr.extract.code", tier=0),
+    ".rb": Handler("source", "pantldr.extract.code", tier=0),
+    ".php": Handler("source", "pantldr.extract.code", tier=0),
+    ".swift": Handler("source", "pantldr.extract.code", tier=0),
+    ".kt": Handler("source", "pantldr.extract.code", tier=0),
+    ".kts": Handler("source", "pantldr.extract.code", tier=0),
+    ".cs": Handler("source", "pantldr.extract.code", tier=0),
+    ".sh": Handler("source", "pantldr.extract.code", tier=0),
+    ".bash": Handler("source", "pantldr.extract.code", tier=0),
+    ".zsh": Handler("source", "pantldr.extract.code", tier=0),
+    ".fish": Handler("source", "pantldr.extract.code", tier=0),
+    ".sql": Handler("source", "pantldr.extract.code", tier=0),
+    ".scala": Handler("source", "pantldr.extract.code", tier=0),
+    ".lua": Handler("source", "pantldr.extract.code", tier=0),
+    ".pl": Handler("source", "pantldr.extract.code", tier=0),
+    ".r": Handler("source", "pantldr.extract.code", tier=0),
+    ".dart": Handler("source", "pantldr.extract.code", tier=0),
+    ".ex": Handler("source", "pantldr.extract.code", tier=0),
+    ".exs": Handler("source", "pantldr.extract.code", tier=0),
+    ".clj": Handler("source", "pantldr.extract.code", tier=0),
+    ".cljs": Handler("source", "pantldr.extract.code", tier=0),
+    ".hs": Handler("source", "pantldr.extract.code", tier=0),
+    ".fs": Handler("source", "pantldr.extract.code", tier=0),
+    ".fsx": Handler("source", "pantldr.extract.code", tier=0),
+    ".vb": Handler("source", "pantldr.extract.code", tier=0),
+    ".m": Handler("source", "pantldr.extract.code", tier=0),
+    ".mm": Handler("source", "pantldr.extract.code", tier=0),
+    ".groovy": Handler("source", "pantldr.extract.code", tier=0),
+    ".vue": Handler("source", "pantldr.extract.code", tier=0),
+    ".svelte": Handler("source", "pantldr.extract.code", tier=0),
+    ".html": Handler("html", "pantldr.extract.html", tier=1),
+    ".htm": Handler("html", "pantldr.extract.html", tier=1),
+    ".docx": Handler("docx", "pantldr.extract.docx", tier=1),
+    ".ipynb": Handler("notebook", "pantldr.extract.notebook", tier=1),
+    ".tex": Handler("latex", "pantldr.extract.latex", tier=1),
+    ".epub": Handler("epub", "pantldr.extract.epub", tier=1),
+    ".xlsx": Handler("xlsx", "pantldr.extract.xlsx", tier=3, extra="office"),
+    ".xlsm": Handler("xlsx", "pantldr.extract.xlsx", tier=3, extra="office"),
+    ".parquet": Handler("parquet", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".pq": Handler("parquet", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".sqlite": Handler("sqlite", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".sqlite3": Handler("sqlite", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".db3": Handler("sqlite", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".s3db": Handler("sqlite", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".duckdb": Handler("duckdb", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".h5": Handler("hdf5", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".hdf5": Handler("hdf5", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".hdf": Handler("hdf5", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".he5": Handler("hdf5", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".nc": Handler("netcdf", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".nc4": Handler("netcdf", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".netcdf": Handler("netcdf", "pantldr.extract.tier3", tier=3, extra="data"),
+    ".npy": Handler("numpy", "pantldr.extract.scientific_arrays", tier=3, extra="data"),
+    ".npz": Handler("numpy", "pantldr.extract.scientific_arrays", tier=3, extra="data"),
+    ".fits": Handler("fits", "pantldr.extract.astronomy", tier=3),
+    ".fts": Handler("fits", "pantldr.extract.astronomy", tier=3),
+    ".arrow": Handler("arrow", "pantldr.extract.columnar_interchange", tier=3, extra="data"),
+    ".arrows": Handler("arrow-stream", "pantldr.extract.columnar_interchange", tier=3, extra="data"),
+    ".feather": Handler("feather", "pantldr.extract.columnar_interchange", tier=3, extra="data"),
+    ".orc": Handler("orc", "pantldr.extract.columnar_interchange", tier=3, extra="data"),
+    ".pdf": Handler("pdf", "pantldr.extract.pdf", tier=1, extra="pdf"),
 }
 
 # Formats named in MATRIX.md that v1 deliberately does not handle. Meeting one
@@ -1439,8 +1439,8 @@ def _snapshot_dispatch_path(
     canonical = _CANONICAL_SUFFIX.get((kind or handler.kind).casefold())
     suffix_handler = _BY_SUFFIX.get(suffix)
     requires_suffix_hint = handler.module in {
-        "autotldr.extract.structured",
-        "autotldr.extract.code",
+        "pantldr.extract.structured",
+        "pantldr.extract.code",
     } or handler.kind in {"markdown", "rst"}
     if handler.extension_name is not None:
         spec = registry.get_extractor(handler.extension_name)  # type: ignore[union-attr]
@@ -1516,7 +1516,7 @@ def _require_clean_database_sidecars(
     """Keep the one-file database manifest honest outside the private copy."""
 
     if (
-        handler.module != "autotldr.extract.tier3"
+        handler.module != "pantldr.extract.tier3"
         or handler.kind not in {"sqlite", "duckdb"}
     ):
         return
@@ -1590,29 +1590,29 @@ def _dispatch(
     # ImportError is a broken implementation, not evidence that an extra is
     # absent, and must retain its real diagnosis.
     eager_optional_modules = {
-        "autotldr.extract.pdf": frozenset({"pymupdf"}),
-        "autotldr.extract.xlsx": frozenset({"openpyxl"}),
+        "pantldr.extract.pdf": frozenset({"pymupdf"}),
+        "pantldr.extract.xlsx": frozenset({"openpyxl"}),
     }
     try:
         module = importlib.import_module(handler.module)
     except MissingOptionalDependency as exc:
         raise ImportError(
-            f"{path}: {exc.feature} support is not installed ({exc.detail}).\n  install it with: pip install 'autotldr[{exc.extra}]'"
+            f"{path}: {exc.feature} support is not installed ({exc.detail}).\n  install it with: pip install 'pantldr[{exc.extra}]'"
         ) from exc
     except ModuleNotFoundError as exc:
         if exc.name in eager_optional_modules.get(handler.module, ()):
-            hint = f"  install it with: pip install 'autotldr[{handler.extra}]'" if handler.extra else ""
+            hint = f"  install it with: pip install 'pantldr[{handler.extra}]'" if handler.extra else ""
             raise ImportError(
                 f"{path}: {handler.kind} support is not installed ({exc}).\n{hint}"
             ) from exc
         raise
     try:
-        if handler.module in {"autotldr.extract.tier3", "autotldr.extract.columnar_interchange"}:
+        if handler.module in {"pantldr.extract.tier3", "pantldr.extract.columnar_interchange"}:
             return module.extract(path, kind=handler.kind)
         return module.extract(path)
     except MissingOptionalDependency as exc:
         raise ImportError(
-            f"{path}: {exc.feature} support is not installed ({exc.detail}).\n  install it with: pip install 'autotldr[{exc.extra}]'"
+            f"{path}: {exc.feature} support is not installed ({exc.detail}).\n  install it with: pip install 'pantldr[{exc.extra}]'"
         ) from exc
     except Exception as exc:
         unsupported = getattr(module, "UnsupportedSourceLanguage", None)
@@ -1763,12 +1763,12 @@ def extract_stdin(
             )
             handler = _BY_SUFFIX[".rst"]
         else:
-            module = importlib.import_module("autotldr.extract.text")
+            module = importlib.import_module("pantldr.extract.text")
             text = _decode_utf8(payload, "<stdin>", "text")
             result = module.extract_text(text, source="<stdin>", kind="text")
             handler = _BY_SUFFIX[".txt"]
     elif chosen in {"md", "markdown"}:
-        module = importlib.import_module("autotldr.extract.text")
+        module = importlib.import_module("pantldr.extract.text")
         text = _decode_utf8(payload, "<stdin>", "Markdown")
         result = module.extract_text(text, source="<stdin>", kind="markdown")
         handler = _BY_SUFFIX[".md"]
@@ -2997,7 +2997,7 @@ def _extract_http_payload(
 
     if force_markdown:
         handler = _BY_SUFFIX[".md"]
-        module = importlib.import_module("autotldr.extract.text")
+        module = importlib.import_module("pantldr.extract.text")
         text = _decode_http_text(acquired, kind="llms.txt Markdown")
         return (
             module.extract_text(

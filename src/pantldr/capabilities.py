@@ -59,7 +59,7 @@ def runtime_capabilities() -> dict[str, Any]:
                 "install": (
                     None
                     if dependency is None or status != "missing-dependency"
-                    else f"autotldr[{dependency[1]}]"
+                    else f"pantldr[{dependency[1]}]"
                 ),
             }
         )
@@ -140,7 +140,7 @@ def runtime_capabilities() -> dict[str, Any]:
         {
             "name": "pdf",
             "status": "available" if pdf_available else "missing-dependency",
-            "install": None if pdf_available else "autotldr[pdf]",
+            "install": None if pdf_available else "pantldr[pdf]",
         },
     )
     return {

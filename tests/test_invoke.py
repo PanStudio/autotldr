@@ -26,8 +26,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from autotldr import cli as cli_module
-from autotldr.cli import (
+from pantldr import cli as cli_module
+from pantldr.cli import (
     EXIT_ERROR,
     EXIT_BUDGET,
     EXIT_NOT_FOUND,
@@ -35,7 +35,7 @@ from autotldr.cli import (
     EXIT_UNSUPPORTED,
     main,
 )
-from autotldr.router import extract
+from pantldr.router import extract
 
 
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
@@ -521,7 +521,7 @@ def test_unknown_output_is_usage_error_before_source_acquisition(
     def fail_acquire(*_args, **_kwargs):
         raise AssertionError("source acquisition must not run")
 
-    monkeypatch.setattr("autotldr.api.acquire", fail_acquire)
+    monkeypatch.setattr("pantldr.api.acquire", fail_acquire)
     with pytest.raises(SystemExit) as raised:
         main([str(missing), "--out", "not-a-renderer"])
     captured = capsys.readouterr()
@@ -550,7 +550,7 @@ def test_invalid_explicit_type_is_named_exit_3_before_source_acquisition(
     def fail_acquire(*_args, **_kwargs):
         raise AssertionError("source acquisition must not run")
 
-    monkeypatch.setattr("autotldr.api.acquire", fail_acquire)
+    monkeypatch.setattr("pantldr.api.acquire", fail_acquire)
     status, stdout, stderr = _invoke(
         capsys,
         [str(missing), "--type", input_type, "--out", "json"],
@@ -594,7 +594,7 @@ def test_io_failure_is_reported_without_a_traceback(tmp_path, capsys, monkeypatc
     def fail_read(_path):
         raise PermissionError(13, "Permission denied", str(path))
 
-    monkeypatch.setattr("autotldr.router.extract", fail_read)
+    monkeypatch.setattr("pantldr.router.extract", fail_read)
     status, stdout, stderr = _invoke(capsys, [str(path)])
 
     assert status == EXIT_ERROR

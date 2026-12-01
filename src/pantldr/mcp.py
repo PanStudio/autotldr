@@ -1,4 +1,4 @@
-"""Local-only MCP stdio surface over :mod:`autotldr.api`.
+"""Local-only MCP stdio surface over :mod:`pantldr.api`.
 
 Official protocol sources, retrieved 2026-08-30:
 https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio
@@ -760,7 +760,7 @@ def _named_tool_error(exc: Exception) -> tuple[str, str]:
         extra = getattr(exc, "extra", "all")
         return (
             "MISSING_OPTIONAL_DEPENDENCY",
-            f"{dependency} is unavailable; install autotldr[{extra}].",
+            f"{dependency} is unavailable; install pantldr[{extra}].",
         )
     if name == "ModelUnavailable":
         return (
@@ -842,7 +842,7 @@ def _start_task_worker(task_id: str) -> int:
     environment = os.environ.copy()
     environment["AUTOTLDR_MCP_TASK_DIR"] = str(_task_store().root)
     process = subprocess.Popen(
-        [sys.executable, "-m", "autotldr.mcp", "--run-task", task_id],
+        [sys.executable, "-m", "pantldr.mcp", "--run-task", task_id],
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,

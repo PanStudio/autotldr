@@ -2,7 +2,7 @@
 
 This module is the fan-out boundary between one collection-shaped source and
 the existing per-file router.  It deliberately does not fuse or render.  A
-caller receives already-routed :class:`~autotldr.unit.Extraction` leaves, an
+caller receives already-routed :class:`~pantldr.unit.Extraction` leaves, an
 exact deterministic acquisition manifest, and typed addressable declines that
 can be appended to the eventual fused collection as ordinary extraction gaps.
 
@@ -185,7 +185,7 @@ class CollectionAcquisition:
     """A collection expanded into routed semantic leaves.
 
     Integration is intentionally explicit: pass ``extractions`` to
-    :func:`autotldr.fusion.fuse`, append ``gaps`` to that fused result, and copy
+    :func:`pantldr.fusion.fuse`, append ``gaps`` to that fused result, and copy
     ``manifest`` under a collection-acquisition key in its manifest.  This
     prevents the acquisition layer from depending on fusion or rendering.
     """

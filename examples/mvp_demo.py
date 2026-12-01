@@ -102,10 +102,10 @@ def generate(
     and the HTTP transport is constructed inside ``synthesize``.
     """
 
-    from autotldr.api import acquire
-    from autotldr.render import render
-    from autotldr.share import render_pdf
-    from autotldr.synthesis import SynthesisConfig, synthesize
+    from pantldr.api import acquire
+    from pantldr.render import render
+    from pantldr.share import render_pdf
+    from pantldr.synthesis import SynthesisConfig, synthesize
 
     extraction = acquire([str(source)])
     if extraction.kind != "collection":
@@ -219,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     if not 1 <= args.max_output_tokens <= 4096:
         raise SystemExit("--max-output-tokens must be in 1..4096")
 
-    from autotldr.synthesis import SynthesisRunError
+    from pantldr.synthesis import SynthesisRunError
 
     try:
         manifest = generate(

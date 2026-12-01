@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from autotldr.extract.structured import InvalidStructuredData, extract
-from autotldr.unit import Modality, Role
+from pantldr.extract.structured import InvalidStructuredData, extract
+from pantldr.unit import Modality, Role
 
 
 def _write(path: Path, text: str) -> Path:
@@ -39,7 +39,7 @@ def test_importing_structured_extractor_does_not_import_optional_yaml_parser():
         [
             sys.executable,
             "-c",
-            "import sys; import autotldr.extract.structured; "
+            "import sys; import pantldr.extract.structured; "
             "print('yaml' in sys.modules)",
         ],
         capture_output=True,

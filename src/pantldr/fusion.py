@@ -4,7 +4,7 @@ This module deliberately stops before bundle projection.  It accepts already
 extracted sources and returns transparent match candidates plus abstention
 traces.  Callers decide which evaluated candidates become graph relations.
 
-The implementation never consults :class:`~autotldr.unit.Role`.  Stage 4 must
+The implementation never consults :class:`~pantldr.unit.Role`.  Stage 4 must
 remain useful when every unit is ``unknown`` and must not smuggle Stage 2's
 backend-scoped role guarantees into deterministic fusion.
 """

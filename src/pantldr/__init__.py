@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 else:
     # Keep runtime introspection safe without importing the public pipeline on
     # every CLI start. The concrete result type remains available from
-    # ``autotldr.api`` once a pipeline function is actually called.
+    # ``pantldr.api`` once a pipeline function is actually called.
     AutoTLDRResult = Any
 
 
@@ -30,7 +30,7 @@ def acquire(
     registry: Any | None = None,
     acquirer: str | None = None,
 ) -> Any:
-    """Lazily acquire/fuse sources through :mod:`autotldr.api`."""
+    """Lazily acquire/fuse sources through :mod:`pantldr.api`."""
 
     from .api import acquire as _acquire
 

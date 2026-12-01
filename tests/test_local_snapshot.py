@@ -17,10 +17,10 @@ from urllib.parse import unquote, urlsplit
 
 import pytest
 
-from autotldr import cli as cli_module
-from autotldr import router
-from autotldr.extensions import ExtensionRegistry, ExtractorSpec
-from autotldr.unit import (
+from pantldr import cli as cli_module
+from pantldr import router
+from pantldr.extensions import ExtensionRegistry, ExtractorSpec
+from pantldr.unit import (
     Extraction,
     Gap,
     GroundedStatement,
@@ -40,7 +40,7 @@ def _restore_times(path: Path, times: os.stat_result) -> None:
 def test_acquisition_does_not_chase_a_continuously_growing_file(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, surface: str,
 ) -> None:
-    from autotldr.watch import UnstableSourceError, _hash_snapshot
+    from pantldr.watch import UnstableSourceError, _hash_snapshot
 
     source = tmp_path / "growing.txt"
     source.write_bytes(b"seed")

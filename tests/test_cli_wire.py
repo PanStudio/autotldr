@@ -21,7 +21,7 @@ def test_stdout_is_canonical_utf8_even_when_pythonioencoding_disagrees(tmp_path)
         [
             sys.executable,
             "-m",
-            "autotldr.cli",
+            "pantldr.cli",
             source.name,
             "--out",
             "json",
@@ -54,7 +54,7 @@ def test_explicit_type_routes_a_mislabeled_local_source(tmp_path):
         [
             sys.executable,
             "-m",
-            "autotldr.cli",
+            "pantldr.cli",
             str(source),
             "--type",
             "typescript",
@@ -82,7 +82,7 @@ def test_explicit_language_hint_parses_stdin_without_a_temp_origin(tmp_path):
         [
             sys.executable,
             "-m",
-            "autotldr.cli",
+            "pantldr.cli",
             "-",
             "--type",
             "javascript",

@@ -26,10 +26,10 @@ from pathlib import Path
 
 import pytest
 
-from autotldr import router
-from autotldr.render import render
-from autotldr.share import _canonical_content_stream, render_pdf
-from autotldr.unit import Extraction, Modality, Origin, Role, Unit
+from pantldr import router
+from pantldr.render import render
+from pantldr.share import _canonical_content_stream, render_pdf
+from pantldr.unit import Extraction, Modality, Origin, Role, Unit
 
 TEXT_SHAPES = ("ansi", "md", "html", "json", "jsonl")
 

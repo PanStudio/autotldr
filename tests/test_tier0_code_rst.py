@@ -7,7 +7,7 @@ import warnings
 
 import pytest
 
-from autotldr.extract.code import (
+from pantldr.extract.code import (
     InvalidSourceCode,
     MissingCodeParser,
     UnsupportedSourceLanguage,
@@ -15,8 +15,8 @@ from autotldr.extract.code import (
     _TREE_SITTER_GRAMMARS,
     extract as extract_code,
 )
-from autotldr.extract.rst import InvalidRst, extract as extract_rst
-from autotldr.unit import Modality, Role
+from pantldr.extract.rst import InvalidRst, extract as extract_rst
+from pantldr.unit import Modality, Role
 
 
 PYTHON_SOURCE = '''\
@@ -433,7 +433,7 @@ def test_missing_tree_sitter_dependency_names_the_code_extra(tmp_path, monkeypat
 
     assert raised.value.path == path
     assert raised.value.language == "JavaScript"
-    assert "autotldr[code]" in str(raised.value)
+    assert "pantldr[code]" in str(raised.value)
 
 
 def test_tree_sitter_compatibility_warning_is_narrowly_suppressed(tmp_path):

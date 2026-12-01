@@ -353,7 +353,7 @@ def _extract_yaml(path: Path) -> Extraction:
             raise
         raise ImportError(
             "YAML support requires PyYAML; install it with: "
-            "pip install 'autotldr[structured]'"
+            "pip install 'pantldr[structured]'"
         ) from exc
 
     text = _read_text(path, "YAML")

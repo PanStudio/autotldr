@@ -278,7 +278,7 @@ def test_demo_reports_a_refused_run_without_writing_artifacts(
                 }
             ).encode("utf-8")
 
-    from autotldr.synthesis import SynthesisRunError
+    from pantldr.synthesis import SynthesisRunError
 
     client = _BadClient()
     with pytest.raises(SynthesisRunError) as raised:

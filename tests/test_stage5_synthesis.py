@@ -9,7 +9,7 @@ from dataclasses import replace
 
 import pytest
 
-from autotldr.synthesis import (
+from pantldr.synthesis import (
     MAX_CLAIMS,
     MAX_CLAIM_BYTES,
     MAX_EVIDENCE_UNITS,
@@ -28,7 +28,7 @@ from autotldr.synthesis import (
     synthesize,
     validate_synthesis_response,
 )
-from autotldr.unit import (
+from pantldr.unit import (
     Extraction,
     Gap,
     GapKind,
@@ -2266,7 +2266,7 @@ def test_public_response_validation_rechecks_pack_hash_closure():
 
 
 def test_low_level_response_and_fallback_authority_seams_are_not_star_exported():
-    import autotldr.synthesis as synthesis_module
+    import pantldr.synthesis as synthesis_module
 
     assert {
         "deterministic_fallback",

@@ -9,8 +9,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from autotldr.cli import main
-from autotldr.product import (
+from pantldr.cli import main
+from pantldr.product import (
     DETAIL_PROFILES,
     ModelProfile,
     ModelUnavailable,
@@ -21,7 +21,7 @@ from autotldr.product import (
     require_model_available,
     write_user_model_config,
 )
-from autotldr.unit import Extraction, GroundedStatement
+from pantldr.unit import Extraction, GroundedStatement
 
 
 def test_detail_profiles_expand_one_simple_user_choice():
@@ -131,14 +131,14 @@ def test_old_runtime_config_gets_an_actionable_error(tmp_path, monkeypatch):
 def test_grounded_probe_uses_configured_server_and_a_real_brief_completion_budget(
     monkeypatch,
 ):
-    import autotldr.product
-    import autotldr.synthesis
+    import pantldr.product
+    import pantldr.synthesis
 
     profile = ModelProfile("http://127.0.0.1:1234", "served-local")
     observed = {}
 
     monkeypatch.setattr(
-        autotldr.product,
+        pantldr.product,
         "require_model_available",
         lambda candidate: (candidate.model,),
     )
@@ -159,7 +159,7 @@ def test_grounded_probe_uses_configured_server_and_a_real_brief_completion_budge
         )
         return SimpleNamespace(extraction=completed)
 
-    monkeypatch.setattr(autotldr.synthesis, "synthesize", fake_synthesize)
+    monkeypatch.setattr(pantldr.synthesis, "synthesize", fake_synthesize)
 
     report = probe_model_profile(profile)
 
@@ -252,12 +252,12 @@ def test_default_cli_uses_configured_server_prose_and_detail(
         )
         return SimpleNamespace(extraction=result, used_fallback=False)
 
-    import autotldr.synthesis
-    import autotldr.product
+    import pantldr.synthesis
+    import pantldr.product
 
-    monkeypatch.setattr(autotldr.synthesis, "synthesize", fake_synthesize)
+    monkeypatch.setattr(pantldr.synthesis, "synthesize", fake_synthesize)
     monkeypatch.setattr(
-        autotldr.product,
+        pantldr.product,
         "require_model_available",
         lambda profile: (profile.model,),
     )
@@ -298,12 +298,12 @@ def test_cli_fallback_is_opt_in_and_labelled_in_the_result(
         observed["config"] = config
         return SimpleNamespace(extraction=extraction, used_fallback=True)
 
-    import autotldr.product
-    import autotldr.synthesis
+    import pantldr.product
+    import pantldr.synthesis
 
-    monkeypatch.setattr(autotldr.synthesis, "synthesize", fake_synthesize)
+    monkeypatch.setattr(pantldr.synthesis, "synthesize", fake_synthesize)
     monkeypatch.setattr(
-        autotldr.product,
+        pantldr.product,
         "require_model_available",
         lambda candidate: (candidate.model,),
     )
@@ -354,7 +354,7 @@ def test_environment_model_off_is_labelled_evidence_mode(
         raise AssertionError("model-off must not contact the model server")
 
     monkeypatch.setattr(
-        "autotldr.product.require_model_available", unexpected_model_check
+        "pantldr.product.require_model_available", unexpected_model_check
     )
 
     assert main([str(source), "--out", "json"]) == 0
@@ -390,8 +390,8 @@ def test_source_named_version_is_not_stolen_after_option_separator(
 
 
 def test_all_checked_in_product_surfaces_use_package_version():
-    from autotldr import __version__
-    from autotldr import mcp
+    from pantldr import __version__
+    from pantldr import mcp
 
     assert mcp._SERVER_INFO["version"] == __version__
     assert not Path(".well-known/agent-card.json").exists()
@@ -471,7 +471,7 @@ def test_bundled_agent_skill_can_be_installed_without_a_source_checkout(
 def test_watch_uses_configured_prose_for_files_and_rollup(
     tmp_path, monkeypatch
 ):
-    from autotldr.watch import ROLLUP_NAME, artifact_path, run_once
+    from pantldr.watch import ROLLUP_NAME, artifact_path, run_once
 
     root = tmp_path / "inbox"
     root.mkdir()
@@ -506,12 +506,12 @@ def test_watch_uses_configured_prose_for_files_and_rollup(
         )
         return SimpleNamespace(extraction=completed, used_fallback=False)
 
-    import autotldr.synthesis
-    import autotldr.product
+    import pantldr.synthesis
+    import pantldr.product
 
-    monkeypatch.setattr(autotldr.synthesis, "synthesize", fake_synthesize)
+    monkeypatch.setattr(pantldr.synthesis, "synthesize", fake_synthesize)
     monkeypatch.setattr(
-        autotldr.product,
+        pantldr.product,
         "require_model_available",
         lambda profile: (profile.model,),
     )
@@ -531,10 +531,10 @@ def test_doctor_requires_catalog_identity_and_grounded_completion_probe(
     monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
     profile = ModelProfile("http://127.0.0.1:1234", "served-local")
     write_user_model_config(profile, force=True)
-    import autotldr.product
+    import pantldr.product
 
     monkeypatch.setattr(
-        autotldr.product,
+        pantldr.product,
         "require_model_available",
         lambda candidate: (candidate.model,),
     )
@@ -549,7 +549,7 @@ def test_doctor_requires_catalog_identity_and_grounded_completion_probe(
             "outcome": "accepted",
         }
 
-    monkeypatch.setattr(autotldr.product, "probe_model_profile", successful_probe)
+    monkeypatch.setattr(pantldr.product, "probe_model_profile", successful_probe)
 
     assert main(["doctor", "--json"]) == 0
     report = json.loads(capsys.readouterr().out)
@@ -560,7 +560,7 @@ def test_doctor_requires_catalog_identity_and_grounded_completion_probe(
     )["status"] == "ok"
 
     monkeypatch.setattr(
-        autotldr.product,
+        pantldr.product,
         "probe_model_profile",
         lambda _profile: (_ for _ in ()).throw(ValueError("bad response")),
     )
@@ -598,7 +598,7 @@ def test_root_help_and_config_introspection_are_discoverable(
 def test_setup_checks_the_catalog_and_persists_server_and_key_name(
     tmp_path, monkeypatch, capsys
 ):
-    import autotldr.product
+    import pantldr.product
 
     config_path = tmp_path / "config.toml"
     monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
@@ -609,7 +609,7 @@ def test_setup_checks_the_catalog_and_persists_server_and_key_name(
         observed.append((base_url, api_key))
         return ("mini/qwen", "mini/gemma")
 
-    monkeypatch.setattr(autotldr.product, "list_served_models", catalog)
+    monkeypatch.setattr(pantldr.product, "list_served_models", catalog)
 
     with pytest.raises(SystemExit) as help_exit:
         main(["setup", "--help"])
@@ -645,12 +645,12 @@ def test_setup_checks_the_catalog_and_persists_server_and_key_name(
 def test_setup_selects_the_only_listed_model_on_a_local_server(
     tmp_path, monkeypatch, capsys
 ):
-    import autotldr.product
+    import pantldr.product
 
     config_path = tmp_path / "config.toml"
     monkeypatch.setenv("AUTOTLDR_CONFIG", str(config_path))
     monkeypatch.setattr(
-        autotldr.product, "list_served_models", lambda *_a, **_k: ("only-model",)
+        pantldr.product, "list_served_models", lambda *_a, **_k: ("only-model",)
     )
 
     assert main(["setup"]) == 0
@@ -669,16 +669,16 @@ def test_cli_model_id_overrides_only_the_configured_model_name(
     write_user_model_config(ModelProfile("http://gateway:4000", "mini/qwen"))
     observed = {}
 
-    import autotldr.product
-    import autotldr.synthesis
+    import pantldr.product
+    import pantldr.synthesis
 
     def fake_synthesize(extraction, config):
         observed["config"] = config
         return SimpleNamespace(extraction=extraction, used_fallback=True)
 
-    monkeypatch.setattr(autotldr.synthesis, "synthesize", fake_synthesize)
+    monkeypatch.setattr(pantldr.synthesis, "synthesize", fake_synthesize)
     monkeypatch.setattr(
-        autotldr.product, "require_model_available", lambda profile: (profile.model,)
+        pantldr.product, "require_model_available", lambda profile: (profile.model,)
     )
 
     assert main([str(source), "--model", "dynamo/gemma", "--allow-evidence-fallback",

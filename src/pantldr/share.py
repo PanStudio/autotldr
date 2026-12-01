@@ -1,6 +1,6 @@
 """Shareable, paginated output built from the core semantic projection.
 
-The HTML renderer lives in :mod:`autotldr.render` because it is a UTF-8 text
+The HTML renderer lives in :mod:`pantldr.render` because it is a UTF-8 text
 shape.  PDF is deliberately a separate bytes API: it feeds that exact HTML to
 PyMuPDF Story, then adds deterministic pagination and URI annotations while
 reusing the core renderer's one selection and budget policy.
@@ -63,7 +63,7 @@ def render_pdf(
     Selection is the same claim-first, salience-ranked prefix used by every
     core renderer.  Units remain atomic and the PDF carries the full inline
     D-015 omission inventory.  A ceiling that cannot hold any valid projection
-    raises :class:`autotldr.render.BudgetTooSmall`; bytes are never truncated.
+    raises :class:`pantldr.render.BudgetTooSmall`; bytes are never truncated.
     """
 
     options = RenderOptions(output="pdf", cite=cite, color=False, indent=2)

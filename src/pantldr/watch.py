@@ -1,7 +1,7 @@
 """Polling watch mode for self-summarizing folders.
 
 The watch surface is deliberately a thin orchestration layer over the public
-pipeline in :mod:`autotldr.api`.  It owns filesystem stability, content-hash
+pipeline in :mod:`pantldr.api`.  It owns filesystem stability, content-hash
 suppression, durable status, and atomic artifact publication; it does not own
 extraction, fusion, synthesis, or rendering semantics.
 

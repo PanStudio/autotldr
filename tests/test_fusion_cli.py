@@ -51,7 +51,7 @@ Deployment also refers to missing-schema.json.
 
 def _invoke(*args: str | Path, stdin: bytes | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, "-m", "autotldr.cli", *(str(arg) for arg in args)],
+        [sys.executable, "-m", "pantldr.cli", *(str(arg) for arg in args)],
         input=stdin,
         cwd=Path(__file__).resolve().parents[1],
         capture_output=True,

@@ -13,10 +13,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from autotldr.extract.html import extract_html
-from autotldr.extract.structured import InvalidStructuredData
-from autotldr.cli import EXIT_ERROR, EXIT_UNSUPPORTED, main
-from autotldr.router import (
+from pantldr.extract.html import extract_html
+from pantldr.extract.structured import InvalidStructuredData
+from pantldr.cli import EXIT_ERROR, EXIT_UNSUPPORTED, main
+from pantldr.router import (
     UnsupportedFormat,
     declined_suffixes,
     detect,
@@ -26,7 +26,7 @@ from autotldr.router import (
     input_type_names,
     supported_suffixes,
 )
-from autotldr.unit import Modality, RelationKind
+from pantldr.unit import Modality, RelationKind
 
 
 def test_markdown_fence_payload_and_crlf_span_are_exact(tmp_path):
@@ -198,7 +198,7 @@ def test_magic_beats_text_suffix_and_explicit_language_hint_is_concrete(tmp_path
 
     assert detect(pdf).kind == "pdf"
     assert detect(html).kind == "html"
-    assert detect(source, kind="javascript").module == "autotldr.extract.code"
+    assert detect(source, kind="javascript").module == "pantldr.extract.code"
     with pytest.raises(ValueError, match="unsupported explicit input type 'source'"):
         detect(source, kind="source")
 
@@ -657,8 +657,8 @@ def test_png_url_and_stdin_are_named_tier_four_declines(monkeypatch, capsys):
 
 
 def test_supported_suffixes_exclude_always_declined_native_grammar_gaps(tmp_path):
-    from autotldr.extract.code import _UNAVAILABLE_LANGUAGE_NAMES
-    from autotldr.router import _UNAVAILABLE_SOURCE_NAMES
+    from pantldr.extract.code import _UNAVAILABLE_LANGUAGE_NAMES
+    from pantldr.router import _UNAVAILABLE_SOURCE_NAMES
 
     unavailable = {
         ".clj",

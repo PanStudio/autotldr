@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from autotldr.cli import main
-from autotldr.watch import (
+from pantldr.cli import main
+from pantldr.watch import (
     ROLLUP_NAME,
     artifact_path,
     run_once,
@@ -35,7 +35,7 @@ def test_watch_import_does_not_load_heavy_dependencies() -> None:
             "-c",
             """
 import sys
-import autotldr.watch
+import pantldr.watch
 heavy = ('numpy', 'pyarrow', 'openpyxl', 'fitz', 'pymupdf', 'h5py', 'netCDF4')
 print(','.join(name for name in heavy if name in sys.modules))
 """,
@@ -130,7 +130,7 @@ def test_unchanged_failure_is_retried_and_still_fails_cli(tmp_path: Path, capsys
 def test_watch_recovers_from_transient_failure_without_source_edit(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from autotldr import api
+    from pantldr import api
 
     _write_markdown(tmp_path / "notes.md", "Notes", "An unchanged source.")
     original = api.apply_product_synthesis
@@ -174,7 +174,7 @@ def test_watch_regenerates_a_deleted_artifact(tmp_path: Path) -> None:
 def test_watch_retries_failed_rollup_when_files_are_unchanged(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from autotldr import api
+    from pantldr import api
 
     _write_markdown(tmp_path / "notes.md", "Notes", "First source version.")
     run_once(tmp_path)
@@ -200,7 +200,7 @@ def test_watch_retries_failed_rollup_when_files_are_unchanged(
 def test_watch_does_not_cache_a_different_acquired_snapshot(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from autotldr import api
+    from pantldr import api
 
     document = tmp_path / "notes.md"
     _write_markdown(document, "Notes", "Before the acquisition race.")
@@ -332,7 +332,7 @@ def test_continuous_mode_settle_path_waits_before_reading(
     _write_markdown(source / "stable.md", "Stable", "Complete bytes.")
     sleeps: list[float] = []
 
-    import autotldr.watch as watch_module
+    import pantldr.watch as watch_module
 
     real_sleep = watch_module.time.sleep
 

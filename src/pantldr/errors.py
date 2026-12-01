@@ -21,4 +21,4 @@ class MissingOptionalDependency(ImportError):
         self.dependency = dependency
         self.extra = extra
         self.detail = detail or f"{dependency} is required for {feature} support"
-        super().__init__(f"{self.detail}; install it with: pip install 'autotldr[{extra}]'")
+        super().__init__(f"{self.detail}; install it with: pip install 'pantldr[{extra}]'")

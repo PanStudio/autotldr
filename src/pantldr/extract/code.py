@@ -162,7 +162,7 @@ class MissingCodeParser(ImportError):
     def __init__(self, path: Path, language: str, detail: BaseException) -> None:
         super().__init__(
             f"{path.name}: {language} source parsing is not installed ({detail}); "
-            "install it with: pip install 'autotldr[code]'"
+            "install it with: pip install 'pantldr[code]'"
         )
         # ImportError initializes its own ``path`` attribute, so our actionable
         # source path must be assigned after the base initializer.

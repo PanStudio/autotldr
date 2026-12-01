@@ -1,6 +1,6 @@
 """Budgeted text renderers for the invoke and shareable-output surfaces.
 
-Every core text shape consumes the same :class:`~autotldr.bundle.Bundle`.
+Every core text shape consumes the same :class:`~pantldr.bundle.Bundle`.
 Budget compliance happens here, at the serialization boundary: citations,
 metadata, escaping, the drop report, ANSI controls, and the final newline all
 cost space and therefore all count.

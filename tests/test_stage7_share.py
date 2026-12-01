@@ -14,17 +14,17 @@ from pathlib import Path
 
 import pytest
 
-import autotldr.render as render_module
-import autotldr.share as share_module
-from autotldr.errors import MissingOptionalDependency
-from autotldr.extensions import (
+import pantldr.render as render_module
+import pantldr.share as share_module
+from pantldr.errors import MissingOptionalDependency
+from pantldr.extensions import (
     ExtensionCollisionError,
     ExtensionRegistry,
     RendererSpec,
 )
-from autotldr.render import BudgetTooSmall, RenderOptions, render
-from autotldr.share import render_pdf
-from autotldr.unit import (
+from pantldr.render import BudgetTooSmall, RenderOptions, render
+from pantldr.share import render_pdf
+from pantldr.unit import (
     Extraction,
     Gap,
     GroundedStatement,
@@ -642,7 +642,7 @@ def test_missing_pdf_dependency_is_named_and_transitive_errors_are_not_masked(
     assert raised.value.feature == "PDF output"
     assert raised.value.dependency == "pymupdf"
     assert raised.value.extra == "pdf"
-    assert "autotldr[pdf]" in str(raised.value)
+    assert "pantldr[pdf]" in str(raised.value)
 
     def broken(name, *args, **kwargs):
         if name == "pymupdf":
@@ -658,9 +658,9 @@ def test_importing_render_and_share_and_rendering_html_stays_pdf_lazy() -> None:
     root = Path(__file__).resolve().parents[1]
     code = (
         "import sys; "
-        "from autotldr.render import render; "
-        "import autotldr.share; "
-        "from autotldr.unit import Extraction, Modality, Origin, Unit; "
+        "from pantldr.render import render; "
+        "import pantldr.share; "
+        "from pantldr.unit import Extraction, Modality, Origin, Unit; "
         "u=Unit('x', Modality.PROSE, 'fact', Origin('x', 'line:1')); "
         "render(Extraction('x', 'text', [u]), output='html'); "
         "print(','.join(name for name in ('pymupdf','fitz') if name in sys.modules))"
@@ -682,7 +682,7 @@ def test_public_api_and_cli_share_the_binary_pdf_path(tmp_path) -> None:
     source = tmp_path / "brief.md"
     source.write_text("# Purpose\n\nThe relay validates signed jobs.\n", encoding="utf-8")
 
-    from autotldr.api import summarize
+    from pantldr.api import summarize
 
     api_result = summarize([source], output="pdf")
     assert isinstance(api_result.rendered, bytes)
@@ -693,7 +693,7 @@ def test_public_api_and_cli_share_the_binary_pdf_path(tmp_path) -> None:
         [
             sys.executable,
             "-m",
-            "autotldr.cli",
+            "pantldr.cli",
             str(source),
             "--out",
             "pdf",

@@ -16,9 +16,9 @@ import json
 
 import pytest
 
-from autotldr.render import to_json, to_jsonl
-from autotldr.router import extract
-from autotldr.unit import (
+from pantldr.render import to_json, to_jsonl
+from pantldr.router import extract
+from pantldr.unit import (
     Extraction,
     GroundedStatement,
     Modality,

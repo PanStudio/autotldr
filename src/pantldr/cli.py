@@ -889,7 +889,7 @@ def _bundled_agent_skill() -> Path:
 
     from importlib.resources import files
 
-    packaged = files("autotldr").joinpath("integrations/skills/autotldr")
+    packaged = files("pantldr").joinpath("integrations/skills/autotldr")
     if packaged.is_dir():
         return Path(str(packaged))
     checkout = Path(__file__).resolve().parents[2] / "integrations/skills/autotldr"

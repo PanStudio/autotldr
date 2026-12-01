@@ -14,16 +14,16 @@ from pathlib import Path
 
 def _fake_distributions(root: Path, *, version: str = "0.1.0") -> Path:
     root.mkdir()
-    wheel = root / f"autotldr-{version}-py3-none-any.whl"
+    wheel = root / f"pantldr-{version}-py3-none-any.whl"
     with zipfile.ZipFile(wheel, "w") as archive:
         archive.writestr(
-            f"autotldr-{version}.dist-info/METADATA",
-            f"Metadata-Version: 2.4\nName: autotldr\nVersion: {version}\n",
+            f"pantldr-{version}.dist-info/METADATA",
+            f"Metadata-Version: 2.4\nName: pantldr\nVersion: {version}\n",
         )
-    sdist = root / f"autotldr-{version}.tar.gz"
-    payload = f"Metadata-Version: 2.4\nName: autotldr\nVersion: {version}\n".encode()
+    sdist = root / f"pantldr-{version}.tar.gz"
+    payload = f"Metadata-Version: 2.4\nName: pantldr\nVersion: {version}\n".encode()
     with tarfile.open(sdist, "w:gz") as archive:
-        member = tarfile.TarInfo(f"autotldr-{version}/PKG-INFO")
+        member = tarfile.TarInfo(f"pantldr-{version}/PKG-INFO")
         member.size = len(payload)
         member.mtime = 0
         archive.addfile(member, io.BytesIO(payload))
@@ -76,7 +76,7 @@ def test_release_bundle_is_versioned_checksummed_and_reproducible(tmp_path):
     with zipfile.ZipFile(str(first) + ".zip") as archive:
         names = archive.namelist()
     assert names
-    assert all(name.startswith("autotldr-0.1.0/") for name in names)
+    assert all(name.startswith("pantldr-0.1.0/") for name in names)
 
     refused = subprocess.run(
         [

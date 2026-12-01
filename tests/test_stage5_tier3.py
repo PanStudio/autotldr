@@ -17,8 +17,8 @@ from pathlib import Path
 
 import pytest
 
-from autotldr.extract import tier3
-from autotldr.unit import Modality, RelationKind, Role
+from pantldr.extract import tier3
+from pantldr.unit import Modality, RelationKind, Role
 
 
 def _sqlite_fixture(path: Path) -> Path:
@@ -124,7 +124,7 @@ def test_importing_tier3_module_loads_no_optional_parser_or_numpy():
         [
             sys.executable,
             "-c",
-            "import sys; import autotldr.extract.tier3; "
+            "import sys; import pantldr.extract.tier3; "
             "names=('pyarrow','duckdb','h5py','netCDF4','numpy'); "
             "print(','.join(name for name in names if name in sys.modules))",
         ],
@@ -154,7 +154,7 @@ def test_optional_dependency_failures_are_lazy_clear_and_closed(
     script = f"""
 import builtins
 from pathlib import Path
-from autotldr.extract import tier3
+from pantldr.extract import tier3
 real_import = builtins.__import__
 def blocked(name, globals=None, locals=None, fromlist=(), level=0):
     if name == {blocked_module!r} or name.startswith({blocked_module!r} + '.'):

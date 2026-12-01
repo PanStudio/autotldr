@@ -1196,7 +1196,7 @@ def _validate_extraction(
 ):
     if type(value) is not Extraction:
         raise ExtensionConformanceError(
-            "extractor result must be a concrete autotldr.unit.Extraction"
+            "extractor result must be a concrete pantldr.unit.Extraction"
         )
 
     source = _conformance_text(
@@ -1799,7 +1799,7 @@ def validate_acquisition_output(value: object):
         if type(value) is not CollectionAcquisition:
             raise ExtensionConformanceError(
                 "acquisition result must be a concrete "
-                "autotldr.collection.CollectionAcquisition"
+                "pantldr.collection.CollectionAcquisition"
             )
         source = _conformance_text(
             value.source, "collection acquisition source", nonempty=True

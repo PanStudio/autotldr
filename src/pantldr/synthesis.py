@@ -4,7 +4,7 @@ The model is deliberately a narrow sentence writer.  It receives a canonical,
 separately budgeted evidence pack and may return only claim text plus IDs of
 units that were actually present in that pack.  AutoTLDR validates the closed
 schema, derives origins from the cited units, constructs
-:class:`~autotldr.unit.GroundedStatement` objects, and records the exact run.
+:class:`~pantldr.unit.GroundedStatement` objects, and records the exact run.
 
 This module is stdlib-only.  It speaks the OpenAI-compatible chat-completions wire
 to whichever server the user configured, local or on another machine.
