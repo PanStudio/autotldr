@@ -17,10 +17,12 @@ PanTLDR extracts; you write the answer. Ask it for evidence, not prose: you
 are already the writer, and PanTLDR's own prose mode needs a second model
 configured outside this session.
 
-Call the `pantldr_summarize` tool served by this plugin's `pantldr` MCP
-server. PanCode names it `mcp_pantldr__pantldr_summarize`, and Claude Code
-`mcp__pantldr__pantldr_summarize`. When the server is not available, run the
-CLI with the same choices instead:
+Call the `pantldr_summarize` tool of the `pantldr` MCP server; each host
+prefixes it. PanCode names it `mcp_pantldr__pantldr_summarize`. Claude Code
+names it `mcp__plugin_pantldr_pantldr__pantldr_summarize` when the server comes
+from this Agent Plugin, and `mcp__pantldr__pantldr_summarize` when it is
+declared directly. When the server is not available, run the CLI with the same
+choices instead:
 `pantldr --model off --out json --detail standard --budget 65536 -- "PATH"`.
 
 ## The call
